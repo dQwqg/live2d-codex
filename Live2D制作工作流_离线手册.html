@@ -85,8 +85,9 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <a href="#ch-15"><span>15</span>发布和会话交接</a>
 <a href="#ch-16"><span>16</span>数值、工具与表格</a>
 <a href="#ch-17"><span>17</span>单部件端到端练习</a>
-<a href="#ch-18"><span>18</span>单图头脸与表情复查</a></nav><div id="results" class="results" hidden></div>
-<footer><span>19 章　·　本地离线版</span><button id="print">打印全册</button></footer>
+<a href="#ch-18"><span>18</span>单图头脸与表情复查</a>
+<a href="#ch-19"><span>19</span>转头、颈长与闭眼</a></nav><div id="results" class="results" hidden></div>
+<footer><span>20 章　·　本地离线版</span><button id="print">打印全册</button></footer>
 </aside>
 <div id="shade"></div>
 <div class="wrap">
@@ -95,7 +96,7 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <div class="road"><a href="#ch-01"><strong>从原画开始<span>↗</span></strong><small>盘点素材，拆层并保留原位</small></a><a href="#ch-14"><strong>修复已有模型<span>↗</span></strong><small>按症状找到首个异常环节</small></a><a href="#ch-17"><strong>先跑一次练习<span>↗</span></strong><small>自备一张透明 PNG 做验证</small></a></div>
 <h2 id="ch-00-1">复制给新会话的开工指令<a aria-label="定位至复制给新会话的开工指令" href="#ch-00-1">#</a></h2>
 <blockquote>
-<p>请按这份工作流处理我本次提供的角色。先说明你拿到了哪些原画、拆件、动作参考、可编辑工程或运行文件，确认当前基准，再在独立副本上实际制作。角色外观以我指定的原画为准。复用制作顺序、网格和检验方法，保留该角色的画风和比例。不要用 SVG、程序画脸或矢量转 PNG 替换我的原画，不要让整张立绘平移冒充建模。先检查静态还原，再做头脸、眼嘴、发丝与阴影、躯干、附件、物理、表情、面捕和验收。眨眼先测模型闭合与全开，再按第 12 章核对自然睁眼映射。更新其他部位时保留已验证的双眼设置。单图补脸、五官重装、发根归属和表情切换按第 18 章复查。保留闭眼、微张嘴、转面反摆与回正的对照。日常演示用正常幅度，工程验收另测极限和回正。只做我这次要求的范围，不擅自替换正在使用的模型或配置。完成后提供可用文件、同尺度对照、实测记录和未验证事项。工具缺失时先解决依赖，能独立继续的部分照做。不要把计划、示意图或局部练习当成完整模型交付。</p>
+<p>请按这份工作流处理我本次提供的角色。先说明你拿到了哪些原画、拆件、动作参考、可编辑工程或运行文件，确认当前基准，再在独立副本上实际制作。角色外观以我指定的原画为准。复用制作顺序、网格和检验方法，保留该角色的画风和比例。不要用 SVG、程序画脸或矢量转 PNG 替换我的原画，不要让整张立绘平移冒充建模。先检查静态还原，再做头脸、眼嘴、发丝与阴影、躯干、附件、物理、表情、面捕和验收。眨眼先测模型闭合与全开，再按第 12 章核对自然睁眼映射。更新其他部位时保留已验证的双眼设置。单图补脸、五官重装、发根归属和表情切换按第 18 章复查。保留闭眼、微张嘴、转面反摆与回正的对照。调整头部后按第 19 章对照颈长、颈宽、眼角和发根，叠加单眼与双眼临近闭合的检查。头发与衣摆先按第 09 章分开驱动，核对五官、手、腿和附件有无意外跟随。日常演示用正常幅度，工程验收另测极限和回正。只做我这次要求的范围，不擅自替换正在使用的模型或配置。完成后提供可用文件、同尺度对照、实测记录和未验证事项。工具缺失时先解决依赖，能独立继续的部分照做。不要把计划、示意图或局部练习当成完整模型交付。</p>
 </blockquote>
 <p>可直接在上述文字后补一句本轮目标。例如“从我上传的 PSD 做成可编辑 CMO3 和 VTube Studio 运行包”，或“只修转头时发根与阴影错位，保留其他数值”。其他会话没有当前对话记忆，不要只写“接着上次做”。</p>
 <h2 id="ch-00-2">工作流的范围<a aria-label="定位至工作流的范围" href="#ch-00-2">#</a></h2>
@@ -650,7 +651,7 @@ python "$S/scripts/compile_model.py" ./03_pack ./04_practice.json ./05_practice 
 <li>后续变更只重算相关几何。改变原图框、父级范围或拓扑时，从该节点往下检查所有子层。先用简化输入定位，再把缺失的交叉节点补完。</li>
 <li>用第 04 章真实导出，再按第 11 章复核。局部编译通过只能证明本次局部链路可用。还要检查整体、表情、物理和实际构图。</li>
 </ol><div class="steps"><a href="#ch-04"><small>← 上一章</small>网格、关键形与编译</a><a style="text-align:right" href="#ch-06"><small>下一章 →</small>转头、俯仰与侧倾</a></div></section>
-<section id="ch-06" data-name="头部转面、俯仰、侧倾和参考量测" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 06</span><span class="divider"></span>角色绑定</div><h1>头部转面、俯仰、侧倾和参考量测</h1><div class="localtoc"><i>本章</i><a href="#ch-06-1">从成品学运动，不从成品搬脸</a><a href="#ch-06-5">实际绑定怎么分工</a><a href="#ch-06-6">如何限制幅度又保留响应</a><a href="#ch-06-7">判断“像贴纸”的四步法</a></div>
+<section id="ch-06" data-name="头部转面、俯仰、侧倾和参考量测" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 06</span><span class="divider"></span>角色绑定</div><h1>头部转面、俯仰、侧倾和参考量测</h1><div class="localtoc"><i>本章</i><a href="#ch-06-1">从成品学运动，不从成品搬脸</a><a href="#ch-06-5">实际绑定怎么分工</a><a href="#ch-06-6">如何限制幅度又保留响应</a><a href="#ch-06-7">判断“像贴纸”的四步法</a><a href="#ch-06-8">从姿态表复现问题</a></div>
 <h2 id="ch-06-1">从成品学运动，不从成品搬脸<a aria-label="定位至从成品学运动，不从成品搬脸" href="#ch-06-1">#</a></h2>
 <p>建立相同的观察条件。固定摄像机、缩放、物理、眼神、表情、嘴型和自动眨眼。先找到参考的原点，再分别驱动 X、Y、Z。若参考输入和最终模型参数不同，记录实际到达的数值，不能只记你设了什么。镜像画面先用发夹、分缝、腮红或单眼眨动确认左右。只记录相对运动、尺度变化和时间规律，避免把参考角色的素材、网格、UV 和脸部比例复制进新角色。</p>
 <h3 id="ch-06-2">采样顺序<a aria-label="定位至采样顺序" href="#ch-06-2">#</a></h3>
@@ -717,7 +718,9 @@ python "$S/scripts/compile_model.py" ./03_pack ./04_practice.json ./05_practice 
 <p>历史工程对外的转向输入仍保留 ±30，通过生成关键形时的内部映射降低实际转角。单轴端点内部采样约为 X ±15.36、Y −13.2 到 +13.8、Z ±17.1，斜向再收一点。这组数是一次具体项目的经验，不是新角色默认值。不要在网格、输入映射和演示脚本里重复缩同一份幅度。</p>
 <p>新角色从中心向外逐级试，找到首个轮廓、透视或遮挡不可接受的位置。先检查父子重复运动，再决定修形或缩短末段。用单调曲线连接中心、常用段和舒适端点。眼睛、嘴、阴影、发根和脸缘都用同一实际姿态求值。只把眼睛减幅而脸缘保持原值，会制造另一种错位。</p>
 <h2 id="ch-06-7">判断“像贴纸”的四步法<a aria-label="定位至判断“像贴纸”的四步法" href="#ch-06-7">#</a></h2>
-<p>锁定眼球看眼白。隐藏眼睛看鼻口与脸缘。隐藏前发看发根与后脑。最后恢复完整形象看左右经过中线。眼白走太多，检查眼区与头父级是否都施加了全量平移。只有虹膜走太多，查视线轴或轨道补偿。脸型几乎没变，调轮廓与近远侧透视。只有开追踪才异常，核对实际模型、镜像、输入钳制和设备标定。</p><div class="steps"><a href="#ch-05"><small>← 上一章</small>新角色绑定练习</a><a style="text-align:right" href="#ch-07"><small>下一章 →</small>眼睛、嘴型与表情</a></div></section>
+<p>锁定眼球看眼白。隐藏眼睛看鼻口与脸缘。隐藏前发看发根与后脑。最后恢复完整形象看左右经过中线。眼白走太多，检查眼区与头父级是否都施加了全量平移。只有虹膜走太多，查视线轴或轨道补偿。脸型几乎没变，调轮廓与近远侧透视。只有开追踪才异常，核对实际模型、镜像、输入钳制和设备标定。</p>
+<h2 id="ch-06-8">从姿态表复现问题<a aria-label="定位至从姿态表复现问题" href="#ch-06-8">#</a></h2>
+<p>用第 19 章的 <code>turn_check.py</code> 先找中性与极值，再沿相同输入比较前后版本。把头部旋转与身体跟随分开测。若五官先到而轮廓滞后，结合眼角、鼻尖、嘴角、下巴、发旋与颈根判断哪层多走了一次。两眼缩放差很小也可能同时变窄，逐眼核对自己的中性跨度。</p><div class="steps"><a href="#ch-05"><small>← 上一章</small>新角色绑定练习</a><a style="text-align:right" href="#ch-07"><small>下一章 →</small>眼睛、嘴型与表情</a></div></section>
 <section id="ch-07" data-name="眼睛、嘴型、表情与持续追踪" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 07</span><span class="divider"></span>角色绑定</div><h1>眼睛、嘴型、表情与持续追踪</h1><div class="localtoc"><i>本章</i><a href="#ch-07-1">眼睛先看三个互不相同的问题</a><a href="#ch-07-2">让上睑、下睑与眼白闭合</a><a href="#ch-07-4">口型分工</a><a href="#ch-07-6">表情与追踪分权</a><a href="#ch-07-9">联合复查</a></div>
 <h2 id="ch-07-1">眼睛先看三个互不相同的问题<a aria-label="定位至眼睛先看三个互不相同的问题" href="#ch-07-1">#</a></h2>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
@@ -940,8 +943,9 @@ python "$S/scripts/stress.py" ./05_eye/Character ./06_eye_geo --csv ./06_eye_mot
 </ul>
 <p><strong>退出条件。</strong> 发旋没有屏幕固定感，发束根部和头皮连接，投影在应有的受光面上，侧倾时长发有自然下垂。领尖、带、扣和环前后顺序正确。若素材不够覆盖最大姿态，记录需要补的区域，先处理遮挡再扩展角度。</p>
 <h2 id="ch-08-5">联合复查<a aria-label="定位至联合复查" href="#ch-08-5">#</a></h2>
-<p>发根与饰品边缘的复查见第 18 章。把反方向回摆加入极限测试，记录同一接触点在两片网格上的位移差和剩余覆盖。</p><div class="steps"><a href="#ch-07"><small>← 上一章</small>眼睛、嘴型与表情</a><a style="text-align:right" href="#ch-09"><small>下一章 →</small>衣料物理与回弹</a></div></section>
-<section id="ch-09" data-name="胸前衣片、弹性、回正与物理调校" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 09</span><span class="divider"></span>角色绑定</div><h1>胸前衣片、弹性、回正与物理调校</h1><div class="localtoc"><i>本章</i><a href="#ch-09-1">把“自然”拆成可检查的动作</a><a href="#ch-09-5">粒子和输入逐项记录</a><a href="#ch-09-6">原生物理与宿主补偿</a><a href="#ch-09-7">调校记录示例</a></div>
+<p>发根与饰品边缘的复查见第 18 章。把反方向回摆加入极限测试，记录同一接触点在两片网格上的位移差和剩余覆盖。
+头部和服装的支点分开复查。若领口与肩线已经符合原画而正面仍显得颈长，按第 19 章检查中性头高和装配框。若只在抬头时出现，单独比较俯仰对间距的增量。颈根、下巴投影、前后发分别开关，再查实际合成。</p><div class="steps"><a href="#ch-07"><small>← 上一章</small>眼睛、嘴型与表情</a><a style="text-align:right" href="#ch-09"><small>下一章 →</small>衣料物理与回弹</a></div></section>
+<section id="ch-09" data-name="胸前衣片、弹性、回正与物理调校" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 09</span><span class="divider"></span>角色绑定</div><h1>胸前衣片、弹性、回正与物理调校</h1><div class="localtoc"><i>本章</i><a href="#ch-09-1">把“自然”拆成可检查的动作</a><a href="#ch-09-5">粒子和输入逐项记录</a><a href="#ch-09-6">原生物理与宿主补偿</a><a href="#ch-09-7">调校记录示例</a><a href="#ch-09-8">查找意外跟随和重复轮廓</a></div>
 <h2 id="ch-09-1">把“自然”拆成可检查的动作<a aria-label="定位至把“自然”拆成可检查的动作" href="#ch-09-1">#</a></h2>
 <p>跟随时不明显，先确认模型有输入、有物理输出、网格也有位移。起动生硬、反应晚、回弹像弹簧玩具和领口破裂是四种不同问题。把它们写在不同测试行。目标是身体启动时立刻出现小幅相对运动，停止后有衰减的回弹，保持静止后回到局部基准。不能靠持续的循环动作伪装随动。</p>
 <h3 id="ch-09-2">第一层，先把结构接稳<a aria-label="定位至第一层，先把结构接稳" href="#ch-09-2">#</a></h3>
@@ -1061,7 +1065,53 @@ python "$S/scripts/stress.py" ./05_eye/Character ./06_eye_geo --csv ./06_eye_mot
 </ol>
 <h2 id="ch-09-7">调校记录示例<a aria-label="定位至调校记录示例" href="#ch-09-7">#</a></h2>
 <p>在 t=0 保持中性，t=0.8 到 1.15 做日常侧移，保持到 2.2，回正到 2.6，继续观察至 5 秒。单独再做垂直输入。以衣料标记点减去躯干稳定锚点，减去静止差值，得到局部位移。按同样步骤加入一次快速反向、轻点头、静止噪声、呼吸和组合输入。</p>
-<p>记录起动时差、第一峰、相反方向第二峰、第三峰、稳定时刻和最终偏差。若身体动了而衣料过了很久才反应，先减重复平滑或改即时通道。若上下已足、左右不足，只改横向链和横向网格。若整体晃得明显但像硬板，保留主体峰值，增加小幅分区形变并检查肩领锚点。每次同时看正常直播大小与放大接缝。</p><div class="steps"><a href="#ch-08"><small>← 上一章</small>头发、阴影与项圈</a><a style="text-align:right" href="#ch-10"><small>下一章 →</small>手臂轻摆与腰链</a></div></section>
+<p>记录起动时差、第一峰、相反方向第二峰、第三峰、稳定时刻和最终偏差。若身体动了而衣料过了很久才反应，先减重复平滑或改即时通道。若上下已足、左右不足，只改横向链和横向网格。若整体晃得明显但像硬板，保留主体峰值，增加小幅分区形变并检查肩领锚点。每次同时看正常直播大小与放大接缝。</p>
+<h2 id="ch-09-8">查找意外跟随和重复轮廓<a aria-label="定位至查找意外跟随和重复轮廓" href="#ch-09-8">#</a></h2>
+<p>角色摆动显得生硬或飘忽时，先确认哪条输入触发了输出，随后查输出实际移了哪些图层。只降低总物理强度，会同时削弱已经合适的部位。先固定身体单转头，再固定头部单移身体，最后叠加侧倾和动作热键。各留一段完全静止的尾帧。</p>
+<h3 id="ch-09-9">分支和支点<a aria-label="定位至分支和支点" href="#ch-09-9">#</a></h3>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>固定与跟随</th>
+<th>怎么查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>头发</td>
+<td>头部转面是脸与头发的共同父级。局部刘海、翘毛与侧发的物理只放在头发分支。由发根向末端平滑增加位移，贴脸区保留小幅弧度</td>
+<td>固定角度、眼睛和嘴，单独推动发梢及前发。比较眼白、眉毛、嘴角和脸缘的网格。遮挡变化可以有，五官不能因发丝物理被拉走</td>
+</tr>
+<tr>
+<td>裙摆</td>
+<td>裙腰随躯干，向下逐步放开。中间褶与两侧一起绕腰走小弧，底边高度按方向微调。内衬在交界处跟随，垂落处逐渐收住</td>
+<td>单转头时先锁身体参数，查裙摆有没有误接头部。再查躯干平移、重心、转身和动作能否正常带动。固定中线只拉两侧会让褶纹横向伸缩</td>
+</tr>
+<tr>
+<td>袖口与附件</td>
+<td>袖口、手指、乐器和裙摆各自选支点。需要共用一个位置时确认是否真有接触。同一张图拆出的衬底特别容易留下重复边线</td>
+<td>固定裙摆单推袖口和附件，再反过来。检查手、腿、乐器、腰线。两者反向时查白边、缺口、并行线和台阶</td>
+</tr>
+<tr>
+<td>后发和遮挡</td>
+<td>同一缕发丝的前后片共享根部和交界区，后发末端按肩膀位置衰减。阴影裁在实际受光面</td>
+<td>先关物理转头看接缝，再分别推左右发梢。改挂载层级后重跑第 19 章，检查中性和斜向颈长及眨眼</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ch-09-10">读出输入和网格变化<a aria-label="定位至读出输入和网格变化" href="#ch-09-10">#</a></h3>
+<p>以下工具使用本机可信 Core 和 NumPy，只读模型。第一条只需运行目录。第二条另读实际求解后的参数表，可用第 13 章带原生物理的预览生成。两个输出目录都要使用新路径。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/physics_probe.py" ./candidate/Character ./physics-map
+python "$S/scripts/physics_probe.py" ./candidate/Character ./physics-run --actual ./movie/actual.csv
+</code></pre></div>
+<ol>
+<li><code>links.csv</code> 按组列出每个输入、方向、权重、输出、缩放和粒子。一个组有多个输入输出时会列出组合。它反映配置连接，不能把输入权重直接乘输出缩放当作像素位移。</li>
+<li><code>effects.csv</code> 每次将一条物理输出从默认值推向单端的半程和全程，其他参数复位。按 <code>output</code> 筛选，按 <code>maxPx</code> 降序看位移最大的网格。检查本应固定的图层和 <code>alphaDelta</code>。例如只推刘海却发现眉毛变化，先查眉毛是否挂在前发父级。最大位移取该网格所有顶点，包括透明留边。数值很小时先看顶点位置和渲染，再区分浮点误差与可见问题。</li>
+<li><code>track.csv</code> 仅在提供 <code>--actual</code> 时生成。轨迹须包含所有物理输出列。检查首末值、相对默认值的绝对峰值、首次峰值行号和触及非默认端点的行数。行号从 0 开始。末行仍有输入时不能把末值当作回正偏差。对每个单独动作各跑一段，或按已记录的时段单独统计，避免一整段的最大值掩盖误触发。</li>
+<li>输出单轴扫描不会执行物理求解，无法覆盖只在其他角度才出现的组合形变。保持同一缩放与帧率，另用实际物理轨迹复测正常幅度、快速反向和回中。对比新旧版本时固定输入轨迹，分别求解各自的输出。把旧输出直接灌给新版只能验证网格。</li>
+<li>在放大的深浅底图上确认硬轮廓只有一份。前景裙边、衬底和袖口若都保留原画同一条描边，错开后会露出平行线。将硬边归给前景，底层补足被覆盖部分。检查另一侧有没有因去重而漏底。最后回到直播正常尺寸，检查起动速度、反向时差、回弹次数与停稳后漂移。</li>
+</ol><div class="steps"><a href="#ch-08"><small>← 上一章</small>头发、阴影与项圈</a><a style="text-align:right" href="#ch-10"><small>下一章 →</small>手臂轻摆与腰链</a></div></section>
 <section id="ch-10" data-name="手臂轻摆、腰链、裙摆与动作" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 10</span><span class="divider"></span>角色绑定</div><h1>手臂轻摆、腰链、裙摆与动作</h1><div class="localtoc"><i>本章</i><a href="#ch-10-1">先识别素材允许的自由度</a><a href="#ch-10-2">连贯的轻微外摆</a><a href="#ch-10-4">腰带、连接环、腰链与下摆</a><a href="#ch-10-5">动作曲线</a></div>
 <h2 id="ch-10-1">先识别素材允许的自由度<a aria-label="定位至先识别素材允许的自由度" href="#ch-10-1">#</a></h2>
 <p>一条只画了伸直姿态的袖子，如果没有肘部背面、袖内衬、折叠褶皱、前臂遮挡和相应手势，大幅折肘通常会暴露切口。原来最明显的问题出现在挥手、宽景摊手和近景摊手。最终采用以肩部为支点的被动外摆。用户没有重新要求这些动作时，不要擅自加入大幅挥手、摊手或换装。新角色若有足够素材且本轮需要，按独立动作另做测试。</p>
@@ -1252,11 +1302,18 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 <p>每个项目用“通过、失败、未测、不适用”之一。失败给最小输入、证据和修正项。未测写具体缺什么，例如本机没有对应 DLL、当前没有用户的面捕或无法访问直播窗口。只有自动测试通过的项目写清测试范围。所有被改坏的旧功能回到上一个通过版本，从一项变化开始。</p>
 <h2 id="ch-11-9">联合复查<a aria-label="定位至联合复查" href="#ch-11-9">#</a></h2>
 <p>单张原画的补绘、眼下差异、微张嘴、197 个头部姿态与 64 组反向随动组合见第 18 章。将表情稳定值、淡入淡出、实际按键与真人跟踪分开记录。</p><div class="steps"><a href="#ch-10"><small>← 上一章</small>手臂轻摆与腰链</a><a style="text-align:right" href="#ch-12"><small>下一章 →</small>VTube Studio 设置</a></div></section>
-<section id="ch-12" data-name="VTube Studio 面捕、热键和保留设置更新" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 12</span><span class="divider"></span>验证与修复</div><h1>VTube Studio 面捕、热键和保留设置更新</h1><div class="localtoc"><i>本章</i><a href="#ch-12-1">分开处理新角色和现有用户模型</a><a href="#ch-12-2">先记录，再标定</a><a href="#ch-12-4">眨眼后只睁一半，如何分清模型和面捕问题</a><a href="#ch-12-8">表情、动作和热键</a><a href="#ch-12-9">单独试装与更新顺序</a><a href="#ch-12-10">实机观察表</a></div>
+<section id="ch-12" data-name="VTube Studio 面捕、热键和保留设置更新" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 12</span><span class="divider"></span>验证与修复</div><h1>VTube Studio 面捕、热键和保留设置更新</h1><div class="localtoc"><i>本章</i><a href="#ch-12-1">分开处理新角色和现有用户模型</a><a href="#ch-12-3">先记录，再标定</a><a href="#ch-12-5">眨眼后只睁一半，如何分清模型和面捕问题</a><a href="#ch-12-9">表情、动作和热键</a><a href="#ch-12-10">单独试装与更新顺序</a><a href="#ch-12-11">实机观察表</a></div>
 <h2 id="ch-12-1">分开处理新角色和现有用户模型<a aria-label="定位至分开处理新角色和现有用户模型" href="#ch-12-1">#</a></h2>
 <p>新角色只交付成品时，先把独立的运行文件夹整理好。入口中每条相对路径都能在里面找到。用户要求实际装入时，将其作为独立角色接入用户指定的 VTube Studio 环境，使用该角色自己的标识和配置。让软件为该角色生成与当前版本相符的设置，再在副本中校正映射。不要拿另一个人物的身份、配置、道具和快捷键做默认模板。</p>
 <p>用户要求“直接替换，保留设置”时，先找当前生效的模型。安装根不一定在系统盘，可能有多个 Steam 库、测试环境、备份和重名目录。常见路径片段为 <code>VTube Studio_Data/StreamingAssets/Live2DModels/&lt;角色目录&gt;</code>。优先通过用户指定位置、应用实际进程路径、最近使用的入口和文件指纹交叉确认。只读盘点就够时不启动第二个软件实例，不中断正在直播的程序。</p>
-<h2 id="ch-12-2">先记录，再标定<a aria-label="定位至先记录，再标定" href="#ch-12-2">#</a></h2>
+<h3 id="ch-12-2">新增安装前后各查一次<a aria-label="定位至新增安装前后各查一次" href="#ch-12-2">#</a></h3>
+<ol>
+<li>确认实际使用的模型目录，在扫描目录外保存设置备份和旧文件指纹。盘点目录名、入口、显示名与 ModelID。遇到相同身份先确认是否为旧版更新。不同身份占用同一路径时另选独立目录。不要因重名直接覆盖。</li>
+<li>在同一磁盘、扫描目录之外准备完整运行文件夹。按交付清单核对相对路径和内容指纹，检查模型引用、表情、动作、纹理、物理、热键和配置。没有工程图谱时先做文件审计。不要把编辑工程、预览、测试动作、日志或备份带进模型列表。</li>
+<li>确认目标仍不存在，再一次放入整个目录。避免多套一层文件夹。对安装位置重新审计，比较运行文件与交付清单，核对原模型配置和全局设置。有其他程序同时改写时先查明来源，不能用备份直接冲掉用户刚保存的修改。</li>
+<li>刷新模型列表或重开软件后选择目标角色。分别记录文件落位、Core 回读、宿主实际加载和真人追踪。仅做过前两项时明确说明。新增安装需要撤回时，退出宿主后将本次新增的独立目录移到扫描范围外，保留其中新生成的个人配置。</li>
+</ol>
+<h2 id="ch-12-3">先记录，再标定<a aria-label="定位至先记录，再标定" href="#ch-12-3">#</a></h2>
 <p>先截图或本地记录当前模型的上下左右镜像、画布位置、相机缩放、面捕来源、待机动画、物理强度、自动眨眼、嘴型判定、热键和置顶道具。保留 <code>*.vtube.json</code>、<code>items_pinned_to_model.json</code>、自定义图标、额外动作、用户自己添加的表情等。把基础配置与可替换运行资产分别列在交接表。个人摄像头画面不需要放进工作流、公开样片或外发包。</p>
 <ol>
 <li>新模型先关额外表情、待机、随机动作、风和自动眨眼。保持脸在常用座位角度，校准中性。测正常睁眼、自然闭眼、单眼眨动、笑眼、说话、静默，随后测转头和轻移。每种状态取稳定段和动态段。</li>
@@ -1265,7 +1322,7 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 <li>先确定范围，最后调平滑。动作起动晚时先分清设备跟踪延迟、宿主映射平滑、模型内部曲线和物理惯性。不要把输入到达前的停顿全归因于物理。只改变一个来源，录下输入与输出同时变化的时间。</li>
 <li>打开必要的动作和物理，确认没有两个来源同时写眼睛、嘴、呼吸、发丝和衣片。关闭追踪再开启，表情全清，再重新加载一次。检查参数在恢复时不会永久保持上一状态。</li>
 </ol>
-<h3 id="ch-12-3">一组标定读法<a aria-label="定位至一组标定读法" href="#ch-12-3">#</a></h3>
+<h3 id="ch-12-4">一组标定读法<a aria-label="定位至一组标定读法" href="#ch-12-4">#</a></h3>
 <p>以下是说明如何判断范围的调试样例，沿用一套工作方式。不同设备、追踪模式、摄像头角度和模型参数要重新测量。表内强度数字属于应用滑杆读数，不能解释成毫秒或帧数。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -1323,7 +1380,7 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 </tbody>
 </table></div>
 <p>这只是局部说明，不能当成一份可导入的设置。以当前设备提供的实际输入名和本角色的参数范围为准。眼睛开不到最大，先让宿主直接给满输出，确认模型上限是否正确，再看实时输入能否到达。口型太大先分清是映射过早顶满，还是最大关键形本身太大。用户低头时脸在画面下方属正常位移，需要在恢复中性后再做构图决定。</p>
-<h2 id="ch-12-4">眨眼后只睁一半，如何分清模型和面捕问题<a aria-label="定位至眨眼后只睁一半，如何分清模型和面捕问题" href="#ch-12-4">#</a></h2>
+<h2 id="ch-12-5">眨眼后只睁一半，如何分清模型和面捕问题<a aria-label="定位至眨眼后只睁一半，如何分清模型和面捕问题" href="#ch-12-5">#</a></h2>
 <p>先备份正在使用的角色配置，确认软件实际打开的目录。把闭眼、自然睁眼和刻意瞪眼分开记录。用自然睁眼确定日常上限，瞪眼只作额外检查。左右眼各记三次，保留坐姿、灯光和摄像头距离。若换了跟踪设备，重新测量。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -1361,7 +1418,7 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 </tr>
 </tbody>
 </table></div>
-<h3 id="ch-12-5">一次可复算的半闭眼案例<a aria-label="定位至一次可复算的半闭眼案例" href="#ch-12-5">#</a></h3>
+<h3 id="ch-12-6">一次可复算的半闭眼案例<a aria-label="定位至一次可复算的半闭眼案例" href="#ch-12-6">#</a></h3>
 <p>一份模型切换面捕后，角色自然睁眼时常常只开一半。原配置输入范围为 0.12 到 0.83，平滑为 6，附加眨眼开启。调成 0.06 到 0.40、平滑 4，关闭两侧附加眨眼并保留实时追踪后，使用者确认睁眼恢复。下面用模拟输入复算两套映射。表中数字只表示线性映射的稳定值，不能从这次对照单独判定平滑或附加眨眼的影响。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -1395,26 +1452,26 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 </tbody>
 </table></div>
 <p>同一输入 0.40 在旧配置下只能得到约 39% 的开度。若直接放大眼睛或提高最小开度，可能出现瞪眼或闭不严。其他使用者应以自己两侧的实测值为准，避免把 0.40 当成通用上限。若日常输入远超上限并长期停在 1，逐渐提高上限，恢复半眯眼的变化空间。</p>
-<h3 id="ch-12-6">只读检查两侧映射<a aria-label="定位至只读检查两侧映射" href="#ch-12-6">#</a></h3>
+<h3 id="ch-12-7">只读检查两侧映射<a aria-label="定位至只读检查两侧映射" href="#ch-12-7">#</a></h3>
 <p>用 <code>blink_check.py</code> 读取模型同名的 <code>.vtube.json</code>。脚本只用 Python 标准库，不打开摄像头、不写回文件。下例左右眼依次填入闭眼和自然睁眼的稳定输入。比较新旧配置时，对两份文件使用完全相同的采样值。</p>
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/blink_check.py" ./candidate/Character/Character.vtube.json --left 0.06 0.40 --right 0.06 0.40
 </code></pre></div>
 <p>查看 <code>samples</code> 和 <code>predicted</code> 三个值，顺序为闭眼、输入中点、自然睁眼。中点用于观察过渡。<code>review</code> 标记闭眼预测大于 0.05、睁眼预测低于 0.95 或启用附加眨眼的情况。这两个阈值只是排查提示。工具只支持独立左右眼、递增输入、已限幅的标准 0 至 1 输出。自定义参数、反向映射、特殊眼形和有意合并双眼的工程需按设计人工检查。瞬时平滑、表情叠加与设备丢失追踪不在计算范围内。</p>
-<h3 id="ch-12-7">更新后防止再次半闭<a aria-label="定位至更新后防止再次半闭" href="#ch-12-7">#</a></h3>
+<h3 id="ch-12-8">更新后防止再次半闭<a aria-label="定位至更新后防止再次半闭" href="#ch-12-8">#</a></h3>
 <ol>
 <li>在工作副本里只改有问题的映射。确认 <code>EyeOpenLeft</code> 和 <code>EyeOpenRight</code> 的实际输出目标，单眼测试时留意镜像。保留已认可的眼睛大小、表情、模型身份、快捷键与其他设置。</li>
 <li>正常速度眨眼五次，再做左右单眼、轻笑、转头眨眼、困倦转微笑、清除表情。查看是否一次闭合、松开后正常睁开、眼白没有残留、瞳孔未提前变淡。</li>
 <li>在软件保存并退出后核对实际文件。重新加载并复测自然睁眼和眨眼。后续只修转头、物理或服装时，优先保留已验证的个人配置，发布模板与本机校准分开保存。</li>
 <li>记录哪些结果来自模拟输入、宿主加载、真人跟踪。只做过模拟时保留真人面捕未测的说明。公开案例仅记录必要数值和复查方法，排除个人配置、设备标识与角色素材。</li>
 </ol>
-<h2 id="ch-12-8">表情、动作和热键<a aria-label="定位至表情、动作和热键" href="#ch-12-8">#</a></h2>
+<h2 id="ch-12-9">表情、动作和热键<a aria-label="定位至表情、动作和热键" href="#ch-12-9">#</a></h2>
 <p>先列出每个表情文件、动作组、接管通道、是否互斥、按键组合、触发方式、淡入淡出和还原动作。旧热键与文件名保持一致。新的功能只填空闲组合，按用户习惯选择。没有确认用户需要时，不加入换装、脱衣、大幅手势、永久镜头切换或独立的衣料晃动开关。</p>
 <ul>
 <li>表情切换测试包含 A 开、A 关、A 转 B、B 关、全部清除、同一键重复按。看残留值和视觉恢复。有重叠同名参数时检查实际写入顺序与混合方式。</li>
 <li>动作先在无追踪情况下确认首尾，再开追踪看能否继续说话和眨眼。若动作包含头部轴，确认结束后会平稳归还给面捕。测试中途触发另一短动作和中途归零。</li>
 <li>道具既要检查配置记录，也要检查实际附着点是否变化。保留整份道具文件并不能抵消被修改的图层 ID、DrawOrder 或局部几何变化。</li>
 </ul>
-<h2 id="ch-12-9">单独试装与更新顺序<a aria-label="定位至单独试装与更新顺序" href="#ch-12-9">#</a></h2>
+<h2 id="ch-12-10">单独试装与更新顺序<a aria-label="定位至单独试装与更新顺序" href="#ch-12-10">#</a></h2>
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell"># 两边均只读，报告写到项目工作区
 python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --out "./06_diff.json"
 </code></pre></div>
@@ -1428,7 +1485,7 @@ python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --out "
 <li><strong>验证与回退。</strong> 重载前后核对个人配置与道具的指纹。若宿主写回时间、键顺序或自动字段导致文件变化，逐字段比较身份、输入、热键、物理设置和位置，解释真实差异。加载错误、面捕丢失或热键异常时先恢复匹配的完整版本。确认受测入口后再试一次。</li>
 </ol>
 <p>新会话没有用户要求安装时，交付到独立发布目录即可。随包工具没有自动覆盖、删除旧版或改变软件设置的命令。</p>
-<h2 id="ch-12-10">实机观察表<a aria-label="定位至实机观察表" href="#ch-12-10">#</a></h2>
+<h2 id="ch-12-11">实机观察表<a aria-label="定位至实机观察表" href="#ch-12-11">#</a></h2>
 <p>先用聊天时人像大小，做安静呼吸、短句、轻点头、左右看、快速回中、慢侧移、急停和连续切表情。随后在放大画面做九方向、闭眼开口、四角叠加侧倾，再回聊天大小。用户明确要 OBS 时才去对应场景复核，记录目标画布的分辨率、实际人像高度、裁切、透明效果和遮挡。看不到实机或没有真人追踪时，分别写“编辑器界面未测”“宿主未测”“真人面捕未测”，不要把三者合成一句“正常”。</p><div class="steps"><a href="#ch-11"><small>← 上一章</small>验收矩阵与极限测试</a><a style="text-align:right" href="#ch-13"><small>下一章 →</small>日常预览与效果视频</a></div></section>
 <section id="ch-13" data-name="可重复的预览和正常幅度效果视频" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 13</span><span class="divider"></span>验证与修复</div><h1>可重复的预览和正常幅度效果视频</h1><div class="localtoc"><i>本章</i><a href="#ch-13-1">先分清三种证据</a><a href="#ch-13-2">离屏环境</a><a href="#ch-13-3">从秒数关键点生成逐帧输入</a><a href="#ch-13-4">一条 40 秒正常展示怎么排</a><a href="#ch-13-5">逐项检查成片</a></div>
 <h2 id="ch-13-1">先分清三种证据<a aria-label="定位至先分清三种证据" href="#ch-13-1">#</a></h2>
@@ -1657,14 +1714,27 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <td>原尺寸和实际小窗</td>
 </tr>
 <tr>
+<td>调整头高后眼白与睫毛分开</td>
+<td>对比各层装配框位移和父级变换</td>
+<td>从干净基准按层复制坐标，排除共享数组多次累加，保留原 UV</td>
+<td>第 19 章转面、临近闭眼、单眼与笑眼</td>
+</tr>
+<tr>
+<td>发梢动时五官也漂</td>
+<td>固定角度，在中性姿态只推发梢、刘海或头饰</td>
+<td>眼区、脸和嘴避开局部头发变形器。检查每层真实顶点位移</td>
+<td>第 09 章单轴测试，再叠侧倾和眨眼</td>
+</tr>
+<tr>
 <td>转头后脖子变长或粗</td>
 <td>锁身体只动头，量下巴到领口距离与颈宽</td>
-<td>分开改变遮挡和脖子几何，保护原宽度，修前后项圈弧线</td>
+<td>分开改变遮挡和脖子几何，保护原宽度，按第 19 章分开修正中性高度、俯仰增量与项圈弧线</td>
 <td>点头、抬头和侧倾</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="ch-14-4">衣服、附件和物理<a aria-label="定位至衣服、附件和物理" href="#ch-14-4">#</a></h2>
+<p>若裙褶被袖口拉动、摆裙时手指一起偏、转头时乐器和下摆同时抽动，按第 09 章分开测驱动和变形归属。先查物理输入表，再单独推每个物理输出。在两层反向达到峰值时，把衬底、衣边、遮挡物逐一隐藏，检查重复轮廓和漏底。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -2072,6 +2142,16 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <td>conflicts.json、pairs.csv、face.csv、counts.json</td>
 </tr>
 <tr>
+<td><code>physics_probe.py</code></td>
+<td>解析物理链并逐个推动输出，详见第 09 章</td>
+<td>links.csv、effects.csv、summary.json 和可选 track.csv</td>
+</tr>
+<tr>
+<td><code>turn_check.py</code></td>
+<td>中性像素标记与标准角度，按第 19 章指定眨眼姿态</td>
+<td>turn.csv、review.csv、anchors.csv、summary.json 和可选眨眼表</td>
+</tr>
+<tr>
 <td><code>stress.py</code></td>
 <td>默认快速抽样，<code>--full</code> 扩大，<code>--csv</code> 按实测重放</td>
 <td>stress.json、samples.csv，可加锚点</td>
@@ -2127,6 +2207,10 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <td>37 个常见标记名，另补当前角色需要的发饰、轮廓或关节。记录测量来源与置信度</td>
 </tr>
 <tr>
+<td><code>assets/turn-points.csv</code></td>
+<td>画布原点在左上，填真实网格 ID 与中性像素。下巴与领口必填，颈宽与两眼成组可选</td>
+</tr>
+<tr>
 <td><code>assets/anchors.csv</code></td>
 <td>已确认的实际三角形编号和重心权重，给 <code>stress.py</code> 使用</td>
 </tr>
@@ -2156,7 +2240,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 </tr>
 <tr>
 <td><code>assets/checks.csv</code></td>
-<td>13 项默认均为未测。按当前需求补项，写本次证据</td>
+<td>23 项默认均为未测。按当前需求补项，写本次证据</td>
 </tr>
 <tr>
 <td><code>assets/handoff.md</code></td>
@@ -2269,6 +2353,7 @@ python "$S/scripts/stress.py" ./17_build/Character ./17_verify --csv ./17_movie/
 <li>开合从 1 经 0.65、0.32、0.10 到 0，再经 0.10、0.35、0.70 回到 1。保留九帧。各选一块不被眼睑、发梢或动态腮红覆盖的眼下区域，同机位计算相对首帧的变化像素数和平均绝对差。同时放大目检整片眼皮，局部差异为零只能说明该区域稳定。</li>
 <li>额外测一次半闭表情叠加自然眨眼。如果瞳孔提前变淡，分别检查眼白遮罩与瞳孔自身透明度。避免两次衰减。以闭合量为例，可在 0、0.87、1 三处设可见度 1、1、0，再根据实际睑缘相交点前后细调。测试 0.86、0.90、0.96 与完全闭合，确认没有亮点透出。开合量和闭合量的方向相反。</li>
 </ol>
+<p>转面后再测一次临近闭眼。第 19 章的 <code>--blink-at</code> 能以相同姿势生成连续开合、单眼与双眼的 57 帧检查表。若移动头部后眼白漂移，先对比装配框和遮罩的实际位移，再调透明度。摄像头的全开标定另看第 12 章。</p>
 <h2 id="ch-18-3">保留闭嘴线，单独处理刚开口的几帧<a aria-label="定位至保留闭嘴线，单独处理刚开口的几帧" href="#ch-18-3">#</a></h2>
 <p>先固定默认嘴角和嘴宽。原画只画了闭唇时，另存头部局部参考，按相同表情、角度和光照生成轻张嘴的补绘，保留可用的内壁暗部、上齿、舌面与高光。用两嘴角和中线反算口腔贴图到原画的比例。小口型可把局部纹理按原画口宽的 2 至 4 倍保存，网格依旧使用画布坐标。检查图集打包后是否被降采样，透明边是否混入肤色或黑底。</p>
 <ul>
@@ -2347,8 +2432,126 @@ python "$S/scripts/preview.py" ./candidate/Character ./face --csv ./cases/face.c
 </ul>
 <h2 id="ch-18-6">交付前在全新目录再走一次<a aria-label="定位至交付前在全新目录再走一次" href="#ch-18-6">#</a></h2>
 <p>解压运行包，检查入口、大小写、相对路径、贴图和热键引用。对比受测模型与交付模型的文件哈希，确认预览两机位的逐帧输入相同。用交付拆件和锁定的图集布局重建，校验参数、几何、物理、图集与运行包一致性。工程回读和编辑器界面另存分别记录。若构建器有源图提示，列出提示和实际留存的可编辑材料。</p>
-<p>验证宿主时优先用独立副本，记录加载的网格数、取景、按钮触发、动作起止和复位。测试用的自动播放、强制参数、临时按钮页和截图取景不要带入正式包。未实际使用的摄像头、麦克风、键盘和直播软件分别标为未测。安装到现用目录前按第 12 章留好备份和回退入口。公开工作流时仅挑选通用文档、脚本和空模板，在压缩包内再次检查文件名和内容。</p><div class="steps"><a href="#ch-17"><small>← 上一章</small>单部件端到端练习</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
-<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
+<p>验证宿主时优先用独立副本，记录加载的网格数、取景、按钮触发、动作起止和复位。测试用的自动播放、强制参数、临时按钮页和截图取景不要带入正式包。未实际使用的摄像头、麦克风、键盘和直播软件分别标为未测。安装到现用目录前按第 12 章留好备份和回退入口。公开工作流时仅挑选通用文档、脚本和空模板，在压缩包内再次检查文件名和内容。</p><div class="steps"><a href="#ch-17"><small>← 上一章</small>单部件端到端练习</a><a style="text-align:right" href="#ch-19"><small>下一章 →</small>转头、颈长与闭眼</a></div></section>
+<section id="ch-19" data-name="转头、颈长与闭眼的联合复查" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 19</span><span class="divider"></span>交接与实操</div><h1>转头、颈长与闭眼的联合复查</h1><div class="localtoc"><i>本章</i><a href="#ch-19-1">先用三次开关定位</a><a href="#ch-19-2">先修支点，再修末段</a><a href="#ch-19-3">防止整头下移时眼睛错层</a><a href="#ch-19-4">准备标记表</a><a href="#ch-19-5">一次跑完转面与临近闭眼检查</a><a href="#ch-19-6">报告怎么读</a></div>
+<h2 id="ch-19-1">先用三次开关定位<a aria-label="定位至先用三次开关定位" href="#ch-19-1">#</a></h2>
+<p>先留存已认可版本，固定画布、镜头和观察背景，确认角色左右与画面左右。用同一组参数回放基准和候选。若是单图重建，另保留原画同尺度视图，标出补绘区域。按以下顺序一次只放开一类输入。</p>
+<ol>
+<li><strong>只开头部。</strong> 身体、视线、呼吸、嘴型、表情和物理保持中性。取正脸、左右、抬低头、四角和侧倾。量下巴到领口的纵向距离、颈宽、两眼各自的跨度，再看发旋、脸缘、鼻尖和嘴角。</li>
+<li><strong>再开身体。</strong> 对比只转头、只转身、同向和反向四组。头身一起动时才显得脖子长，检查身体父级、颈根和衣领的运动归属。不要先改面捕灵敏度。</li>
+<li><strong>最后开动态。</strong> 逐项恢复物理、表情、自动眨眼和追踪。慢转、急停、反向、回正，各加一次单眼和双眼眨动。只在真人输入时异常，按第 12 章查双眼映射和重复驱动。</li>
+</ol>
+<h2 id="ch-19-2">先修支点，再修末段<a aria-label="定位至先修支点，再修末段" href="#ch-19-2">#</a></h2>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>怎样区分</th>
+<th>在副本里先改哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正脸就显得颈长</td>
+<td>同尺度比原画的下巴、领口与肩线。隐藏前后发排除遮挡错觉</td>
+<td>肩线和领口正确时，连同发旋、脸缘、五官和饰品一起小步下调头组。保护原来的颈宽</td>
+</tr>
+<tr>
+<td>只有抬头时变长</td>
+<td>保持身体不动，逐档记录下巴与领口的纵坐标。另看侧倾后的颅底</td>
+<td>校正颅底支点、下颌底面与抬头上段的升幅。保留中性和低头方向，检查压领与穿透</td>
+</tr>
+<tr>
+<td>转头把脖子拉斜</td>
+<td>隐藏头发和下巴投影，单看颈根两侧及领口是否跟随鼻尖</td>
+<td>颈根与衣领归躯干，颈顶留足被脸盖住的皮肤。按需给上沿少量跟随，避免整条颈部套用头部变形</td>
+</tr>
+<tr>
+<td>头没过去，眼睛已过去</td>
+<td>锁视线，看眼角中点相对下巴的位移，再比脸颊、鼻与口</td>
+<td>去掉重复的父子平移。修正远侧眼眶压缩和脸缘转向，再让鬓发随颊侧深度变化。保持近眼体积</td>
+</tr>
+<tr>
+<td>动头时出现色带或断口</td>
+<td>分别隐藏后发、下巴投影、颈部、前发，换深浅底观察哪层先断</td>
+<td>颈部底色连续延伸至下巴内侧。下巴阴影单层裁在颈部，头部驱动阴影位置。前后发按实际遮挡分层，肩部附近逐渐减弱发尾跟随</td>
+</tr>
+<tr>
+<td>正面能闭眼，侧面有紫点、白线或重睫毛</td>
+<td>在相同姿势单独看眼白、虹膜、上睑和最后合成</td>
+<td>眼白与睑弧共享转面。检查虹膜裁切与绘制顺序，处理接近全闭的过渡段。保留自然睁眼的高度和已校准的映射</td>
+</tr>
+</tbody>
+</table></div>
+<p>同机位比较时，先对齐肩线或躯干稳定点。每一版若改用下巴对齐，会把要测的颈长变化消掉。下巴到领口是画面投影，侧倾可自然改变这个量。需要判断皮肤是否被拉长时，再在颈部同一网格上标记两组纵向点，并观察颈根宽度和纹理拉伸。</p>
+<h2 id="ch-19-3">防止整头下移时眼睛错层<a aria-label="定位至防止整头下移时眼睛错层" href="#ch-19-3">#</a></h2>
+<p>同一批眼白、眼睑和遮罩可能共用一份裁切框对象。逐层原地累加位移，会让引用它的层被移动多次。一次改头高后若出现眼白漂移，先比装配数据，再动关键形。</p>
+<ul>
+<li>源裁切框、图集 UV、装配框和变形器局部坐标分开保管。用当前版本的干净基准构建候选。修改中性位置可选头部父级或装配坐标其中一处，检查已有关键形用的坐标空间。</li>
+<li>下面的示例只用于以左上角和宽高表示的装配框。它为每层分配独立的新数组，源裁切信息保持只读。若框存的是两个角，两个纵坐标要一起平移。</li>
+<li>构建前断言所有目标层的纵向差恰好等于一次偏移，横向、宽高和未选图层不变。核对显隐替换层、裁切源、发根和投影。重新加载运行模型复验顶点，避免数据正确但父级又变换一次。</li>
+</ul>
+<div class="codebox"><div class="codehead">JAVASCRIPT<button>复制代码</button></div><pre><code class="language-javascript">function placeHead(baseLayers, headIds, dy) {
+  return baseLayers.map(layer =&gt; {
+    const [x, y, w, h] = layer.box
+    const shift = headIds.has(layer.id) ? dy : 0
+    return { ...layer, box: [x, y + shift, w, h] }
+  })
+}
+</code></pre></div>
+<h2 id="ch-19-4">准备标记表<a aria-label="定位至准备标记表" href="#ch-19-4">#</a></h2>
+<p>使用第 03 章的 Python、NumPy 和可信本机 Core。将 <code>assets/turn-points.csv</code> 复制到项目工作区。以模型默认参数下的<strong>原始画布像素</strong>填写，左上为原点，向右、向下为正。勿填图集 UV、部件局部坐标、直播窗口或缩放截图坐标。Core 坐标转画布时，横向为原点加坐标乘每单位像素数，纵向为原点减坐标乘每单位像素数。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>point</th>
+<th>drawable、x、y 怎么选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chin</code>、<code>collar</code></td>
+<td>必填。下巴尖内侧与领口稳定中点。领口被挡时选择可重复定位的衣领点并记录偏移。没有领口可改用肩线中点，交接时注明</td>
+</tr>
+<tr>
+<td><code>neck_a</code>、<code>neck_b</code></td>
+<td>可选，成对填。中性颈部相同高度的两侧，避开描边外空白、阴影和发丝</td>
+</tr>
+<tr>
+<td><code>eye_a_outer</code>、<code>eye_a_inner</code>、<code>eye_b_inner</code>、<code>eye_b_outer</code></td>
+<td>可选，四个一起填。按未镜像画面的左眼区 A、右眼区 B 记录眼眶两端。不要取随视线移动的瞳孔</td>
+</tr>
+<tr>
+<td><code>nose</code>、<code>lip</code>、<code>crown</code>、<code>fringe</code></td>
+<td>鼻尖、闭唇中点、发旋和一处鬓发。允许追加小写英文字母开头、仅含小写字母、数字或下划线的点名，如 <code>neck_top</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>drawable</code> 填 Core 的实际 ArtMesh ID。未使用的行保留点名，后三格全空。工具在指定网格中用中性点求三角形与重心权重，之后固定跟踪同一片。落在网格外会报错。网格内也可能是透明像素或被另一层遮住，必须对照原画确认。重拓扑或移动过头部后，新旧版分别标记相同的解剖位置，不能照搬旧三角形索引或旧屏幕坐标。</p>
+<h2 id="ch-19-5">一次跑完转面与临近闭眼检查<a aria-label="定位至一次跑完转面与临近闭眼检查" href="#ch-19-5">#</a></h2>
+<p><code>$S</code> 是技能根目录。先在项目目录准备好标记表。下面的例子假定有标准头部参数、双眼开合为 0 闭 1 睁，输出目录均未创建。没有标准双眼轴时去掉 <code>--blink-at 0</code>，另做项目专用轨迹。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/turn_check.py" ./candidate/Character ./points.csv ./turn --blink-at 0
+python "$S/scripts/stress.py" ./candidate/Character ./geometry --csv ./turn/turn.csv --anchors ./turn/anchors.csv
+python "$S/scripts/preview.py" ./candidate/Character ./angles --csv ./turn/review.csv --fps 1 --warmup 0
+python "$S/scripts/preview.py" ./candidate/Character ./blink --csv ./turn/blink-0.csv --fps 1 --warmup 0
+</code></pre></div>
+<ol>
+<li><code>turn.csv</code> 的 <code>sample</code> 从 0 开始，0 为中性。每个存在的标准 X、Y 轴从默认值到两端各分 6 段，Z 取默认值和两端，去重后做组合。三轴完整且默认值在内部时是 13 × 13 × 3 共 507 组。<code>--half 1</code> 可先试跑 27 组。采样顺序用于找问题，不能直接当实时动作。</li>
+<li><code>summary.json</code> 包含 MOC 和标记表指纹、各指标中性值、极值、编号及参数。<code>review.csv</code> 保留中性、各轴和组合端点及指标极值候选。编号对应 <code>turn.csv</code>，预览文件按筛选后的行序编号。一次极值不等于缺陷，要检查前后邻点和反方向。</li>
+<li><code>anchors.csv</code> 可直接给 <code>stress.py</code>。后者会在 CSV 前多测一个默认态。对同一模型按上面命令重放，<code>turn.csv</code> 的样本 0 对应几何报告样本 1。先查是否有翻转，再看接缝、眼角和发影。网格通过无法证明观感通过。</li>
+<li><code>blink-0.csv</code> 依次测试双眼、仅 L、仅 R 各 19 帧。每组从 1 经 0.65、0.35、0.23、0.17、0.12、0.09、0.065、0.03 到 0，再沿原路睁开。L 和 R 指参数名，核对显示镜像。选出问题姿态后，保持相同模型与采样密度，用新的输出目录和 <code>--blink-at 0 N</code> 再跑，N 换为该行 <code>sample</code>。得到 <code>blink-N.csv</code> 后也交给预览和几何检查。<code>--fps 1</code> 在这里用于每行取一张图。</li>
+<li>默认表检查常规眼睛。另复制一份表，按该角色真实的笑眼或困倦参数补列。在对应表情下叠一次单眼与双眼闭合。放大核对接近全闭时最后一条可见亮边，同时检查完全闭合与重新张开。遮罩或图层的数值透明度不能直接说明合成画面有无露点。</li>
+<li>比较另一版本时，用它自己的标记表和新输出目录，按真实 X、Y、Z 参数配对。如果参数范围改变，先取重叠范围重新采样。最后按第 13 章固定头部近景检查，再回到正常直播比例，按第 12 章验证实际宿主。</li>
+</ol>
+<h2 id="ch-19-6">报告怎么读<a aria-label="定位至报告怎么读" href="#ch-19-6">#</a></h2>
+<ul>
+<li><code>gapY</code> 为领口 y 减下巴 y。<code>gapDelta</code> 为它相对中性的变化。用同一画布比较像素，不同倍率下先除以各自中性瞳距或已确认的稳定尺寸。不要把某个角色的像素目标写成全局阈值。</li>
+<li><code>neckWidth</code> 为两颈点的直线距离。<code>neckVsCollarX</code> 为颈部中点相对衣领的横向位移变化。宽度恒定仍可能整段滑移。结合 <code>chinVsCollarX</code> 与表内各点的 <code>.x</code>、<code>.y</code> 检查。</li>
+<li><code>eyeScaleA</code>、<code>eyeScaleB</code> 分别是当前眼宽除以本眼中性眼宽，<code>eyeScaleDiff</code> 为二者之差的绝对值。若两眼一起被压扁，差值仍可能很小，所以必须同时看两条曲线。<code>eyesVsChinX</code> 比较四个眼角的平均横向位移与下巴横向位移。与鼻尖、嘴角、发旋一起读，判断透视还是错层。</li>
+<li>假设中性间距为 40，抬头时为 52，同机位修正后变成 34 和 46。两版抬头增量仍为 12，说明只改变了静态位置。若抬头仍不自然，应单独调整上段，复测四角和侧倾。此例仅解释差值。</li>
+</ul>
+<p>交接时写明同机位基准、变更范围、最差姿态的实际输入、复测画面及仍未测试的条件。原画、坐标表、配置、报告和渲染帧留在角色项目内。公开方法包只保留空模板、通用工具和文字方法。</p><div class="steps"><a href="#ch-18"><small>← 上一章</small>单图头脸与表情复查</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
+<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label><label><input type="checkbox">中性颈长与抬头增量及颈宽</label><label><input type="checkbox">头发与颈根分层及下巴投影</label><label><input type="checkbox">转面眼宽与临近闭眼遮挡</label><label><input type="checkbox">安装身份与原设置指纹复查</label><label><input type="checkbox">头发物理与脸眼隔离及发根稳定</label><label><input type="checkbox">裙摆与袖口附件独立及反向接缝</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
 <div id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -2408,7 +2611,7 @@ function visit(){
  })
  const title=chapter.dataset.name
  one('.crumb').replaceChildren()
- const num=document.createElement('b');num.textContent=String(active+1).padStart(2,'0')+' / 19'
+ const num=document.createElement('b');num.textContent=String(active+1).padStart(2,'0')+' / '+chapters.length
  one('.crumb').append(num,chapter.dataset.group)
  document.title=title+' · Live2D 制作工作流'
  menu(false)

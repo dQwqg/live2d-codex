@@ -57,6 +57,8 @@
 | `core_probe.py` | 检查器内部模块 | Core 参数、网格、索引、面积及不透明度 |
 | `blink_check.py` | 读取双眼映射与两侧采样值，详见第 12 章 | 在终端显示稳定开度估算与复查提示 |
 | `regression.py` | 核对同组覆盖参数和驱动冲突，详见第 18 章 | conflicts.json、pairs.csv、face.csv、counts.json |
+| `physics_probe.py` | 解析物理链并逐个推动输出，详见第 09 章 | links.csv、effects.csv、summary.json 和可选 track.csv |
+| `turn_check.py` | 中性像素标记与标准角度，按第 19 章指定眨眼姿态 | turn.csv、review.csv、anchors.csv、summary.json 和可选眨眼表 |
 | `stress.py` | 默认快速抽样，`--full` 扩大，`--csv` 按实测重放 | stress.json、samples.csv，可加锚点 |
 | `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
 | `tracks.py` | 从时间关键点生成测试动作和逐帧表 | Test.motion3.json、preview.csv、track-info.json |
@@ -73,6 +75,7 @@
 |---|---|
 | `assets/layer-map.csv` | 第 02 章输入，不改表头。每一行与当前角色部件对应 |
 | `assets/landmarks.csv` | 37 个常见标记名，另补当前角色需要的发饰、轮廓或关节。记录测量来源与置信度 |
+| `assets/turn-points.csv` | 画布原点在左上，填真实网格 ID 与中性像素。下巴与领口必填，颈宽与两眼成组可选 |
 | `assets/anchors.csv` | 已确认的实际三角形编号和重心权重，给 `stress.py` 使用 |
 | `assets/eye-profile.csv` | 由画面左向右测量一眼的上下睑和闭眼弧线，供第 07 章练习使用 |
 | `assets/controls.csv` | 每个通道的所有者、默认值、来源、冲突及热键 |
@@ -80,7 +83,7 @@
 | `assets/pairs.csv` | 接缝名称及两个真实图层 ID，提供给 `contact.py` |
 | `assets/contacts.csv` | 每一对接缝的静止和动态覆盖，保留局部画面证据 |
 | `assets/defects.csv` | 从最小复现到回归，一项故障一行 |
-| `assets/checks.csv` | 13 项默认均为未测。按当前需求补项，写本次证据 |
+| `assets/checks.csv` | 23 项默认均为未测。按当前需求补项，写本次证据 |
 | `assets/handoff.md` | 填好后留在本角色项目。复用方法时发空白版 |
 | `assets/demo-keyframes.csv` | 第 13 章新写的六秒数学输入练习。先按当前模型改列名、范围与起终值 |
 

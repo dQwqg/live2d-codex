@@ -1,0 +1,68 @@
+# Live2D 制作工作流 · Codex
+
+从角色原画、分层 PSD、透明 PNG 或已有 Live2D 工程出发，按步骤完成素材整理、网格绑定、动态调校与验收。既能用来制作新角色，也可以用来接手旧模型，定位某个角度、表情或动作下的问题。
+
+**[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
+
+包含 18 章中文操作指南、15 个通用工具模块、12 份记录模板和练习资料。离线手册支持全文搜索、代码复制、章节导航与验收清单。
+
+## 第一次使用
+
+1. 下载完整 ZIP 并解压。把 `live2d-rig-workflow` 目录和本次要处理的角色素材交给 Codex，或在会话中明确指定它们的位置。
+2. 复制下面的指令，把最后一句改成自己的制作目标。
+3. 按 [构建环境](./live2d-rig-workflow/references/03-build.md) 检查本机依赖。首次试跑可用一张自备透明挂件 PNG，跟做 [单部件练习](./live2d-rig-workflow/references/17-lab.md)。
+
+```text
+先读 live2d-rig-workflow/SKILL.md 和 references/00-start.md，按这次任务选读对应章节。
+只使用我本次提供的素材。先核对原画、现有模型与版本，在独立工程副本上实际制作。
+保留原画的五官、比例、线条和纹理，不要用 SVG 重画角色或用整图平移模拟绑定。
+先检查静态还原，再做头脸、表情、发丝、身体与物理。日常幅度与极限组合分开验收。
+交付实际文件、同尺度对照、检查记录和未验证事项。未经要求不要替换正在使用的模型或配置。
+本轮目标是……
+```
+
+### 作为 Codex 技能使用
+
+将完整的 `live2d-rig-workflow` 目录放入自己的 Codex 技能目录，保留 `SKILL.md`、`agents`、`references`、`scripts` 和 `assets` 的相对位置。开启新会话后可以这样调用。
+
+```text
+$live2d-rig-workflow 请用我提供的原画和拆件制作模型，先完成单眼眨动和视线测试，再继续整脸绑定。
+```
+
+也可以直接向会话提供 [SKILL.md](./live2d-rig-workflow/SKILL.md) 所在的完整目录。正式工程和输出请放在技能目录外。
+
+## 按任务查阅
+
+| 想做什么 | 先读哪些章节 |
+| --- | --- |
+| 接手新角色或已有模型 | [00 接手与基准](./live2d-rig-workflow/references/00-start.md) · [03 环境与依赖](./live2d-rig-workflow/references/03-build.md) |
+| 处理原图、PSD 和透明拆件 | [01 拆层与还原](./live2d-rig-workflow/references/01-art.md) · [02 坐标、透明边与图集](./live2d-rig-workflow/references/02-atlas.md) |
+| 绑定网格、变形器和关键形 | [05 新角色绑定](./live2d-rig-workflow/references/05-new.md) · [04 编译与回读](./live2d-rig-workflow/references/04-engine.md) |
+| 调整转头透视、眨眼和口型 | [06 头部转面](./live2d-rig-workflow/references/06-head.md) · [07 五官、表情与单眼练习](./live2d-rig-workflow/references/07-face.md) |
+| 修复发旋、投影与颈部错位 | [08 发丝、阴影与项圈](./live2d-rig-workflow/references/08-hair.md) |
+| 调整胸前衣料弹性、手臂与腰链 | [09 跟随与回弹](./live2d-rig-workflow/references/09-physics.md) · [10 手臂与饰品](./live2d-rig-workflow/references/10-limbs.md) |
+| 排查脸部变形、接缝和网格翻转 | [11 验收与极限组合](./live2d-rig-workflow/references/11-qa.md) · [14 故障排查](./live2d-rig-workflow/references/14-faults.md) |
+| 配置面捕、热键或保留个人设置更新 | [12 VTube Studio](./live2d-rig-workflow/references/12-vts.md) |
+| 制作正常幅度的模型展示视频 | [13 离屏预览和效果视频](./live2d-rig-workflow/references/13-video.md) |
+| 暂停、恢复和跨会话交接 | [15 工程交接](./live2d-rig-workflow/references/15-handoff.md) · [交接表](./live2d-rig-workflow/assets/handoff.md) |
+| 查看参数规模、脚本和测试口径 | [16 工具与数值索引](./live2d-rig-workflow/references/16-data.md) · [17 端到端练习](./live2d-rig-workflow/references/17-lab.md) |
+
+## 本地工具
+
+[脚本目录](./live2d-rig-workflow/scripts) 提供素材盘点、图集打包、绑定数据检查、模型编译、逐帧预览、几何压力测试和接缝重叠检测。[模板目录](./live2d-rig-workflow/assets) 提供图层表、五官标记、物理调校、验收与交接记录。
+
+在仓库根目录运行以下命令检查依赖或查看帮助。
+
+```powershell
+python ./live2d-rig-workflow/scripts/workspace.py doctor
+python ./live2d-rig-workflow/scripts/materials.py --help
+python ./live2d-rig-workflow/scripts/audit.py --help
+```
+
+- 基础盘点以 Python 3.12 为参考。自动排图集使用 Node.js、sharp 和 maxrects-packer。
+- 通用编译路线在 Windows x64 环境测试，需要匹配的本地作者工具库与 JVM。Core 检查、离屏预览和视频导出另有依赖，详见第 03、13 章。
+- 每个角色都需要自己的拆件、标记、网格与关键形。手册中的工程规模和数值只作参考。离线几何和程序回读无法代替最终的编辑器、VTube Studio 与真人面捕验收。
+
+## 素材范围
+
+本仓库只分享制作方法、通用程序、表格与独立数值练习。请自备有权使用的角色素材及相应软件。仓库不含角色原画、PSD、纹理图集、角色模型、原项目源码、个人直播配置或第三方运行库。

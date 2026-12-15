@@ -17,7 +17,7 @@ EYES = ("eye_a_outer", "eye_a_inner", "eye_b_inner", "eye_b_outer")
 NECK = ("neck_a", "neck_b")
 
 
-def bind(m, file):
+def bind_points(m, file, *, required=("chin", "collar"), groups=(NECK, EYES)):
     """在指定图层中选定中性三角形。共享边上取最靠内的一片，不做最近点吸附。"""
     result = {}
     scale = np.array([m.ppu, -m.ppu])
@@ -46,11 +46,16 @@ def bind(m, file):
             need(w[k].min() >= -1e-6, "点在指定网格外，请核对画布坐标和图层 " + name)
             weights = np.maximum(0, w[k])
             result[name] = (owner, int(good[k]), weights / weights.sum())
-    need({"chin", "collar"} <= result.keys(), "至少填写 chin 和 collar")
-    for group in (NECK, EYES):
+    need(result, "请至少填写一个有效标记")
+    need(set(required) <= result.keys(), "至少填写 " + ", ".join(required))
+    for group in groups:
         count = len(result.keys() & set(group))
         need(count in (0, len(group)), "成组填写或整组留空 " + ", ".join(group))
     return result
+
+
+def bind(m, file):
+    return bind_points(m, file)
 
 
 def positions(m, points):

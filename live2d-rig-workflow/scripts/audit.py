@@ -1,4 +1,4 @@
-"""离线审计运行目录或 model3.json。不会启动 VTS，不替换文件。仅 --core 加载用户指定的本机 Core。"""
+"""离线审计模型目录或 model3.json。--compare 比较更新，--verify 复验。只读模型，--core 使用本机 Core。"""
 
 import argparse
 import itertools
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from materials import need, png_info
 from workspace import load as read
-from workspace import safe_rel, save, sha, unsafe
+from workspace import confined, safe_rel, save, sha, unsafe
 
 
 def unique(seq, label):
@@ -102,7 +102,7 @@ def validate_physics(doc):
             need(a["Minimum"] <= a["Default"] <= a["Maximum"], "物理归一化范围错误 " + g["Id"])
 
 
-def audit(arg, graph=None, core=False):
+def audit(arg, graph=None, core=False, *, snapshot=None):
     model = get_model(arg)
     folder = model.parent
     files = {model.name: sha(model)}
@@ -231,6 +231,7 @@ def audit(arg, graph=None, core=False):
         used.update(destinations)
         if len(destinations) != len(set(destinations)):
             warnings.append("多组物理共写同一参数，请检查叠加")
+    runtime = dict(files)
     tracking = []
     keys = []
     vt = model.with_name(model.name.removesuffix(".model3.json") + ".vtube.json")
@@ -287,6 +288,8 @@ def audit(arg, graph=None, core=False):
         need(used <= set(m.names), "Core 缺被引用参数")
         if ids is not None:
             need(set(m.names) == ids, "Core 与 CDI 或工程参数不一致")
+        pages_in_use = m.arrays["TextureIndices"]
+        need(np.all((pages_in_use >= 0) & (pages_in_use < len(pages))), "Core 引用无效图集页")
         if graph is not None:
             m.matches(graph)
         total = 0
@@ -341,56 +344,200 @@ def audit(arg, graph=None, core=False):
             minAreaRatio=worst,
             where=least,
         )
+    if snapshot is not None:
+        snapshot.update(
+            runtime=runtime,
+            tracking=set(tracking),
+            ids=set(m.names) if core else ids,
+            core=m if core else None,
+            keys={k["Action"] + "/" + str(k.get("File")) for k in keys},
+            actions={"ToggleExpression/" + k for k in exp} | {"TriggerAnimation/" + k for k in anims},
+        )
     return result
 
 
-def compare(current, incoming):
-    a = audit(current)
-    b = audit(incoming)
-    src = a["files"]
-    new = b["files"]
-    changed = [k for k in src.keys() & new.keys() if src[k] != new[k]]
-    changes = sorted(
-        x for x in changed if not x.endswith(".vtube.json") and x != "items_pinned_to_model.json"
-    )
-    reject = sorted(set(changed) - set(changes))
-    old = get_model(current).parent
-    protected = sorted(
-        [p.name for p in old.glob("*.vtube.json")]
-        + (["items_pinned_to_model.json"] if (old / "items_pinned_to_model.json").exists() else [])
-    )
+def digest(record):
+    import hashlib
+
+    data = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def protected_files(entry):
+    """Only named profiles, their local icon and pinned items. Never serialize their contents."""
+    root = entry.parent
+    paths = {p.name for p in root.glob("*.vtube.json")}
+    pinned = "items_pinned_to_model.json"
+    if (root / pinned).exists():
+        paths.add(pinned)
+    vt = entry.with_name(entry.name.removesuffix(".model3.json") + ".vtube.json")
+    if vt.is_file():
+        icon = read(confined(root, vt.name))["FileReferences"].get("Icon")
+        if icon:
+            paths.add(safe_rel(icon).as_posix())
+    return {k: sha(confined(root, k)) for k in sorted(paths)}
+
+
+def core_diff(a, b):
+    """Match by ID, preserving information about order, UV and local mesh topology."""
+    import numpy as np
+
+    def limits(m, name):
+        i = m.index[name]
+        return [float(v[i]) for v in (m.min, m.rest, m.max)]
+
+    def diff(m, i, n, j):
+        reasons = []
+        if not np.array_equal(m.indices[i], n.indices[j]) or len(m.uv[i]) != len(n.uv[j]):
+            reasons.append("topology")
+        if not np.array_equal(m.uv[i], n.uv[j]):
+            reasons.append("uv")
+        if m.arrays["TextureIndices"][i] != n.arrays["TextureIndices"][j]:
+            reasons.append("texture")
+        if m.maskmap[m.ids[i]] != n.maskmap[n.ids[j]] or m.flags[i] != n.flags[j]:
+            reasons.append("masksOrFlags")
+        for k in sorted(m.orders.keys() & n.orders.keys()):
+            if m.orders[k][i] != n.orders[k][j]:
+                reasons.append("neutral" + k)
+        if m.alphas[i] != n.alphas[j]:
+            reasons.append("neutralOpacity")
+        if not np.array_equal(m.coords[i], n.coords[j]):
+            reasons.append("neutralPosition")
+        return reasons
+
+    a.set({})
+    b.set({})
+    pa, pb = set(a.names), set(b.names)
+    da, db = set(a.ids), set(b.ids)
+    ai, bi = ({name: i for i, name in enumerate(m.ids)} for m in (a, b))
+    limits_changed = {}
+    for k in sorted(pa & pb):
+        x, y = limits(a, k), limits(b, k)
+        if x != y:
+            limits_changed[k] = {"before": x, "after": y}
+    changes = {}
+    for k in sorted(da & db):
+        detail = diff(a, ai[k], b, bi[k])
+        if detail:
+            changes[k] = detail
     return dict(
-        mode="只读差异，未安装。以模型引用集合为限，非引用附件保持原样。",
+        parametersRemoved=sorted(pa - pb),
+        parametersAdded=sorted(pb - pa),
+        limitsChanged=limits_changed,
+        parameterOrderSame=a.names == b.names,
+        drawablesRemoved=sorted(da - db),
+        drawablesAdded=sorted(db - da),
+        drawableIdOrderSame=a.ids == b.ids,
+        neutralOrderChecks=sorted(a.orders.keys() & b.orders.keys()),
+        canvasSame=(a.canvas, a.origin, a.ppu) == (b.canvas, b.origin, b.ppu),
+        meshChanges=changes,
+    )
+
+
+def compare(current, incoming, *, core=False, graph=None, verify=None):
+    import os
+
+    old, new = get_model(current), get_model(incoming)
+    left, right = {}, {}
+    a = audit(old, core=core, snapshot=left)
+    b = audit(new, graph, core=core, snapshot=right)
+    src, dst = left["runtime"], right["runtime"]
+    protected = protected_files(old)
+    other = protected_files(new)
+    changed = {k for k in src.keys() & dst.keys() if src[k] != dst[k]}
+    conflicts = {k for k in protected.keys() & other.keys() if protected[k] != other[k]}
+    reserved = {k.casefold() for k in protected}
+    collisions = sorted(k for k in dst if k.casefold() in reserved and dst[k] != protected.get(k))
+    changes = sorted(changed - set(collisions))
+    warnings = list(a["warnings"] + b["warnings"])
+    if old.name != new.name:
+        warnings.append("入口名变化，先确认现用配置引用，不能按同名更新")
+    if collisions:
+        warnings.append("候选运行资源与现用保护文件冲突，请先解决文件命名")
+    ids = right["ids"]
+    missing = sorted(left["tracking"] - ids) if ids is not None else None
+    lost = sorted((left["keys"] & left["actions"]) - right["actions"])
+    if missing:
+        warnings.append("现用面捕输出在候选中缺失")
+    if lost:
+        warnings.append("现用热键的表情或动作引用在候选中缺失")
+    if ids is None:
+        warnings.append("未取得候选参数清单，无法核对现用输出")
+    if not core:
+        warnings.append("未检查 Core 参数范围、网格和姿态")
+    pair = core_diff(left["core"], right["core"]) if core else None
+    if pair:
+        if pair["limitsChanged"] or pair["parametersRemoved"]:
+            warnings.append("参数范围、默认值或集合有变化，复核现用映射和表情")
+        if not pair["drawableIdOrderSame"] or not pair["canvasSame"] or pair["meshChanges"]:
+            warnings.append("画布、图层序列或网格有变化，检查道具附着点和遮罩")
+    stamp = dict(
+        schema=1,
+        targetPath=digest(os.path.normcase(str(old))),
+        currentRuntime=digest(src),
+        incomingRuntime=digest(dst),
+        protected=digest(protected),
+    )
+    checks = None
+    if verify:
+        prior = read(Path(verify))["fingerprints"]
+        need(prior.get("schema") == 1, "复验需要同格式的换版前差异报告")
+        checks = dict(
+            sameTarget=stamp["targetPath"] == prior["targetPath"],
+            sameCandidate=stamp["incomingRuntime"] == prior["incomingRuntime"],
+            installedMatchesCandidate=stamp["currentRuntime"] == prior["incomingRuntime"],
+            protectedUnchanged=stamp["protected"] == prior["protected"],
+        )
+    return dict(
+        mode="只读核对运行引用和保护文件。未写入模型，未启动宿主。",
         current=a["moc3"],
         incoming=b["moc3"],
+        sameEntryName=old.name == new.name,
         reviewBeforeReplacing=changes,
-        newReferences=sorted(new.keys() - src.keys()),
-        notReferencedByCandidate=sorted(src.keys() - new.keys()),
-        keep=protected,
-        conflictingProfile=reject,
-        warnings=a["warnings"] + b["warnings"],
+        newReferences=sorted(dst.keys() - src.keys() - set(collisions)),
+        notReferencedByCandidate=sorted(src.keys() - dst.keys()),
+        keep=sorted(protected),
+        conflictingProfile=sorted(conflicts),
+        protectedCollisions=collisions,
+        currentMappings=a["mappings"],
+        currentHotkeys=a["hotkeys"],
+        missingCurrentOutputs=missing,
+        missingCurrentActions=lost,
+        coreDifference=pair,
+        testedPoses=[a["core"]["poses"], b["core"]["poses"]] if core else None,
+        fingerprints=stamp,
+        verification=checks,
+        warnings=warnings,
+        liveTest=False,
     )
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model")
-    p.add_argument("--graph")
+    p.add_argument("--graph", help="核对工程图谱。比较时用于候选版本")
     p.add_argument("--core", action="store_true")
-    p.add_argument("--compare", help="第二个模型，只输出差异清单")
+    p.add_argument("--compare", help="候选模型，可与 --core 合用")
+    p.add_argument("--verify", help="配合 --compare 复查替换前生成的本机差异报告")
     p.add_argument("--out", help="写入一个不存在的 JSON，默认打印概要")
     a = p.parse_args()
-    if a.compare and (a.core or a.graph):
-        p.error("--compare 与 --core 和 --graph 分开调用")
-    r = compare(a.model, a.compare) if a.compare else audit(a.model, a.graph, a.core)
+    if a.verify and not a.compare:
+        p.error("--verify 需要 --compare 候选模型")
+    if a.compare:
+        r = compare(a.model, a.compare, core=a.core, graph=a.graph, verify=a.verify)
+    else:
+        r = audit(a.model, a.graph, a.core)
     if a.out:
         out = Path(a.out).resolve()
-        if "live2dmodels" in (k.casefold() for k in out.parts):
-            raise ValueError("报告请写入工作区")
-        save(out, r)
+        for root in (a.model, a.compare):
+            if root and out.is_relative_to(get_model(root).parent):
+                raise ValueError("报告请写入独立工作区，避开两个模型目录")
+        save(a.out, r)
     print(
         json.dumps({k: (len(v) if k == "files" else v) for k, v in r.items()}, ensure_ascii=False, indent=2)
     )
+    if a.verify and not all(r["verification"].values()):
+        raise SystemExit("复验不一致，请核对目标、候选和保护文件，勿继续覆盖")
 
 
 if __name__ == "__main__":

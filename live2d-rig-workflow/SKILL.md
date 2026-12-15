@@ -33,6 +33,8 @@ description: 从用户提供的原画、PSD、拆层 PNG、Live2D Cubism 工程�
 | 头顶、刘海、投影、项圈、脖子 | [08 发根与颈部](references/08-hair.md) |
 | 头发飘动带偏五官、转头引起裙摆和袖口误动 | [09 分离输入与网格影响](references/09-physics.md)，检查独立驱动、交叉影响、回正和轮廓重复 |
 | 起动、回弹、接缝、手臂和饰品 | [09 物理](references/09-physics.md)、[10 轻摆与动作](references/10-limbs.md) |
+| 头身幅度、侧倾反向、新旧版动作对照 | [20 同帧量测与联动视频](references/20-motion.md)，先固定输入、镜头与中性参照 |
+| 碎片、接缝、角色版本替换 | [21 图集检查与更新复验](references/21-islands.md)，先核对当前使用版和用户最后决定，保留个人设置 |
 | 已有模型定位问题 | [11 验收](references/11-qa.md) → [14 故障表](references/14-faults.md)，先复现再改 |
 | 眨眼后睁不开、闭不严、重复眨眼 | [12 双眼标定与只读检查](references/12-vts.md)，先验证开度 0 和 1，再核对自然输入与实际输出 |
 | 面捕、热键、试装与保留配置 | [12 VTube Studio](references/12-vts.md) |

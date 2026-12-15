@@ -1,6 +1,6 @@
 # Live2D 制作工作流
 
-**V6 · 跨模型实作手册 · 20 章**
+**V7 · 跨模型实作手册 · 22 章**
 
 把这份文档和本次角色素材交给新会话。先读第 00 章，使用已有工程时先锁定基准。脚本和可填表格随完整 ZIP 提供。单独使用本文可按手工流程操作。
 
@@ -49,6 +49,10 @@
 - [18　单张原画的头脸、头发与表情复查](#ch-18)
 
 - [19　转头、颈长与闭眼的联合复查](#ch-19)
+
+- [20　同一段动作如何比较头、肩和身体](#ch-20)
+
+- [21　定位接缝重影，换版后复验](#ch-21)
 
 ---
 
@@ -1589,12 +1593,14 @@ CurrentCharacter/
 | `rigdata.py` | `init` 和 `check` | 新角色绑定空表、数值检查 |
 | `compile_model.py` | 当前图集和绑定生成运行入口、可选 CMO | Character、Editor、graph、check |
 | `editable.py` | 编译器内部模块 | 转换编辑文档，嵌入原生物理并重新读取 |
-| `audit.py` | `--graph`、`--core` 或单独 `--compare` | 文件、几何或差异报告 |
+| `audit.py` | `--graph`、`--core` 和可组合的 `--compare`，用 `--verify` 复验 | 文件、几何或差异报告 |
 | `core_probe.py` | 检查器内部模块 | Core 参数、网格、索引、面积及不透明度 |
 | `blink_check.py` | 读取双眼映射与两侧采样值，详见第 12 章 | 在终端显示稳定开度估算与复查提示 |
 | `regression.py` | 核对同组覆盖参数和驱动冲突，详见第 18 章 | conflicts.json、pairs.csv、face.csv、counts.json |
 | `physics_probe.py` | 解析物理链并逐个推动输出，详见第 09 章 | links.csv、effects.csv、summary.json 和可选 track.csv |
 | `turn_check.py` | 中性像素标记与标准角度，按第 19 章指定眨眼姿态 | turn.csv、review.csv、anchors.csv、summary.json 和可选眨眼表 |
+| `motion_compare.py` | 同输入回放或两份实测表加共同驱动，见第 20 章 | report.html、frames.csv、spans.csv、summary.json、可选本地视频 |
+| `island_check.py` | 同一原始布局中离散块和跨层重合，见第 21 章 | 本层与两层共同 UV 覆盖报告 |
 | `stress.py` | 默认快速抽样，`--full` 扩大，`--csv` 按实测重放 | stress.json、samples.csv，可加锚点 |
 | `arm_check.py` | 从每对图层实际重叠区抽三个固定标记，按参数表比对位移 | anchors.csv、drift.csv、summary.json |
 | `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
@@ -1621,7 +1627,10 @@ CurrentCharacter/
 | `assets/pairs.csv` | 接缝名称及两个真实图层 ID，提供给 `contact.py` |
 | `assets/contacts.csv` | 每一对接缝的静止和动态覆盖，保留局部画面证据 |
 | `assets/defects.csv` | 从最小复现到回归，一项故障一行 |
-| `assets/checks.csv` | 27 项默认均为未测。按当前需求补项，写本次证据 |
+| `assets/motion-points.csv` | 新旧版用同一语义的中性标记，眼眶和肩按画面从左到右 |
+| `assets/motion-keyframes.csv`、`assets/segments.csv` | 配套十秒六轴练习，60 帧每秒，先核实实际参数 |
+| `assets/motion-report.html` | 供程序生成离线对照页，实际查看输出的 report.html |
+| `assets/checks.csv` | 30 项默认均为未测。按当前需求补项，写本次证据 |
 | `assets/routes.json` | 任务、可用环境、操作、验收和章节编号。通过 portable.py 读取 |
 | `assets/handoff.json` | 第 15 章的精简交接表。填写副本，保存到角色项目 |
 | `assets/handoff.md` | 填好后留在本角色项目。复用方法时发空白版 |
@@ -1873,3 +1882,86 @@ python "$S/scripts/preview.py" ./candidate/Character ./blink --csv ./turn/blink-
 - 假设中性间距为 40，抬头时为 52，同机位修正后变成 34 和 46。两版抬头增量仍为 12，说明只改变了静态位置。若抬头仍不自然，应单独调整上段，复测四角和侧倾。此例仅解释差值。
 
 交接时写明同机位基准、变更范围、最差姿态的实际输入、复测画面及仍未测试的条件。原画、坐标表、配置、报告和渲染帧留在角色项目内。公开方法包只保留空模板、通用工具和文字方法。
+
+---
+
+<a id="ch-20"></a>
+
+# 20　同一段动作如何比较头、肩和身体
+
+先锁定用户最后确认的版本、对应演示和实际入口。用户撤回缩小幅度的决定时，继续用撤回前的确认版。记录两侧 MOC、纹理、物理、帧率、镜头和输入来源。只换一项，分别观察日常幅度、反向和极限。
+
+## 没有运行工具时
+
+取同倍率同镜头的起点、左右峰值、过中线、反向和回中。记录鼻尖、领口、眼眶中心、双肩、腰和脚底。鼻尖横移减领口横移才是相对运动，头身整体平移会让前者虚高。眼眶连线和肩线各减自己的中性角，再看两者之差。固定眼球，闭眼时用脸底的眼眶点。只有不同镜头的两张图时先标定尺度，不能凭截图断定弹性或延迟。
+
+## 可执行的十秒练习
+
+用第 03 章的 Python、NumPy 与可信本机 Core。把 `$S` 指向技能目录，`$A`、`$B` 指向两个模型目录。复制 `assets/motion-points.csv` 到项目，按第 19 章填中性画布坐标与真实图层 ID。可用已有转头标记表。空行保留标记名，其他三格全空。检查示例六轴 ID、默认零位和范围后再用，物理输出不能直接写入驱动。
+
+```powershell
+python "$S/scripts/tracks.py" "$A" "$S/assets/motion-keyframes.csv" "./track" --fps 60
+python "$S/scripts/motion_compare.py" "$A" "$B" "./points.csv" "./track/preview.csv" "./review" --fps 60 --segments "$S/assets/segments.csv"
+```
+
+示例分段需填 nose、collar、orbit_a、orbit_b、shoulder_l、shoulder_r、waist。眼眶和肩点分别按画面从左到右配对。建议加 crown、chin、neck_top 与 neck_root、neck_a 与 neck_b、hem 和双脚。两版网格不同可用 `--after-points` 另填同名标记。只查手臂时可只填腕点，省略分段表。相同画布仍需核实角色等大。
+
+## 区分回放与重新求解
+
+单表会把每一行同时送入两版 Core。未写列回默认值，共有参数默认不同则要求显式补齐。已有含物理结果的实际表可以直接回放，结论只覆盖这组固定输出。如果物理或映射也改了，参照第 13 章在两版分别用相同驱动、初值、预热和步长求解，保留两份完整实测表。
+
+```powershell
+python "$S/scripts/motion_compare.py" "$A" "$B" "./points.csv" "./a/actual.csv" "./paired" --fps 60 --after-track "./b/actual.csv" --drivers "./track/preview.csv"
+```
+
+驱动表只含明确相同的输入列，工具逐帧核对两边。CSV 列用参数 ID，允许从 0 连续的 frame 列。每行等间隔，不接受 seconds 关键点、未知列、非有限数或越界值。分段表为 `clip,first,last,primary`，帧号从 0 起含首尾，完整覆盖且每段至少两帧。primary 用指标名，可整列省略。内置示例对应 600 帧，换时长或帧率要重写分段。
+
+## 看图找问题
+
+打开输出目录的 report.html。选片段和指标，拖动到峰值、过零及最大差异帧。加 `--video "./pair.mp4"` 可带入同帧本地对比片。需要可信的 ffprobe，可设 FFPROBE 绝对路径。检查帧数、逐帧时间戳和时长后原样复制为 comparison.mp4。视频应等帧率、从零开始、无片头无变速。时间匹配仍需人工核实画面和版本。视频、数据和报告仅留项目，禁止放入公开方法包。
+
+- `faceX/Y` 是鼻尖相对领口的位移，可用 `--reference` 换稳定躯干点。对照 `waistX`、`hemX` 和双脚，避免靠移动整个人扩大头部行程。
+- `eyeRoll`、`bodyRoll`、`headVsBody` 分别看眼眶、肩线与相对倾角。`crownVsEyes` 对比双眼中点至发顶的方向与眼眶倾角。偏差大时先关物理，检查是否漏绑发根、肩头反向抵消或误用剪切。
+- 画布向右、向下为正。中心相对坐标为 u、v 时，顺时针旋转 θ 的增量为 `dx=(cosθ−1)u−sinθ·v` 和 `dy=sinθ·u+(cosθ−1)v`。单独检查头轴、身轴，再按真实面捕同向和反向组合。保留中性脸，颈根随肩。检查中段后再定端点。
+- `gapY` 是下巴到领口的纵向间距变化，`neckLength` 和 `neckWidth` 量颈部自身。俯仰引起的遮挡变化应与网格伸长分别判断。
+
+frames.csv 保存逐帧相对中性变化，spans.csv 记录每段最大值减最小值、倍率和最大差异帧，summary.json 记录中性坐标、输入指纹和测量边界。默认基准不超过 0.5 像素或 0.1 度时不算倍率，可调 `--floor-px` 和 `--floor-deg`。负相关只提示复看。网格透明、遮挡或透视变化时必须看实际画面。
+
+---
+
+<a id="ch-21"></a>
+
+# 21　定位接缝重影，换版后复验
+
+## 头发旁边跟着走的一小段肩线
+
+静止时两份相同轮廓可能恰好重合。固定镜头，依次单动头、肩与发尾，暂停在方向反转前后。分别隐藏发片和衣料，检查每个图层完整矩形里的小块。先查重复取图，再看根部绑定、遮罩、绘制顺序、图集边距和物理。缺失的皮肤、衣料或投影优先用获准的参考图生图工具单独补齐，回看原图再装回。不要用模糊或拉伸补缝。
+
+```powershell
+python "$S/scripts/island_check.py" "$A" "./layout.json" --core --compare "$B" --out "./pieces.json"
+```
+
+使用第 02 章排图时的原始完整 layout，包含 list、pages、各层 id、画布 box、像素 px 和原矩形 uv。需要 NumPy 和 Pillow。无 Core 时同时去掉 `--core --compare "$B"`，只查 RGBA。两版比较要求相同图集。改过排版要按各自布局分开跑。
+
+- 每层在 alpha 大于 2 的像素中找八连通区域，记录最大区域之外面积至少 3 的小块。可用 `--alpha`、`--min-pixels` 调整。box 在原画坐标里，右下不包含。overlap 表示映回原画后在另一层也有颜色的数量，similarRGB 表示这部分里各 RGB 通道相差不超过 3 的数量。differentGroup 只代表素材分组不同。
+- uvCenters 与 candidateCenters 表示该块像素中心在两版网格 UV 三角形范围内的数量。bothCenters 与 candidateBothCenters 要求另一层也覆盖。先看跨组重合且实际被两层取用的部分。notInLayout 中的网格未参与检查。
+- 小块可能是睫毛、发饰或高光。确认是误带的肩线后，保留衣料主体，单独限制错误发片的采样范围。同步核对画布框和 UV，保留原锚点与纹理密度。不能只缩 UV 让剩余图像铺满旧网格。
+- 计数不模拟边缘滤波、遮罩、透明混合、绘制顺序或物理。查看正常大小和放大画面，检查斜转、反向和回中。碎片与主体相连时需人工检查边缘。第 10 章另测袖、肩和腕的动态重叠。
+
+## 换版前后各做一次只读检查
+
+先用第 12 章确定当前正式目录、候选以及用户最后保留的版本。完整备份放在扫描目录外，核对文件清单。下面的命令不安装也不启动软件。报告写入工作区新路径。
+
+```powershell
+python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --out "./before.json"
+```
+
+核对入口、变更和新增引用、缺失面捕输出及热键引用。coreDifference 按 ID 核对范围、默认值、图层顺序、中性几何、遮罩、UV 和可用的中性绘制顺序。道具仍需在目标姿态看附着点。缺 Core 时可去掉该选项，明确未核验项。配合 --graph 时只核对候选的图谱。
+
+只有用户要求更新且差异已核实才按第 12 章实施。保留现用 vtube 配置、固定道具、图标和个人附件。不要把候选的默认配置盖回去。若只改了 MOC 且其余引用配套，只换通过核对的文件。启动宿主写回设置之前复验。
+
+```powershell
+python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --verify "./before.json" --out "./after.json"
+```
+
+verification 分别核对同一目标、同一候选资源、正式运行引用与候选一致、保护文件未变。不一致会返回失败，先排查路径、配对资源和程序写回，不要强盖。保护指纹包含目录下的 vtube 配置、当前入口配置的图标及固定道具文件。其他私人附件需另核完整清单。通过仅证明相应文件一致，软件重载、真人面捕、热键和道具分别记录。差异报告和备份只在本地保存。

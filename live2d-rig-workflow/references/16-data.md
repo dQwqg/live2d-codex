@@ -54,12 +54,14 @@
 | `rigdata.py` | `init` 和 `check` | 新角色绑定空表、数值检查 |
 | `compile_model.py` | 当前图集和绑定生成运行入口、可选 CMO | Character、Editor、graph、check |
 | `editable.py` | 编译器内部模块 | 转换编辑文档，嵌入原生物理并重新读取 |
-| `audit.py` | `--graph`、`--core` 或单独 `--compare` | 文件、几何或差异报告 |
+| `audit.py` | `--graph`、`--core` 和可组合的 `--compare`，用 `--verify` 复验 | 文件、几何或差异报告 |
 | `core_probe.py` | 检查器内部模块 | Core 参数、网格、索引、面积及不透明度 |
 | `blink_check.py` | 读取双眼映射与两侧采样值，详见第 12 章 | 在终端显示稳定开度估算与复查提示 |
 | `regression.py` | 核对同组覆盖参数和驱动冲突，详见第 18 章 | conflicts.json、pairs.csv、face.csv、counts.json |
 | `physics_probe.py` | 解析物理链并逐个推动输出，详见第 09 章 | links.csv、effects.csv、summary.json 和可选 track.csv |
 | `turn_check.py` | 中性像素标记与标准角度，按第 19 章指定眨眼姿态 | turn.csv、review.csv、anchors.csv、summary.json 和可选眨眼表 |
+| `motion_compare.py` | 同输入回放或两份实测表加共同驱动，见第 20 章 | report.html、frames.csv、spans.csv、summary.json、可选本地视频 |
+| `island_check.py` | 同一原始布局中离散块和跨层重合，见第 21 章 | 本层与两层共同 UV 覆盖报告 |
 | `stress.py` | 默认快速抽样，`--full` 扩大，`--csv` 按实测重放 | stress.json、samples.csv，可加锚点 |
 | `arm_check.py` | 从每对图层实际重叠区抽三个固定标记，按参数表比对位移 | anchors.csv、drift.csv、summary.json |
 | `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
@@ -86,7 +88,10 @@
 | `assets/pairs.csv` | 接缝名称及两个真实图层 ID，提供给 `contact.py` |
 | `assets/contacts.csv` | 每一对接缝的静止和动态覆盖，保留局部画面证据 |
 | `assets/defects.csv` | 从最小复现到回归，一项故障一行 |
-| `assets/checks.csv` | 27 项默认均为未测。按当前需求补项，写本次证据 |
+| `assets/motion-points.csv` | 新旧版用同一语义的中性标记，眼眶和肩按画面从左到右 |
+| `assets/motion-keyframes.csv`、`assets/segments.csv` | 配套十秒六轴练习，60 帧每秒，先核实实际参数 |
+| `assets/motion-report.html` | 供程序生成离线对照页，实际查看输出的 report.html |
+| `assets/checks.csv` | 30 项默认均为未测。按当前需求补项，写本次证据 |
 | `assets/routes.json` | 任务、可用环境、操作、验收和章节编号。通过 portable.py 读取 |
 | `assets/handoff.json` | 第 15 章的精简交接表。填写副本，保存到角色项目 |
 | `assets/handoff.md` | 填好后留在本角色项目。复用方法时发空白版 |

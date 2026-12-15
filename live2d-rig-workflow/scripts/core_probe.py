@@ -118,6 +118,11 @@ class Model:
         self.tri = np.vstack(tris)
         self.owner = np.asarray(owned)
         self.alphas = vector("DrawableOpacities", ct.c_float, self.nd)
+        self.orders = {
+            k: vector("Drawable" + k, integer, self.nd)
+            for k in ("DrawOrders", "RenderOrders")
+            if hasattr(self.lib, "csmGetDrawable" + k)
+        }
         self.set({})
         self.refarea = self.area()
         if np.any(~np.isfinite(self.refarea)) or np.any(self.refarea == 0):

@@ -1,0 +1,6 @@
+clip,first,last,primary
+水平转头,0,119,faceX
+抬头低头,120,239,faceY
+头肩侧倾,240,359,eyeRoll
+左右摆身,360,479,waistX
+组合与回中,480,599,headVsBody

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Live2D 动作对照</title>
+<style>
+:root{color-scheme:light;--ink:#192b30;--sub:#57696c;--bg:#f3f6f5;--line:#dbe4e2;--teal:#006d63;--blue:#555aa2;--peach:#fcf2df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1112px,94%);margin:0 auto;padding:34px 0 40px}
+header,.row,.controls,.metric-grid,.line,.readout,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.3;letter-spacing:-.02em;margin-top:4px}
+h2{font-size:19px;line-height:1.4}
+p,small,.muted,footer{font-size:13px;color:var(--sub)}
+.kicker{color:var(--teal);font-size:12px;letter-spacing:.15em;font-weight:750}
+#mode{padding:6px 12px;border-radius:6px;background:#e0eeea;color:#175e55;font-size:13px;font-weight:bold}
+#status{margin-top:10px}
+nav{gap:8px;margin:23px 0 15px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #cddad8;border-radius:9px;padding:8px 14px;min-height:40px;max-width:100%}
+button:hover,select:hover{border-color:#5e857c;background:#eff7f5}
+:focus-visible{outline:3px solid #de9436;outline-offset:3px}
+button[aria-pressed=true],button.em{background:#144c47;color:#fff;border-color:#144c47}
+button:disabled{opacity:.48}
+.panel{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px 26px;margin-bottom:16px;box-shadow:0 3px 16px #213a3103}
+#metric{font-weight:600;min-width:min(290px,100%)}
+#sub{margin:6px 0 18px}
+.metric-grid{align-items:stretch;gap:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{border-radius:10px;padding:13px 18px;background:var(--bg);min-width:0}
+.stat span{display:block;font-weight:600;overflow-wrap:anywhere}
+.stat strong{font-size:clamp(22px,3vw,32px);font-weight:650;letter-spacing:-.03em;line-height:1.4;display:block;overflow-wrap:anywhere}
+.a{color:var(--blue)}.b{color:var(--teal)}
+.dash:before,.solid:before{content:"";display:inline-block;vertical-align:middle;border-top:3px solid currentColor;width:23px;margin-right:8px}
+.dash:before{border-top-style:dashed}
+#alert{padding:9px 12px;border-radius:8px;margin:16px 0 2px;background:var(--peach);color:#794b0d}
+canvas{display:block;width:100%;height:284px;touch-action:pan-y;cursor:crosshair}
+.chart{margin-top:14px}
+.slider{margin:0 0 13px}
+input[type=range]{display:block;width:100%;accent-color:var(--teal);cursor:pointer;margin:0}
+.controls{gap:6px}.controls button{font-size:14px;padding:7px 12px}
+.readout{font-weight:650;font-size:14px;gap:16px}
+#instant{color:var(--sub);font-weight:500}
+.notes{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:650;font-size:14px}
+details p{margin-top:7px;overflow-wrap:anywhere}
+.table{overflow:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid #e6ecea}
+th{font-size:13px;color:var(--sub);font-weight:500;background:#f6f8f7}
+td:first-child,th:first-child{text-align:left;padding-left:5px}
+td button{min-height:30px;border:0;background:transparent;border-radius:4px;padding:3px 6px;color:var(--teal);font-weight:600}
+tr.chosen{background:#ebf6f3}
+#all{font-size:13px}
+footer{padding:0 2px}
+[hidden]{display:none!important}
+.with-video{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:16px;align-items:center}
+#videoSide{min-width:0}
+#videoSide video{width:100%;display:block;aspect-ratio:16/9;max-height:70vh;border-radius:8px;background:#17232c}
+#videoSide .row{margin:6px 0;gap:6px;font-size:13px}
+#videoSide select,#videoSide button{font-size:13px;min-height:32px;padding:3px 9px}
+.with-video canvas{height:clamp(224px,26vw,322px)}
+.with-video.large{display:block}
+.with-video.large canvas{height:196px}
+#videoMsg{margin:10px 0;background:var(--peach);padding:8px}
+@media(max-width:840px){
+ .with-video{display:block}
+ .with-video canvas{height:178px}
+ #large{display:none}
+}
+@media(max-width:640px){
+ main{padding-top:20px}header{gap:7px}header .kicker{font-size:10px}
+ .panel{padding:16px 13px;border-radius:12px}nav{gap:5px;margin:16px 0 12px}
+ nav button{padding:7px 10px;min-height:36px;font-size:13px}
+ #metric{width:100%}.metric-grid{gap:7px;grid-template-columns:1fr 1fr}
+ .stat{padding:10px}.stat span,.stat small{font-size:12px}
+ .stat:last-child{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ .stat strong{font-size:22px}.stat:last-child small{margin-left:auto}
+ canvas{height:223px}.chart{margin-top:8px}
+ .readout{font-size:13px;gap:8px}.controls button{padding:7px 10px;font-size:13px}
+ .notes{margin-top:13px}th,td{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker">LIVE2D　/　动作复查</div><h1>新旧版动作对照</h1></div><span id="mode" hidden></span></header>
+<p id="status">这是输出模板。请用 motion_compare.py 生成并打开项目目录里的 report.html。</p>
+<div id="app" hidden>
+<nav id="clips" aria-label="动作片段"></nav>
+<section class="panel">
+<div class="row"><h2 id="title">片段幅度</h2><select id="metric" aria-label="观察指标"></select></div>
+<p id="sub"></p>
+<div class="metric-grid">
+<div class="stat a"><span class="dash" id="old"></span><strong id="v0"></strong><small id="range0"></small></div>
+<div class="stat b"><span class="solid" id="new"></span><strong id="v1"></strong><small id="range1"></small></div>
+<div class="stat"><span>幅度变化</span><strong id="change"></strong><small id="gain"></small></div>
+</div>
+<p id="alert" hidden></p>
+<figure class="chart">
+<p id="videoMsg" hidden></p>
+<div id="plotGroup">
+<div id="videoSide" hidden>
+<video id="video" playsinline muted preload="metadata" aria-label="同帧对比片"></video>
+<div class="row"><small>本地对比片 · 第 <b id="videoFrame"></b> 帧</small><div class="controls">
+<select id="speed" aria-label="视频播放速度"><option value="1">原速</option><option value="0.5">0.5 倍速</option><option value="0.25">0.25 倍速</option></select>
+<button id="large" aria-pressed="false">放大画面</button></div></div>
+</div>
+<canvas id="plot" aria-label="两版逐帧变化曲线。可用下方滑块选择帧。"></canvas>
+</div>
+<div class="slider"><input id="frame" aria-label="观察帧" type="range" min="0" max="1" value="0"></div>
+<figcaption class="row">
+<div class="readout"><span id="instant"></span><span class="dash a" id="aa"></span><span class="solid b" id="bb"></span></div>
+<div class="controls"><button id="play" aria-pressed="false" hidden>播放本段</button><button id="prev">上一帧</button><button id="next">下一帧</button><button id="jump" class="em">最大差异帧</button></div>
+</figcaption>
+</figure>
+<div class="notes">
+<p id="method"></p>
+<details><summary>如何读这两条曲线</summary>
+<p>上方数字是本段最大值减最小值。曲线和滑块展示相对各自中性姿态的有符号变化。向右、向下和顺时针为正。最大差异帧按同一帧两个数值之差的绝对值选取。</p>
+<p id="floors"></p><p id="hiddenInfo"></p>
+<p>测量取自变形网格，不能推断遮挡后的最终画面、真人追踪效果或动作是否好看。复看相同帧号的同尺度渲染，再核对正常直播大小和反向回中。</p></details>
+</div>
+</section>
+<section class="panel" id="metricsPanel">
+<div class="row"><h2>本段指标</h2><button id="all" aria-expanded="false">展开全部</button></div>
+<p>点击指标切换曲线。帧号从 0 开始，包含首尾。</p>
+<div class="table" tabindex="0" aria-label="分项对照，可横向滚动">
+<table><thead><tr><th>指标</th><th id="col0"></th><th id="col1"></th><th>变化</th><th>最大差异帧</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</section>
+<footer>此报告只在本地展示测量值。完整逐帧结果与中性标记见同目录的 frames.csv、spans.csv 和 summary.json。</footer>
+</div>
+</main>
+<script type="application/json" id="records">@@MOTION_DATA@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), put=(id,value)=>{el(id).textContent=value};
+const data=el('records').textContent.trim();
+if (data.startsWith('{')) start(JSON.parse(data));
+function start(d){
+ const series=d.series, allKeys=Object.keys(series);
+ const point={flower:'领花',palm_l:'画面左手',palm_r:'画面右手',arm_l:'画面左臂',arm_r:'画面右臂',collar:'领口',nose:'鼻尖',waist:'腰部',hem:'裙摆',crown:'发顶',chin:'下巴',lip:'嘴部',fringe:'刘海',shoe_l:'画面左脚',shoe_r:'画面右脚',shoulder_l:'画面左肩',shoulder_r:'画面右肩',orbit_a:'眼眶 A',orbit_b:'眼眶 B',neck_top:'颈部上点',neck_root:'颈根',neck_a:'颈侧 A',neck_b:'颈侧 B'};
+ const name=x=>Object.hasOwn(point,x)?point[x]:x;
+ const ref=name(d.reference);
+ const metrics={faceX:'鼻尖相对'+ref+' · 横向',faceY:'鼻尖相对'+ref+' · 纵向',eyeRoll:'眼眶连线倾角',bodyRoll:'双肩连线倾角',headVsBody:'眼眶与双肩的倾角差',crownRoll:'双眼中心到发顶的倾角',crownVsEyes:'发顶方向与眼眶的倾角差',neckLength:'颈部两点间距',neckWidth:'颈部宽度',gapY:'下巴到领口的纵向间距',upperX:ref+'相对腰部 · 横向',upperY:ref+'相对腰部 · 纵向'};
+ const label=k=>Object.hasOwn(metrics,k)?metrics[k]:name(k.slice(0,-1))+(k.endsWith('X')?' · 横向':' · 纵向');
+ const metric=el('metric'),slider=el('frame'),pl=el('plot');
+ const create=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node};
+ const fmt=(v,n=2)=> (Math.abs(v)<0.5*10**(-n)?0:v).toFixed(n);
+ const positive=(v)=> (v>0.004999?'+':'')+fmt(v);
+ let clip, selected, unit, cursor, expanded=false, rows=[], top, bottom, left=60,right=0,range=1;
+ const pretty=v=>fmt(v)+unit;
+ const show=(id,text)=>{put(id,text);el(id).hidden=!text};
+ el('app').hidden=false;
+ show('mode',d.track.mode==='shared'?'同一份参数回放':'两份实测轨迹 · 驱动已核对');
+ put('status',d.track.frames+' 帧　/　'+d.fps+' fps　/　'+d.clips.length+' 个片段　/　'+allKeys.length+' 项测量');
+ put('method',d.track.explanation+' 幅度取本段最大值减最小值。');
+ put('floors','基准幅度不超过 '+d.floors.px+' px 或 '+d.floors.deg+'° 时省略倍率，防止近零分母产生误导。');
+ const hidden=[...new Set(d.hidden.flat())];show('hiddenInfo',hidden.length?'有些标记所在网格在部分帧完全透明或接近透明。只作几何参考。涉及 '+hidden.join('、')+'。':'');
+ for(let i=0;i<2;i++){
+   put(i?'new':'old',d.labels[i]);put('col'+i,d.labels[i]);
+ }
+ allKeys.forEach(k=>{const op=create('option',label(k)+'  /  '+k);op.value=k;metric.append(op)});
+ d.clips.forEach((s,i)=>{const b=create('button',s.clip);b.onclick=()=>setClip(i);el('clips').append(b)});
+ function setClip(i){
+   clip=d.clips[i];rows=d.ranges.filter(x=>x.clip===clip.clip);
+   [...el('clips').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   slider.min=clip.first;slider.max=clip.last;put('title',clip.clip+'　·　第 '+clip.first+'–'+clip.last+' 帧');
+   changeMetric(clip.primary);
+ }
+ function changeMetric(k){
+   selected=rows.find(r=>r.metric===k);metric.value=k;
+   const r=selected;unit=r.unit==='px'?' px':'°';
+   put('sub',label(k)+'。'+(r.unit==='px'?'单位为原画布像素，取景缩放不影响读数。':'单位为度，方向按画面顺时针为正。'));
+   put('v0',pretty(r.before));put('v1',pretty(r.after));put('change',positive(r.change)+unit);
+   put('gain',r.gain===null?'基准太小，省略倍率':'为基准的 '+fmt(r.gain)+' 倍');
+   put('range0','最低点 '+r.beforeMinFrame+'　最高点 '+r.beforeMaxFrame);
+   put('range1','最低点 '+r.afterMinFrame+'　最高点 '+r.afterMaxFrame);
+   show('alert',r.correlation!==null && r.correlation<-.5?'两条曲线在此片段有明显反向变化。先看单轴方向、采样时序和回弹，再判断是否需要修正。':'');
+   let hi=0,lo=0;
+   for(const samples of series[k])for(let i=clip.first;i<=clip.last;i++){lo=Math.min(lo,samples[i]);hi=Math.max(hi,samples[i])}
+   const pad=Math.max((hi-lo)*.1,r.unit==='px' ? .05 : .005);
+   top=hi+pad;bottom=lo-pad;range=top-bottom;
+   seek(r.largestDeltaFrame);
+   fillTable();
+ }
+ function fillTable(){
+   const list=el('rows');list.replaceChildren();
+   const priority=[clip.primary,selected.metric,'faceX','faceY','eyeRoll','bodyRoll','headVsBody','crownVsEyes','neckLength','waistX','hemX','shoe_lX','shoe_rX'];
+   const few=[...new Set(priority)].filter(k=>allKeys.includes(k));
+   const keys=expanded?allKeys:few;
+   el('all').hidden=few.length===allKeys.length;
+   put('all',expanded?'仅常用指标':'展开全部 '+allKeys.length+' 项');
+   el('all').setAttribute('aria-expanded',String(expanded));
+   for(const k of keys){
+     const r=rows.find(x=>x.metric===k), tr=document.createElement('tr'), td=document.createElement('td'), btn=create('button',label(k));
+     if(k===selected.metric)tr.className='chosen';
+     btn.title=k;
+     btn.onclick=()=>{changeMetric(k);metric.focus();metric.scrollIntoView({block:'center'})};
+     td.append(btn);tr.append(td);
+     const u=r.unit==='px'?' px':'°';
+     [fmt(r.before)+u,fmt(r.after)+u,positive(r.change)+u,r.largestDeltaFrame].forEach(v=>tr.append(create('td',v)));
+     list.append(tr);
+   }
+ }
+ function seek(i,fromVideo=false){
+   cursor=Math.min(clip.last,Math.max(clip.first,Math.round(i)));slider.value=cursor;
+   if(d.video){if(!fromVideo)cue(cursor);put('videoFrame',cursor)}
+   el('prev').disabled=cursor===clip.first;el('next').disabled=cursor===clip.last;
+   put('instant','第 '+cursor+' 帧　'+fmt(cursor/d.fps,3)+' s');
+   const [a,b]=series[selected.metric];put('aa',pretty(a[cursor]));put('bb',pretty(b[cursor]));
+   draw();
+ }
+ function draw(){
+   const w=pl.clientWidth,h=pl.clientHeight;if(!w||!h)return;
+   const dpr=Math.min(3,window.devicePixelRatio||1);
+   pl.width=Math.round(w*dpr);pl.height=Math.round(h*dpr);
+   const ctx=pl.getContext('2d');ctx.scale(dpr,dpr);ctx.font='12px "Segoe UI",sans-serif';
+   const digits=range<.2?3:range<5?2:range<100?1:0;
+   left=Math.ceil(Math.max(...[top,bottom].map(v=>ctx.measureText(fmt(v,digits)).width)))+14;
+   right=w-16;const end=h-27;
+   const x=f=>left+(right-left)*(f-clip.first)/(clip.last-clip.first);
+   const y=v=>12+(end-12)*(top-v)/range;
+   function line(xa,ya,xb,yb,style){ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.strokeStyle=style;ctx.stroke()}
+   ctx.fillStyle='#526568';ctx.textAlign='right';ctx.textBaseline='middle';
+   const approx=range/(w<500?4:6), base=10**Math.floor(Math.log10(approx));
+   const step=base*[1,2,2.5,5,10].find(k=>k*base>=approx);
+   for(let t=Math.ceil(bottom/step);t<=Math.floor(top/step);t++){
+     const v=t*step;
+     line(left,y(v),right,y(v),'#e2e9e7');ctx.fillText(fmt(v,digits),left-9,y(v));
+   }
+   line(left,y(0),right,y(0),'#98adaa');
+   ctx.textBaseline='alphabetic';
+   const n=Math.min(w<500?3:6,clip.last-clip.first);
+   for(let i=0;i<=n;i++){
+     const f=Math.round(clip.first+i*(clip.last-clip.first)/n);
+     ctx.textAlign=i===0?'left':i===n?'right':'center';ctx.fillText(f,x(f),h-5);
+   }
+   line(x(cursor),8,x(cursor),end,'#74888a');
+   const colors=['#555aa2','#006d63'];
+   series[selected.metric].forEach((arr,j)=>{
+     ctx.beginPath();ctx.lineWidth=2.15;ctx.strokeStyle=colors[j];ctx.setLineDash(j?[]:[6,4]);ctx.lineJoin='round';
+     for(let f=clip.first;f<=clip.last;f++){
+       if(f===clip.first)ctx.moveTo(x(f),y(arr[f]));else ctx.lineTo(x(f),y(arr[f]));
+     }
+     ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(x(cursor),y(arr[cursor]),4.6,0,Math.PI*2);
+     ctx.fillStyle=colors[j];ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke();
+   });
+ }
+ const pick=e=>{const q=(e.clientX-pl.getBoundingClientRect().left-left)/(right-left);seek(clip.first+q*(clip.last-clip.first))};
+ pl.onpointerdown=pick;pl.onpointermove=e=>{if(e.buttons===1)pick(e)};
+ el('jump').onclick=()=>seek(selected.largestDeltaFrame);
+ el('prev').onclick=()=>seek(cursor-1);el('next').onclick=()=>seek(cursor+1);
+ metric.onchange=()=>changeMetric(metric.value);slider.oninput=()=>seek(+slider.value);
+ el('all').onclick=()=>{expanded=!expanded;fillTable()};
+ const video=el('video');
+ let videoReady=false,request=0,resume=false;
+ function resetPlay(){
+   video.pause();resume=false;put('play','播放本段');el('play').setAttribute('aria-pressed','false');
+   if(request){
+     if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(request);
+     else cancelAnimationFrame(request);
+     request=0;
+   }
+ }
+ function checkTime(t){
+   if(video.paused)return;
+   const i=Math.round(t*d.fps);
+   if(i>=clip.last){seek(clip.last);return}
+   if(i>=clip.first && i!==cursor)seek(i,true);
+   watchVideo();
+ }
+ function watchVideo(){
+   if(video.requestVideoFrameCallback)request=video.requestVideoFrameCallback((now,meta)=>checkTime(meta.mediaTime));
+   else request=requestAnimationFrame(()=>checkTime(video.currentTime));
+ }
+ function cue(i){
+   if(videoReady){
+     resetPlay();
+     video.currentTime=(i+.35)/d.fps;
+   }
+ }
+ function failVideo(){
+   resetPlay();videoReady=false;
+   el('videoSide').hidden=true;el('plotGroup').classList.remove('with-video');el('play').hidden=true;
+   show('videoMsg','视频无法在本机播放。请检查同目录的 comparison.mp4 或使用本地播放器。曲线仍可单独查看。');
+   draw();
+ }
+ if(d.video){
+   el('videoSide').hidden=false;el('plotGroup').classList.add('with-video');
+   video.addEventListener('loadedmetadata',()=>{
+     videoReady=true;el('play').hidden=false;cue(cursor);draw();
+   },{once:true});
+   video.addEventListener('error',failVideo,{once:true});
+   video.addEventListener('ended',()=>seek(clip.last));
+   el('play').onclick=async()=>{
+     if(!videoReady)return;
+     if(!video.paused){const f=cursor;seek(f);resume=f<clip.last;if(resume)put('play','继续播放');return}
+     seek(resume?cursor:clip.first);video.muted=true;video.playbackRate=Number(el('speed').value);
+     try{
+       await video.play();
+       if(!video.paused){put('play','暂停');el('play').setAttribute('aria-pressed','true');watchVideo()}
+     }catch(e){if(e.name!=='AbortError')failVideo()}
+   };
+   video.addEventListener('click',()=>el('play').click());
+   video.style.cursor='pointer';
+   el('speed').onchange=()=>video.playbackRate=Number(el('speed').value);
+   el('large').onclick=()=>{
+     const box=el('plotGroup');box.classList.toggle('large');
+     const large=box.classList.contains('large');
+     put('large',large?'还原画面':'放大画面');
+     el('large').setAttribute('aria-pressed',String(large));draw();
+   };
+   video.src="comparison.mp4";
+ }
+ setClip(0);window.addEventListener('resize',draw);
+}
+</script>
+</body>
+</html>

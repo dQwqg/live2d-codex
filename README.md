@@ -4,7 +4,9 @@
 
 **[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
 
-包含 18 章中文操作指南、15 个通用工具模块、12 份记录模板和练习资料。离线手册支持全文搜索、代码复制、章节导航与验收清单。
+包含 19 章中文操作指南、16 个通用工具模块、12 份记录模板和练习资料。离线手册支持全文搜索、代码复制、章节导航与验收清单。
+
+先看 [第 18 章　单张原画的头脸、头发与表情复查](./live2d-rig-workflow/references/18-regression.md)。新增闭眼和微张嘴逐帧检查、头发与饰品反向摆动测试，以及能列出表情覆盖冲突的 `regression.py`。
 
 ## 第一次使用
 
@@ -16,7 +18,7 @@
 先读 live2d-rig-workflow/SKILL.md 和 references/00-start.md，按这次任务选读对应章节。
 只使用我本次提供的素材。先核对原画、现有模型与版本，在独立工程副本上实际制作。
 保留原画的五官、比例、线条和纹理，不要用 SVG 重画角色或用整图平移模拟绑定。
-先检查静态还原，再做头脸、表情、发丝、身体与物理。日常幅度与极限组合分开验收。
+按第 18 章检查底脸、闭眼、微张嘴、发根、阴影与表情切换。先检查静态还原，再做头脸、表情、发丝、身体与物理。日常幅度与极限组合分开验收。
 交付实际文件、同尺度对照、检查记录和未验证事项。未经要求不要替换正在使用的模型或配置。
 本轮目标是……
 ```
@@ -57,6 +59,7 @@ $live2d-rig-workflow 请用我提供的原画和拆件制作模型，先完成�
 python ./live2d-rig-workflow/scripts/workspace.py doctor
 python ./live2d-rig-workflow/scripts/materials.py --help
 python ./live2d-rig-workflow/scripts/audit.py --help
+python ./live2d-rig-workflow/scripts/regression.py --help
 ```
 
 - 基础盘点以 Python 3.12 为参考。自动排图集使用 Node.js、sharp 和 maxrects-packer。

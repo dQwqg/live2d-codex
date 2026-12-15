@@ -55,6 +55,7 @@
 | `editable.py` | 编译器内部模块 | 转换编辑文档，嵌入原生物理并重新读取 |
 | `audit.py` | `--graph`、`--core` 或单独 `--compare` | 文件、几何或差异报告 |
 | `core_probe.py` | 检查器内部模块 | Core 参数、网格、索引、面积及不透明度 |
+| `regression.py` | 核对同组覆盖参数和驱动冲突，详见第 18 章 | conflicts.json、pairs.csv、face.csv、counts.json |
 | `stress.py` | 默认快速抽样，`--full` 扩大，`--csv` 按实测重放 | stress.json、samples.csv，可加锚点 |
 | `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
 | `tracks.py` | 从时间关键点生成测试动作和逐帧表 | Test.motion3.json、preview.csv、track-info.json |

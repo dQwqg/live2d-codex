@@ -1,0 +1,215 @@
+"""对指定运行模型做确定性几何抽样。可以用实测 CSV 代替合成姿态。无画面、物理或表情播放引擎。"""
+
+import argparse
+import csv
+import math
+import random
+from collections import Counter
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+from audit import audit, get_model
+from core_probe import Model
+from materials import need
+from workspace import confined, folder, load, save, sha
+
+
+def normalized(m, key, t):
+    i = m.index[key]
+    mid = float(m.rest[i])
+    lo = float(m.min[i])
+    hi = float(m.max[i])
+    return mid + t * ((hi - mid) if t >= 0 else (mid - lo))
+
+
+def sequence(m, opt):
+    yield "default", {}
+    if opt.csv:
+        with Path(opt.csv).open(encoding="utf-8-sig", newline="") as src:
+            r = csv.DictReader(src)
+            keys = [k for k in (r.fieldnames or []) if k.startswith("Param") or k in m.index]
+            need(
+                bool(keys) and len(keys) == len(set(keys)) and set(keys) <= set(m.names),
+                "检查 CSV 参数名是否存在且唯一",
+            )
+            total = 0
+            for i, row in enumerate(r, 2):
+                d = {k: float(row[k]) for k in keys}
+                for k, v in d.items():
+                    j = m.index[k]
+                    need(
+                        math.isfinite(v) and m.min[j] - 1.0e-5 <= v <= m.max[j] + 1.0e-5,
+                        "CSV 数值超界 %d %s" % (i, k),
+                    )
+                total += 1
+                yield "csv", d
+            need(total, "CSV 无逐帧数据")
+        return
+    for k, i in m.index.items():
+        for r in (m.min, m.max):
+            yield "axis", {k: float(r[i])}
+    dims = ["ParamAngleX", "ParamAngleY", "ParamAngleZ"]
+    have = [k for k in dims if k in m.index]
+    traits = ["ParamEyeLOpen", "ParamEyeROpen", "ParamMouthOpenY"]
+
+    def fraction(key, t):
+        j = m.index[key]
+        return float(m.min[j]) + t * (float(m.max[j]) - float(m.min[j]))
+
+    if have:
+        outer = [-1 + i / 8 for i in range(17)] if opt.full else [-1, -0.5, 0, 0.5, 1]
+        shapes = [
+            (-1, 0, 1) if k == dims[2] else (outer[::2] if k == dims[1] and opt.full else outer)
+            for k in have
+        ]
+        for pos in product(*shapes):
+            note = {k: normalized(m, k, t) for k, t in zip(have, pos)}
+            stages = [(1, 1, 0), (0.15, 0.25, 0.12), (0, 0, 0.32)] if set(m.names) & set(traits) else [None]
+            for state in stages:
+                d = note.copy()
+                if state:
+                    d.update({k: fraction(k, t) for k, t in zip(traits, state) if k in m.index})
+                yield "head", d
+    rng = random.Random(opt.seed)
+    if set(m.names) & set(traits):
+        for _ in range(192 if opt.full else 12):
+            d = {k: normalized(m, k, rng.uniform(-1, 1)) for k in have}
+            d.update({k: fraction(k, rng.random()) for k in traits if k in m.index})
+            yield "face", d
+    for label, number in [("interior", 2048 if opt.full else 32), ("boundary", 1024 if opt.full else 16)]:
+        for _ in range(number):
+            yield (
+                label,
+                {
+                    k: fraction(k, rng.random() if label == "interior" else rng.choice([0, 1]))
+                    for k in m.names
+                },
+            )
+
+
+def load_points(m, file):
+    if not file:
+        return []
+    out = {}
+    with Path(file).open(encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        need(
+            rd.fieldnames == ["point", "drawable", "triangle", "w0", "w1", "w2"], "锚点表头需与模板完全一致"
+        )
+        for row in rd:
+            name = row["point"].strip()
+            need(name and name not in out, "锚点名为空或重名 " + name)
+            owner = m.ids.index(row["drawable"])
+            triangles = np.flatnonzero(m.owner == owner)
+            k = int(row["triangle"])
+            w = np.array([float(row[a]) for a in ("w0", "w1", "w2")])
+            need(
+                0 <= k < len(triangles)
+                and np.isfinite(w).all()
+                and np.min(w) >= 0
+                and abs(sum(w) - 1) < 1.0e-6,
+                "请核对三角形或重心权重 " + name,
+            )
+            out[name] = (m.tri[triangles[k]], w, owner)
+    need(out, "锚点文件只有表头")
+    return [(k, *v) for k, v in out.items()]
+
+
+def run(opt):
+    model = get_model(opt.model)
+    summary = audit(model)
+    src = confined(model.parent, load(model)["FileReferences"]["Moc"])
+    m = Model(src)
+    pts = load_points(m, opt.anchors)
+    target = folder(opt.out)
+    count = Counter()
+    bad = Counter()
+    problems = 0
+    lowest = None
+    first = None
+    with (target / "samples.csv").open("x", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            [
+                "sample",
+                "test",
+                "minRatio",
+                "drawable",
+                "invalidTriangles",
+                *[k + "." + s for k, *_ in pts for s in ("x", "y", "opacity")],
+            ]
+        )
+        for j, (label, d) in enumerate(sequence(m, opt)):
+            count[label] += 1
+            m.set(d)
+            ratio = m.area() / m.refarea
+            invalid = (ratio <= 0) | ~np.isfinite(ratio)
+            k = int(np.argmin(np.where(np.isfinite(ratio), ratio, -np.inf)))
+            v = float(ratio[k]) if np.isfinite(ratio[k]) else None
+            part = m.ids[m.owner[k]]
+            entry = dict(
+                sample=j,
+                kind=label,
+                params=d,
+                drawable=part,
+                minRatio=v,
+                triangle=int(np.sum(m.owner[:k] == m.owner[k])),
+            )
+            if lowest is None or (lowest["minRatio"] is not None and (v is None or v < lowest["minRatio"])):
+                lowest = entry
+            if invalid.any():
+                if first is None:
+                    first = entry
+                problems += 1
+                bad.update([m.ids[t] for t in m.owner[invalid]])
+            samples = []
+            if pts:
+                flat = np.vstack(m.coords)
+                for name, tri, w, owner in pts:
+                    samples.extend([*(w @ flat[tri]), m.alphas[owner]])
+            writer.writerow([j, label, v, part, int(invalid.sum()), *samples])
+    report = dict(
+        moc3=summary["moc3"],
+        coreConsistency=m.consistent,
+        seed=None if opt.csv else opt.seed,
+        csvSha256=sha(opt.csv) if opt.csv else None,
+        pointsSha256=sha(opt.anchors) if opt.anchors else None,
+        parameters=m.np,
+        drawables=m.nd,
+        vertices=m.total_v,
+        triangles=len(m.tri),
+        total=sum(count.values()),
+        perCategory=dict(count),
+        invalidPoses=problems,
+        invalidTriangleOccurrences=dict(bad),
+        minimum=lowest,
+        firstInvalid=first,
+        staticWarnings=summary["warnings"],
+        note="坐标为 Core 原生单位。合成测试可产生日常追踪不会到达的组合。无物理积分及画面验收。",
+    )
+    save(target / "stress.json", report)
+    print(
+        "Core 采样",
+        dict(count),
+        "总计",
+        sum(count.values()),
+        "异常姿势",
+        problems,
+        "最低面积比",
+        lowest["minRatio"],
+    )
+    if problems:
+        raise SystemExit("存在翻转、坍缩或非有限坐标。定位详见 stress.json")
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("model")
+    a.add_argument("out")
+    g = a.add_mutually_exclusive_group()
+    g.add_argument("--full", action="store_true")
+    g.add_argument("--csv")
+    a.add_argument("--seed", type=int, default=1307)
+    a.add_argument("--anchors", help="可选重心跟踪点表")
+    run(a.parse_args())

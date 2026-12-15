@@ -4,7 +4,9 @@
 
 **[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
 
-包含 19 章中文操作指南、16 个通用工具模块、12 份记录模板和练习资料。离线手册支持全文搜索、代码复制、章节导航与验收清单。
+包含 19 章中文操作指南、17 个通用工具模块、12 份记录模板和练习资料。离线手册支持全文搜索、代码复制、章节导航与验收清单。
+
+**[眨眼后睁不开的排查步骤](./live2d-rig-workflow/references/12-vts.md#眨眼后只睁一半如何分清模型和面捕问题)** 包含半闭眼案例、双眼独立校准和重新加载后的复测方法。[只读检查脚本](./live2d-rig-workflow/scripts/blink_check.py) 可用相同的输入比较新旧配置。
 
 先看 [第 18 章　单张原画的头脸、头发与表情复查](./live2d-rig-workflow/references/18-regression.md)。新增闭眼和微张嘴逐帧检查、头发与饰品反向摆动测试，以及能列出表情覆盖冲突的 `regression.py`。
 
@@ -60,6 +62,7 @@ python ./live2d-rig-workflow/scripts/workspace.py doctor
 python ./live2d-rig-workflow/scripts/materials.py --help
 python ./live2d-rig-workflow/scripts/audit.py --help
 python ./live2d-rig-workflow/scripts/regression.py --help
+python ./live2d-rig-workflow/scripts/blink_check.py --help
 ```
 
 - 基础盘点以 Python 3.12 为参考。自动排图集使用 Node.js、sharp 和 maxrects-packer。

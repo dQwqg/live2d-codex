@@ -95,7 +95,7 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <div class="road"><a href="#ch-01"><strong>从原画开始<span>↗</span></strong><small>盘点素材，拆层并保留原位</small></a><a href="#ch-14"><strong>修复已有模型<span>↗</span></strong><small>按症状找到首个异常环节</small></a><a href="#ch-17"><strong>先跑一次练习<span>↗</span></strong><small>自备一张透明 PNG 做验证</small></a></div>
 <h2 id="ch-00-1">复制给新会话的开工指令<a aria-label="定位至复制给新会话的开工指令" href="#ch-00-1">#</a></h2>
 <blockquote>
-<p>请按这份工作流处理我本次提供的角色。先说明你拿到了哪些原画、拆件、动作参考、可编辑工程或运行文件，确认当前基准，再在独立副本上实际制作。角色外观以我指定的原画为准。复用制作顺序、网格和检验方法，保留该角色的画风和比例。不要用 SVG、程序画脸或矢量转 PNG 替换我的原画，不要让整张立绘平移冒充建模。先检查静态还原，再做头脸、眼嘴、发丝与阴影、躯干、附件、物理、表情、面捕和验收。单图补脸、五官重装、发根归属和表情切换按第 18 章复查。保留闭眼、微张嘴、转面反摆与回正的对照。日常演示用正常幅度，工程验收另测极限和回正。只做我这次要求的范围，不擅自替换正在使用的模型或配置。完成后提供可用文件、同尺度对照、实测记录和未验证事项。工具缺失时先解决依赖，能独立继续的部分照做。不要把计划、示意图或局部练习当成完整模型交付。</p>
+<p>请按这份工作流处理我本次提供的角色。先说明你拿到了哪些原画、拆件、动作参考、可编辑工程或运行文件，确认当前基准，再在独立副本上实际制作。角色外观以我指定的原画为准。复用制作顺序、网格和检验方法，保留该角色的画风和比例。不要用 SVG、程序画脸或矢量转 PNG 替换我的原画，不要让整张立绘平移冒充建模。先检查静态还原，再做头脸、眼嘴、发丝与阴影、躯干、附件、物理、表情、面捕和验收。眨眼先测模型闭合与全开，再按第 12 章核对自然睁眼映射。更新其他部位时保留已验证的双眼设置。单图补脸、五官重装、发根归属和表情切换按第 18 章复查。保留闭眼、微张嘴、转面反摆与回正的对照。日常演示用正常幅度，工程验收另测极限和回正。只做我这次要求的范围，不擅自替换正在使用的模型或配置。完成后提供可用文件、同尺度对照、实测记录和未验证事项。工具缺失时先解决依赖，能独立继续的部分照做。不要把计划、示意图或局部练习当成完整模型交付。</p>
 </blockquote>
 <p>可直接在上述文字后补一句本轮目标。例如“从我上传的 PSD 做成可编辑 CMO3 和 VTube Studio 运行包”，或“只修转头时发根与阴影错位，保留其他数值”。其他会话没有当前对话记忆，不要只写“接着上次做”。</p>
 <h2 id="ch-00-2">工作流的范围<a aria-label="定位至工作流的范围" href="#ch-00-2">#</a></h2>
@@ -1252,7 +1252,7 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 <p>每个项目用“通过、失败、未测、不适用”之一。失败给最小输入、证据和修正项。未测写具体缺什么，例如本机没有对应 DLL、当前没有用户的面捕或无法访问直播窗口。只有自动测试通过的项目写清测试范围。所有被改坏的旧功能回到上一个通过版本，从一项变化开始。</p>
 <h2 id="ch-11-9">联合复查<a aria-label="定位至联合复查" href="#ch-11-9">#</a></h2>
 <p>单张原画的补绘、眼下差异、微张嘴、197 个头部姿态与 64 组反向随动组合见第 18 章。将表情稳定值、淡入淡出、实际按键与真人跟踪分开记录。</p><div class="steps"><a href="#ch-10"><small>← 上一章</small>手臂轻摆与腰链</a><a style="text-align:right" href="#ch-12"><small>下一章 →</small>VTube Studio 设置</a></div></section>
-<section id="ch-12" data-name="VTube Studio 面捕、热键和保留设置更新" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 12</span><span class="divider"></span>验证与修复</div><h1>VTube Studio 面捕、热键和保留设置更新</h1><div class="localtoc"><i>本章</i><a href="#ch-12-1">分开处理新角色和现有用户模型</a><a href="#ch-12-2">先记录，再标定</a><a href="#ch-12-4">表情、动作和热键</a><a href="#ch-12-5">单独试装与更新顺序</a><a href="#ch-12-6">实机观察表</a></div>
+<section id="ch-12" data-name="VTube Studio 面捕、热键和保留设置更新" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 12</span><span class="divider"></span>验证与修复</div><h1>VTube Studio 面捕、热键和保留设置更新</h1><div class="localtoc"><i>本章</i><a href="#ch-12-1">分开处理新角色和现有用户模型</a><a href="#ch-12-2">先记录，再标定</a><a href="#ch-12-4">眨眼后只睁一半，如何分清模型和面捕问题</a><a href="#ch-12-8">表情、动作和热键</a><a href="#ch-12-9">单独试装与更新顺序</a><a href="#ch-12-10">实机观察表</a></div>
 <h2 id="ch-12-1">分开处理新角色和现有用户模型<a aria-label="定位至分开处理新角色和现有用户模型" href="#ch-12-1">#</a></h2>
 <p>新角色只交付成品时，先把独立的运行文件夹整理好。入口中每条相对路径都能在里面找到。用户要求实际装入时，将其作为独立角色接入用户指定的 VTube Studio 环境，使用该角色自己的标识和配置。让软件为该角色生成与当前版本相符的设置，再在副本中校正映射。不要拿另一个人物的身份、配置、道具和快捷键做默认模板。</p>
 <p>用户要求“直接替换，保留设置”时，先找当前生效的模型。安装根不一定在系统盘，可能有多个 Steam 库、测试环境、备份和重名目录。常见路径片段为 <code>VTube Studio_Data/StreamingAssets/Live2DModels/&lt;角色目录&gt;</code>。优先通过用户指定位置、应用实际进程路径、最近使用的入口和文件指纹交叉确认。只读盘点就够时不启动第二个软件实例，不中断正在直播的程序。</p>
@@ -1323,14 +1323,98 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 </tbody>
 </table></div>
 <p>这只是局部说明，不能当成一份可导入的设置。以当前设备提供的实际输入名和本角色的参数范围为准。眼睛开不到最大，先让宿主直接给满输出，确认模型上限是否正确，再看实时输入能否到达。口型太大先分清是映射过早顶满，还是最大关键形本身太大。用户低头时脸在画面下方属正常位移，需要在恢复中性后再做构图决定。</p>
-<h2 id="ch-12-4">表情、动作和热键<a aria-label="定位至表情、动作和热键" href="#ch-12-4">#</a></h2>
+<h2 id="ch-12-4">眨眼后只睁一半，如何分清模型和面捕问题<a aria-label="定位至眨眼后只睁一半，如何分清模型和面捕问题" href="#ch-12-4">#</a></h2>
+<p>先备份正在使用的角色配置，确认软件实际打开的目录。把闭眼、自然睁眼和刻意瞪眼分开记录。用自然睁眼确定日常上限，瞪眼只作额外检查。左右眼各记三次，保留坐姿、灯光和摄像头距离。若换了跟踪设备，重新测量。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>当前看到的现象</th>
+<th>隔离测试</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清除表情后仍半闭</td>
+<td>关掉追踪和自动动作，手动把左右眼开度分别置为 0、0.5、1</td>
+<td>直接到 1 仍睁不开时，按第 07 章检查眼睑、睫毛、遮罩和父级变形</td>
+</tr>
+<tr>
+<td>手动正常，开面捕就半闭</td>
+<td>同时读取每侧原始输入和模型开度，记录自然睁眼稳定值</td>
+<td>若输入达不到映射上限，先调该侧上限，再检查闭眼下限</td>
+</tr>
+<tr>
+<td>眨眼时连跳两下或睁开得慢</td>
+<td>跟踪开关保持不变，先单独关掉附加眨眼做对照，再试较低平滑</td>
+<td>核对重复驱动、平滑和设备抖动，每次只改一个设置</td>
+</tr>
+<tr>
+<td>只有困倦、笑眼或单眼表情异常</td>
+<td>清除全部表情，检查表情专用闭眼量和眼开度的最终组合</td>
+<td>见第 18 章，检查叠加、淡出与瞳孔透明度，保留真实眨眼</td>
+</tr>
+<tr>
+<td>闭眼后眼下发糊、有重影</td>
+<td>固定角度，逐层隐藏眼部部件并比较底脸</td>
+<td>按第 18 章检查底脸与九帧眨眼，修改输入范围无法修复贴图残影</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ch-12-5">一次可复算的半闭眼案例<a aria-label="定位至一次可复算的半闭眼案例" href="#ch-12-5">#</a></h3>
+<p>一份模型切换面捕后，角色自然睁眼时常常只开一半。原配置输入范围为 0.12 到 0.83，平滑为 6，附加眨眼开启。调成 0.06 到 0.40、平滑 4，关闭两侧附加眨眼并保留实时追踪后，使用者确认睁眼恢复。下面用模拟输入复算两套映射。表中数字只表示线性映射的稳定值，不能从这次对照单独判定平滑或附加眨眼的影响。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>原始输入</th>
+<th>修改前开度</th>
+<th>修改后开度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.06</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>0.23</td>
+<td>0.1549</td>
+<td>0.5000</td>
+</tr>
+<tr>
+<td>0.40</td>
+<td>0.3944</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>0.83</td>
+<td>1.0000</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一输入 0.40 在旧配置下只能得到约 39% 的开度。若直接放大眼睛或提高最小开度，可能出现瞪眼或闭不严。其他使用者应以自己两侧的实测值为准，避免把 0.40 当成通用上限。若日常输入远超上限并长期停在 1，逐渐提高上限，恢复半眯眼的变化空间。</p>
+<h3 id="ch-12-6">只读检查两侧映射<a aria-label="定位至只读检查两侧映射" href="#ch-12-6">#</a></h3>
+<p>用 <code>blink_check.py</code> 读取模型同名的 <code>.vtube.json</code>。脚本只用 Python 标准库，不打开摄像头、不写回文件。下例左右眼依次填入闭眼和自然睁眼的稳定输入。比较新旧配置时，对两份文件使用完全相同的采样值。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/blink_check.py" ./candidate/Character/Character.vtube.json --left 0.06 0.40 --right 0.06 0.40
+</code></pre></div>
+<p>查看 <code>samples</code> 和 <code>predicted</code> 三个值，顺序为闭眼、输入中点、自然睁眼。中点用于观察过渡。<code>review</code> 标记闭眼预测大于 0.05、睁眼预测低于 0.95 或启用附加眨眼的情况。这两个阈值只是排查提示。工具只支持独立左右眼、递增输入、已限幅的标准 0 至 1 输出。自定义参数、反向映射、特殊眼形和有意合并双眼的工程需按设计人工检查。瞬时平滑、表情叠加与设备丢失追踪不在计算范围内。</p>
+<h3 id="ch-12-7">更新后防止再次半闭<a aria-label="定位至更新后防止再次半闭" href="#ch-12-7">#</a></h3>
+<ol>
+<li>在工作副本里只改有问题的映射。确认 <code>EyeOpenLeft</code> 和 <code>EyeOpenRight</code> 的实际输出目标，单眼测试时留意镜像。保留已认可的眼睛大小、表情、模型身份、快捷键与其他设置。</li>
+<li>正常速度眨眼五次，再做左右单眼、轻笑、转头眨眼、困倦转微笑、清除表情。查看是否一次闭合、松开后正常睁开、眼白没有残留、瞳孔未提前变淡。</li>
+<li>在软件保存并退出后核对实际文件。重新加载并复测自然睁眼和眨眼。后续只修转头、物理或服装时，优先保留已验证的个人配置，发布模板与本机校准分开保存。</li>
+<li>记录哪些结果来自模拟输入、宿主加载、真人跟踪。只做过模拟时保留真人面捕未测的说明。公开案例仅记录必要数值和复查方法，排除个人配置、设备标识与角色素材。</li>
+</ol>
+<h2 id="ch-12-8">表情、动作和热键<a aria-label="定位至表情、动作和热键" href="#ch-12-8">#</a></h2>
 <p>先列出每个表情文件、动作组、接管通道、是否互斥、按键组合、触发方式、淡入淡出和还原动作。旧热键与文件名保持一致。新的功能只填空闲组合，按用户习惯选择。没有确认用户需要时，不加入换装、脱衣、大幅手势、永久镜头切换或独立的衣料晃动开关。</p>
 <ul>
 <li>表情切换测试包含 A 开、A 关、A 转 B、B 关、全部清除、同一键重复按。看残留值和视觉恢复。有重叠同名参数时检查实际写入顺序与混合方式。</li>
 <li>动作先在无追踪情况下确认首尾，再开追踪看能否继续说话和眨眼。若动作包含头部轴，确认结束后会平稳归还给面捕。测试中途触发另一短动作和中途归零。</li>
 <li>道具既要检查配置记录，也要检查实际附着点是否变化。保留整份道具文件并不能抵消被修改的图层 ID、DrawOrder 或局部几何变化。</li>
 </ul>
-<h2 id="ch-12-5">单独试装与更新顺序<a aria-label="定位至单独试装与更新顺序" href="#ch-12-5">#</a></h2>
+<h2 id="ch-12-9">单独试装与更新顺序<a aria-label="定位至单独试装与更新顺序" href="#ch-12-9">#</a></h2>
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell"># 两边均只读，报告写到项目工作区
 python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --out "./06_diff.json"
 </code></pre></div>
@@ -1344,7 +1428,7 @@ python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --out "
 <li><strong>验证与回退。</strong> 重载前后核对个人配置与道具的指纹。若宿主写回时间、键顺序或自动字段导致文件变化，逐字段比较身份、输入、热键、物理设置和位置，解释真实差异。加载错误、面捕丢失或热键异常时先恢复匹配的完整版本。确认受测入口后再试一次。</li>
 </ol>
 <p>新会话没有用户要求安装时，交付到独立发布目录即可。随包工具没有自动覆盖、删除旧版或改变软件设置的命令。</p>
-<h2 id="ch-12-6">实机观察表<a aria-label="定位至实机观察表" href="#ch-12-6">#</a></h2>
+<h2 id="ch-12-10">实机观察表<a aria-label="定位至实机观察表" href="#ch-12-10">#</a></h2>
 <p>先用聊天时人像大小，做安静呼吸、短句、轻点头、左右看、快速回中、慢侧移、急停和连续切表情。随后在放大画面做九方向、闭眼开口、四角叠加侧倾，再回聊天大小。用户明确要 OBS 时才去对应场景复核，记录目标画布的分辨率、实际人像高度、裁切、透明效果和遮挡。看不到实机或没有真人追踪时，分别写“编辑器界面未测”“宿主未测”“真人面捕未测”，不要把三者合成一句“正常”。</p><div class="steps"><a href="#ch-11"><small>← 上一章</small>验收矩阵与极限测试</a><a style="text-align:right" href="#ch-13"><small>下一章 →</small>日常预览与效果视频</a></div></section>
 <section id="ch-13" data-name="可重复的预览和正常幅度效果视频" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 13</span><span class="divider"></span>验证与修复</div><h1>可重复的预览和正常幅度效果视频</h1><div class="localtoc"><i>本章</i><a href="#ch-13-1">先分清三种证据</a><a href="#ch-13-2">离屏环境</a><a href="#ch-13-3">从秒数关键点生成逐帧输入</a><a href="#ch-13-4">一条 40 秒正常展示怎么排</a><a href="#ch-13-5">逐项检查成片</a></div>
 <h2 id="ch-13-1">先分清三种证据<a aria-label="定位至先分清三种证据" href="#ch-13-1">#</a></h2>
@@ -1545,7 +1629,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <tr>
 <td>正常脸总是半闭</td>
 <td>直接驱动开度 1，再恢复面捕</td>
-<td>先核对输入上限、左右标定、自动眨眼，再查旧情绪是否仍写入</td>
+<td>按第 12 章用 <code>blink_check.py</code> 复算两侧开度，排查附加眨眼、旧表情与重复驱动</td>
 <td>轻笑、眨眼、复位</td>
 </tr>
 <tr>
@@ -1978,6 +2062,11 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <td>Core 参数、网格、索引、面积及不透明度</td>
 </tr>
 <tr>
+<td><code>blink_check.py</code></td>
+<td>读取双眼映射与两侧采样值，详见第 12 章</td>
+<td>在终端显示稳定开度估算与复查提示</td>
+</tr>
+<tr>
 <td><code>regression.py</code></td>
 <td>核对同组覆盖参数和驱动冲突，详见第 18 章</td>
 <td>conflicts.json、pairs.csv、face.csv、counts.json</td>
@@ -2259,7 +2348,7 @@ python "$S/scripts/preview.py" ./candidate/Character ./face --csv ./cases/face.c
 <h2 id="ch-18-6">交付前在全新目录再走一次<a aria-label="定位至交付前在全新目录再走一次" href="#ch-18-6">#</a></h2>
 <p>解压运行包，检查入口、大小写、相对路径、贴图和热键引用。对比受测模型与交付模型的文件哈希，确认预览两机位的逐帧输入相同。用交付拆件和锁定的图集布局重建，校验参数、几何、物理、图集与运行包一致性。工程回读和编辑器界面另存分别记录。若构建器有源图提示，列出提示和实际留存的可编辑材料。</p>
 <p>验证宿主时优先用独立副本，记录加载的网格数、取景、按钮触发、动作起止和复位。测试用的自动播放、强制参数、临时按钮页和截图取景不要带入正式包。未实际使用的摄像头、麦克风、键盘和直播软件分别标为未测。安装到现用目录前按第 12 章留好备份和回退入口。公开工作流时仅挑选通用文档、脚本和空模板，在压缩包内再次检查文件名和内容。</p><div class="steps"><a href="#ch-17"><small>← 上一章</small>单部件端到端练习</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
-<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
+<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
 <div id="toast" hidden role="status"></div>
 <script>
 'use strict';

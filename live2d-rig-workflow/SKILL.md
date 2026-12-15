@@ -28,6 +28,7 @@ description: 从用户提供的原画、PSD、拆层 PNG、Live2D Cubism 工程�
 | 头顶、刘海、投影、项圈、脖子 | [08 发根与颈部](references/08-hair.md) |
 | 起动、回弹、接缝、手臂和饰品 | [09 物理](references/09-physics.md)、[10 轻摆与动作](references/10-limbs.md) |
 | 已有模型定位问题 | [11 验收](references/11-qa.md) → [14 故障表](references/14-faults.md)，先复现再改 |
+| 眨眼后睁不开、闭不严、重复眨眼 | [12 双眼标定与只读检查](references/12-vts.md)，先验证开度 0 和 1，再核对自然输入与实际输出 |
 | 面捕、热键、试装与保留配置 | [12 VTube Studio](references/12-vts.md) |
 | 逐帧检查和正常幅度效果展示 | [13 预览与视频](references/13-video.md) |
 | 会话交接、发布、暂停和恢复 | [15 交接](references/15-handoff.md) 和 [交接单](assets/handoff.md) |

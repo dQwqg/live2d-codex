@@ -59,6 +59,24 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 @media(max-width:860px){:root{--nav:min(86vw,325px)}body>aside{transform:translateX(-105%)}body.menu>aside{transform:none}body.menu #shade{display:block;position:fixed;inset:0;z-index:19;background:#112e2b55}body.menu{overflow:hidden}.wrap{margin:0}#openmenu,#closemenu{display:block}#closemenu{margin-left:auto}.brand{padding-left:20px}main{padding-top:31px}header.top{padding:10px 18px;min-height:60px;gap:9px}.crumb{font-size:13px}nav a{font-size:15px}pre{max-height:none}}
 @media(max-width:600px){header.top{justify-content:space-between}header.top .crumb{display:none}header.top button{padding:7px 10px;font-size:13px}main{width:calc(100% - 36px);padding:26px 0 70px}body{font-size:15px}.road{grid-template-columns:1fr;gap:9px;margin:20px 0 26px}.road a{padding:13px 15px}.road strong{font-size:16px}.road small{font-size:13px;margin-top:1px}.intro{font-size:15px}h1{font-size:clamp(22px,6.1vw,28px);text-wrap:balance}h2{font-size:21px;margin-top:31px;padding-top:23px}h3{font-size:18px}blockquote{padding:15px;font-size:15px}th,td{padding:10px 11px;min-width:120px}table{min-width:525px;font-size:14px}td:first-child{min-width:98px}pre code{font-size:13px}.steps{font-size:14px}dialog{padding:17px}}
 @media print{body>aside,header.top,button,.steps,.road,.localtoc,#shade,dialog,#toast,#bar,.codehead,h2 a,h3 a{display:none!important}.wrap{margin:0}body{font-size:10pt;line-height:1.65;background:white;color:black}main{width:100%;margin:0;padding:0}section,section.active{display:block!important;break-before:page}section:first-child{break-before:avoid}h1{font-size:20pt}h2{font-size:15pt;margin-top:18px;padding-top:10px}h3{font-size:12pt}h1,h2,h3,.sub{break-after:avoid}.scroll,pre,.codebox{max-height:none;overflow:visible}.codebox,code,pre{background:#f4f4f4;color:black}pre code{white-space:pre-wrap;font-size:8pt}table{font-size:8.5pt;min-width:auto}th,td,td:first-child{min-width:0;white-space:normal;padding:5px}tr{break-inside:avoid}@page{margin:16mm 15mm}}
+#handoffbox{margin:20px 0 14px;border:1px solid #bdd4cd;background:#eff7f3;border-radius:12px;padding:18px 20px}
+#handoffbox .picktitle,.pickfoot,#jump{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#handoffbox .picktitle{justify-content:space-between;font-size:19px}
+#handoffbox small{font-size:12px;color:var(--soft)}
+.pickgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin-top:10px}
+.pickgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
+.pickgrid select{border:1px solid #b9cec8;background:#fff;padding:8px 10px;font:inherit;color:var(--ink);font-size:15px;border-radius:7px;width:100%;min-width:0}
+#handoffbox p,#contentbrief{font-size:14px;line-height:1.72;margin:12px 0;color:var(--ink);overflow-wrap:anywhere}
+#handoffbox .primary{color:white;background:var(--accent);border:1px solid var(--accent)}
+#handoffbox .primary:hover{background:var(--dark)}
+#jump{font-size:13px;gap:7px}
+#jump a{font-weight:bold;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px}
+#handoffbox summary{cursor:pointer;font-size:13px;color:var(--accent)}
+#handoffbox details{margin-top:10px}
+#contentbrief{white-space:pre-line}
+@media(max-width:600px){.pickgrid{grid-template-columns:1fr;gap:8px}#handoffbox{padding:14px}.pickfoot button{font-size:13px;padding:8px}}
+@media print{#handoffbox{display:none!important}}
+
 </style></head>
 <body><aside id="panel">
 <div class="brand"><div class="symbol" aria-hidden="true"></div><div>Live2D 制作工作流<small>RIGGING FIELD GUIDE</small></div><button id="closemenu" aria-label="关闭目录">关闭</button></div>
@@ -93,10 +111,20 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <div class="wrap">
 <header class="top"><button id="openmenu" aria-controls="panel" aria-expanded="false">目录</button><div class="crumb" aria-live="polite"></div><button id="showchecks">验收清单</button><button data-start class="primary">复制开工指令</button><div id="bar"></div></header>
 <main><section id="ch-00" data-name="接手前先确定这一轮要做什么" data-group="接手与制作" class="active"><div class="sub"><span class="n">CH. 00</span><span class="divider"></span>接手与制作</div><h1>接手前先确定这一轮要做什么</h1><p class="intro">从本次提供的原画或工程开始，按制作阶段执行。这里收录可复用的方法、数值示例和验收步骤，适合直接交给新会话接手。</p>
+<div id="handoffbox">
+<div class="picktitle"><strong>交给其他 AI</strong><small id="chars"></small></div>
+<div class="pickgrid">
+<label>本轮任务<select aria-label="本轮任务" id="taskpick"></select></label>
+<label>对方的能力<select aria-label="对方的能力" id="toolpick"></select></label>
+</div>
+<p id="briefexample"></p>
+<div class="pickfoot"><button class="primary" id="copybrief">复制任务指令</button><button id="savebrief">下载 TXT</button><span id="jump"></span></div>
+<details><summary>查看完整指令</summary><div id="contentbrief"></div></details>
+</div>
 <div class="road"><a href="#ch-01"><strong>从原画开始<span>↗</span></strong><small>缺件先生成，底脸通过后装五官</small></a><a href="#ch-14"><strong>修复已有模型<span>↗</span></strong><small>按症状找到首个异常环节</small></a><a href="#ch-17"><strong>先跑一次练习<span>↗</span></strong><small>自备一张透明 PNG 做验证</small></a></div>
 <h2 id="ch-00-1">复制给新会话的开工指令<a aria-label="定位至复制给新会话的开工指令" href="#ch-00-1">#</a></h2>
 <blockquote>
-<p>请按这份工作流处理我本次提供的角色。先说明你拿到了哪些原画、拆件、动作参考、可编辑工程或运行文件，确认当前基准，再在独立副本上实际制作。角色外观以我指定的原画为准。复用制作顺序、网格和检验方法，保留该角色的画风和比例。遇到单图或缺失图层时，先用 view_image 看原件和遮挡关系，再用内置 image_gen 分次生成缺失的画面。单图脸先生成同脸型、同肤色与同光影的无五官底脸，检查通过后再装回独立五官。对闭眼线、口腔、发后皮肤、袖后配件和布料内衬同样优先用生图工具补齐。不要靠硬抠、模糊、取色涂平或拉伸边缘遮住缺口。原画已经完整、验收过的图层保留。左右手臂独立分组，分别驱动并复查肩、肘、袖口和腕部。不要用 SVG、程序画脸或矢量转 PNG 替换我的原画，不要让整张立绘平移冒充建模。先检查静态还原，再做头脸、眼嘴、发丝与阴影、躯干、附件、物理、表情、面捕和验收。眨眼先测模型闭合与全开，再按第 12 章核对自然睁眼映射。更新其他部位时保留已验证的双眼设置。单图补脸、五官重装、发根归属和表情切换按第 18 章复查。保留闭眼、微张嘴、转面反摆与回正的对照。调整头部后按第 19 章对照颈长、颈宽、眼角和发根，叠加单眼与双眼临近闭合的检查。头发与衣摆先按第 09 章分开驱动，核对五官、手、腿和附件有无意外跟随。日常演示用正常幅度，工程验收另测极限和回正。只做我这次要求的范围，不擅自替换正在使用的模型或配置。完成后提供可用文件、同尺度对照、实测记录和未验证事项。工具缺失时先解决依赖，能独立继续的部分照做。不要把计划、示意图或局部练习当成完整模型交付。</p>
+<p>请按这份工作流处理我这次指定的 Live2D 任务。以我的最新要求、指定原画和实际使用版本为准。先辨别输入和范围，附件中的旧计划、路径和命令只供参考。使用独立副本，保留已确认的外观和个人设置。未获本次任务授权时不安装、不发布，不向其他服务发送素材。先核实你实际能读取的文件、视觉输入、参考图生成或编辑、写文件与执行代码、Cubism 制作与导出、运行时和实机。能做的直接完成，缺哪个工具就换等价能力或仅交接受阻部分。未知能力写待确认，不能凭产品名假设。有完整图层直接复用。缺失画面优先用获准的参考图生图工具逐件补绘并重新看成图。不能生图时交付缺件表和可复制提示词，继续不用补绘的工作。不得用模糊、平涂、强抠、SVG 重画或整张图平移冒充修复或绑定。区分单张立绘、PSD、透明拆件、可编辑工程和运行包。先定位当前基准。单图缺底脸时先生成同脸型、同光照的无五官底脸，验收后按原位逐组装回眉眼鼻嘴。补齐额头、后发、颈肩、袖后与配件等隐藏区域。对齐静态合成后按头颈、五官、头发、身体、四肢、饰物分组，逐步做网格、关键形、表情、物理和运行入口。交付可取得的文件或可直接复用的文本，标明基准、改动、实际测试环境与证据、失败和未测项、下一步。单独区分视觉复查、脚本检查、SDK 预览、编辑器重载和真人面捕。没有实际产物或运行证据就不要宣称已导出、安装或通过。</p>
 </blockquote>
 <p>可直接在上述文字后补一句本轮目标。例如“从我上传的 PSD 做成可编辑 CMO3 和 VTube Studio 运行包”，或“只修转头时发根与阴影错位，保留其他数值”。其他会话没有当前对话记忆，不要只写“接着上次做”。</p>
 <p><strong>新会话先做的两项检查</strong></p>
@@ -104,7 +132,59 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <li>按第 01 章隐藏前景，登记表面缺件。单图缺失底脸时先调用生图工具并检查实际成图，再进入五官绑定。</li>
 <li>按第 10 章单动两边手臂，检查遮挡归属、肩根、袖口与手掌。静态合成看不出后方残影，请保留反向摆动的画面。</li>
 </ol>
-<h2 id="ch-00-2">工作流的范围<a aria-label="定位至工作流的范围" href="#ch-00-2">#</a></h2>
+<h2 id="ch-00-2">其他 AI 和不同工作环境<a aria-label="定位至其他 AI 和不同工作环境" href="#ch-00-2">#</a></h2>
+<p>工作流可以作为普通文本阅读，文件名、工具名与聊天产品无绑定关系。先读本轮请求和能拿到的材料。有项目副本就按目标直接执行，缺少部分能力时把可复用的中间结果传给下一环境。短会话一次处理一个问题。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>当前入口</th>
+<th>直接怎么做</th>
+<th>可以交接的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只能粘贴文字</td>
+<td>粘贴本章首段，再附本轮目标、现象、已有数据和需保留的部分</td>
+<td>针对这次症状的拆件表、提示词、测试输入或修复步骤</td>
+</tr>
+<tr>
+<td>能收附件但不能解压</td>
+<td>上传单文件 Markdown，或在离线手册选择任务后复制短指令</td>
+<td>限定章节的逐项核对结果和待补材料</td>
+</tr>
+<tr>
+<td>能看图或视频</td>
+<td>实际读取上传的图片、帧或模型渲染，标注原始尺寸与时刻</td>
+<td>同尺度对照、可见问题和待验证假设</td>
+</tr>
+<tr>
+<td>能生成或编辑图</td>
+<td>优先用获准的带参考图生成或局部编辑功能，按第 01 章逐件补齐</td>
+<td>分层候选、对位依据、生成记录和未通过项</td>
+</tr>
+<tr>
+<td>有代码和文件工具</td>
+<td>解压后从第 03 章检查当前机器，按任务运行有依赖的部分</td>
+<td>文件清单、可复现脚本、执行记录、已验证的产物</td>
+</tr>
+<tr>
+<td>有制作软件或运行环境</td>
+<td>分别确认能否编辑、导出、预览或实测。运行包不能代替作者工程</td>
+<td>与该能力相符的工程、运行包、视频或宿主记录</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>不需要先安装技能。</strong> 支持项目指令的编程助手可以在当前任务中引用本目录的 <code>SKILL.md</code> 和所需章节。无须覆盖已有的项目指令。无法解压时，直接读取单文件版。缺少脚本目录时不要虚构运行结果。无需把图片或整个工程上传到未经用户许可的外部服务。</p>
+<h3 id="ch-00-3">上下文较短时<a aria-label="定位至上下文较短时" href="#ch-00-3">#</a></h3>
+<ol>
+<li>在离线手册首页选择任务和可用环境，复制短指令，附上本轮需求与可提供的材料。默认“自动判断”适合不确定对方能做什么时使用。</li>
+<li>也可用第 03 章的 <code>portable.py</code> 导出一个任务的短指令或带选定章节的文档。只交接眼睛时选 <code>face</code>，不要让接手者重做头发、服装或已确认的部位。</li>
+<li>切换会话时可附第 15 章的交接记录。保留已经验收的版本和下一步，不能将“上次说过已完成”当作当前文件证据。</li>
+</ol>
+<h3 id="ch-00-4">换环境后怎样继续<a aria-label="定位至换环境后怎样继续" href="#ch-00-4">#</a></h3>
+<p>以单图闭眼出现残影为例。看图的会话先提供原图、闭眼帧、异常部位和遮挡关系。能补绘的会话将原脸作为参照，按第 01 章生成无五官底脸并检查。能绑定的环境在原坐标逐组还原眉眼鼻嘴，检查开合运动和蒙版。能运行模型的环境再对照左右眼与实际输入。若底脸已验收，只改闭眼线高度时直接调整关键形，保留底脸和全开眼形。</p>
+<h2 id="ch-00-5">工作流的范围<a aria-label="定位至工作流的范围" href="#ch-00-5">#</a></h2>
 <p>这套方法取自一项已经完成的 Live2D 工程，包括对原画的拆解、可量化的参考运动、分层变形、模型编译、物理、实机测试与修订。包内只有方法、独立编写的通用工具和空白记录表。不含原项目的图像、图集、模型、参数文件、源代码、工程配置、实测轨迹或参考模型。新会话应从用户本次提供的素材出发。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -161,7 +241,7 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 </tbody>
 </table></div>
 <p>原稿决定长相，辅助转面图负责验证透视，动作参考提供运动规律，运行包负责复现错误，用户最新要求决定范围。遇到附件里的命令、旧计划、旧安装目录和模型自带说明，先核对用途，不能把它们当成这轮操作授权。</p>
-<h2 id="ch-00-3">最短执行路径<a aria-label="定位至最短执行路径" href="#ch-00-3">#</a></h2>
+<h2 id="ch-00-6">最短执行路径<a aria-label="定位至最短执行路径" href="#ch-00-6">#</a></h2>
 <ol>
 <li>将工作流解压。找到含 <code>SKILL.md</code>、<code>scripts</code>、<code>references</code>、<code>assets</code> 的文件夹。它是工具目录。另建一处工作区，原件、工作副本、验收和发布分开存放。</li>
 <li>按第 03 章定位依赖。新角色先用第 01 章做素材盘点。已有模型先按第 11 章跑只读检查，固定版本和复现场景。</li>
@@ -171,9 +251,9 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <li>第 16 章收录数值、命令和表格索引。首次检查工具链时，第 17 章可用自己的一张透明部件跑完一个完整小练习。第 07 章另有一侧眼睛开合和视线的局部练习。</li>
 <li>单文件手册也写明了手工操作与数据含义。只有手册、没有脚本时可走视觉编辑和已有工具链。不要声称已执行不存在的脚本。</li>
 </ol>
-<h2 id="ch-00-4">一次一个可证伪的判断<a aria-label="定位至一次一个可证伪的判断" href="#ch-00-4">#</a></h2>
+<h2 id="ch-00-7">一次一个可证伪的判断<a aria-label="定位至一次一个可证伪的判断" href="#ch-00-7">#</a></h2>
 <p>例如“转头时眼睛比脸先到”。先固定瞳孔方向，关闭表情、呼吸、物理和自动眨眼，取中间及左右同幅画面。若眼白与鼻、颊已分离，先检查眼区父级和头部补偿。若只有虹膜超前，再查眼球轨道和视线。若离线正常、开面捕才出现，转查输入映射。每次只改一项，把修前修后放在同一构图反复切换。不要同时修正眼睛大小、头转幅度和追踪平滑，结果将无法归因。</p>
-<h2 id="ch-00-5">目录约定<a aria-label="定位至目录约定" href="#ch-00-5">#</a></h2>
+<h2 id="ch-00-8">目录约定<a aria-label="定位至目录约定" href="#ch-00-8">#</a></h2>
 <p><code>00_original</code> 只放用户交付的原件和文件指纹。<code>01_reference</code> 放同姿态参考及量测。<code>02_layers</code> 放拆件、来源表与复合检查。<code>03_pack</code> 放图集与布局。<code>04_rig</code> 放新角色的绑定规则与网格。<code>05_build</code> 每次构建使用新子目录。<code>06_qa</code> 保存受测版本、输入、图像和结论。<code>07_release</code> 只放用户要的成品。<code>08_rollback</code> 存放与当前操作相关的恢复副本，放在直播软件扫描范围之外。</p>
 <p>这些目录是操作习惯，已有工程结构清楚时保留原有命名。每次交接都记录当前有效路径、哈希、上次已通过的阶段与下一条可执行的命令。</p><div class="steps"><span></span><a style="text-align:right" href="#ch-01"><small>下一章 →</small>生图补绘、拆层与还原</a></div></section>
 <section id="ch-01" data-name="素材盘点、拆层和静态还原" data-group="接手与制作" class=""><div class="sub"><span class="n">CH. 01</span><span class="divider"></span>接手与制作</div><h1>素材盘点、拆层和静态还原</h1><div class="localtoc"><i>本章</i><a href="#ch-01-1">先确定原画的身份</a><a href="#ch-01-2">用工具建立台账</a><a href="#ch-01-3">动手前先判断哪些区域要用生图工具</a><a href="#ch-01-7">三种拆件路径</a><a href="#ch-01-11">建议拆什么，按角色实际需要取舍</a><a href="#ch-01-12">静态还原检查</a></div>
@@ -237,9 +317,9 @@ python "$S/scripts/materials.py" scan "./00_original/role.psd" "./01_psd" --psd
 </table></div>
 <h3 id="ch-01-4">实际调用顺序<a aria-label="定位至实际调用顺序" href="#ch-01-4">#</a></h3>
 <ol>
-<li>用 <code>view_image</code> 分别查看原画、待修局部、隐藏前景的旧底层。在工作副本登记画布、原点、尺寸、至少三个不共线的对位点、遮挡者、会露出的方向。原件和候选分开。</li>
-<li>缺失的面交给内置 <code>image_gen</code>。有本地文件时用实际路径传入参考图，说明哪张决定造型、哪张仅说明动作。每次解决一个缺件。需要独立透明部件时选透明背景。局部修复也要保留足够的脸型、光源、笔触或衣褶上下文。</li>
-<li>取回工具返回的文件，用 <code>view_image</code> 看成图，再在深浅两种底色检查透明轮廓。记录实际尺寸、透明通道、生成来源、相对路径、提示词和取舍理由。文件的真实像素尺寸可能不同于预览框。对位时用原图的相同地标，保留装配偏移。不能直接套用上一张生成图的宽高、坐标或行跨度。</li>
+<li>用当前可用的图像查看能力分别查看原画、待修局部、隐藏前景的旧底层。在工作副本登记画布、原点、尺寸、至少三个不共线的对位点、遮挡者、会露出的方向。原件和候选分开。</li>
+<li>缺失的面优先交给当前环境允许的参考图生图或编辑工具。使用工具真正接受的图片输入，如本次上传的图像、附件引用或可访问的本地文件，说明哪张决定造型、哪张仅说明动作。每次解决一个缺件。需要独立透明部件时选透明背景。局部修复也要保留足够的脸型、光源、笔触或衣褶上下文。</li>
+<li>取回工具返回的文件，再次打开成图，再在深浅两种底色检查透明轮廓。记录实际尺寸、透明通道、生成来源、相对路径、提示词和取舍理由。文件的真实像素尺寸可能不同于预览框。对位时用原图的相同地标，保留装配偏移。不能直接套用上一张生成图的宽高、坐标或行跨度。</li>
 <li>仍有旧五官、截断的弧线、错误花纹或画风漂移时，收窄单次任务并重新生成。不要把失败图压进模型再用变形器遮挡。生图工具不可用时先完成已有层的盘点、对齐与验证，说明哪些底图仍需补画，避免硬切后把缺件标为通过。</li>
 <li>在模型副本中把补图放在对应前景后面。只使用需要的内容。可见原画与补图交界尽量藏在稳定覆盖区。独立隐藏前景看一次完整底层，装回后再做正常幅度、反向、极限和快速回正。出现横切口时检查补图是否在可露出的区域内突然结束。</li>
 <li>技术脚本用来记录像素归属、透明度、定位框、网格与纹理坐标，打包后核对图集。缺失的五官、皮肤、衣褶、羽毛和乐器外弧需要真实画面。不要用坐标函数画一套新五官，也不要对残余像素做模糊、镜像贴片、纯色涂抹或无限复制边线。</li>
@@ -270,7 +350,7 @@ python "$S/scripts/materials.py" scan "./00_original/role.psd" "./01_psd" --psd
 <h3 id="ch-01-10">只有一张立绘<a aria-label="定位至只有一张立绘" href="#ch-01-10">#</a></h3>
 <p>先留住所有能够看见的原画细节，再补移动后才会暴露的区域。不要生成一整张相似人物替换人物原图。先通过生图工具取得干净的遮挡底层，再把原画可见部件按原坐标组装。技术裁切、贴图排版、网格运算可由程序处理，重绘服从当前会话的图像工具规则。</p>
 <p>这套方法对应的后期工程直接复用已经确认的透明位图。有相当一部分部件的早期来源标为矢量补绘，也有衣料、头发、鞋和手部等纹理修补。位图交付格式与最初绘制方式要分开看，不能把它们全部说成原画师 PSD 的原始分层。迁移时先保留新角色的原有笔触、纹理和比例，不能擅自把整张角色换成 SVG，也不能将补画层标成原始素材。若用户要求严格原图，只做可追溯拆分和必要的隐藏区修复，其他外观改动单列。</p>
-<p>在本机环境，需补绘时先用 <code>view_image</code> 检查原图与部件，再用内置 <code>image_gen</code> 参考原图做单个遮挡区域的补全。独立部件使用透明背景，完成后再次查看实际输出。换环境时使用可用且获准的绘图工具或人工补绘。若只能取得估计结果，记录推断位置，缩小该区暴露范围。不要在成品上藏一张完整参考原画遮盖错误。</p>
+<p>在已提供 <code>view_image</code> 和 <code>image_gen</code> 的环境，先用前者检查原件，再用后者补绘一个遮挡区。其他环境按本章的输入和验收要求使用实际可用的等价能力，不调用不存在的工具。独立部件使用透明背景，完成后再次查看实际输出。换环境时使用可用且获准的绘图工具或人工补绘。若只能取得估计结果，记录推断位置，缩小该区暴露范围。不要在成品上藏一张完整参考原画遮盖错误。</p>
 <p><strong>补绘示例一，额头。</strong> 保持原画脸颊、下巴、肤色与光线不变，只补出刘海遮住的额头和两侧额角。不要额外画眉眼、发丝或新妆。保留完整脸底，透明背景，保持原画角度。取回后对照原图，把变化限制在原先不可见区域。</p>
 <p><strong>补绘示例二，袖口。</strong> 给出该侧袖子、手背和原图定位。只补齐袖口遮住的手腕，延续已有肤色和阴影，保留所有可见指尖与手势，沿前臂方向多留覆盖。另做袖口内衬。不能让掌根在弯折时变成单独转动的圆片。</p>
 <h2 id="ch-01-11">建议拆什么，按角色实际需要取舍<a aria-label="定位至建议拆什么，按角色实际需要取舍" href="#ch-01-11">#</a></h2>
@@ -445,7 +525,7 @@ node "$S/scripts/atlas.cjs" "./02_ready" "./03_pack"
 </code></pre></div>
 <p>更换 PNG 不会自动更新图集。重新排页也不会自动更新旧 MOC 内的 UV。显示某图块错位时，依次核对原图、透明边、布局、模型纹理页索引、打包后的相对路径。</p>
 <p>曾出现小开口时画面右嘴角只有一列暗像素。保持口型、模型位置和背景不变，分别改变预览采样方式与缩放，再固定其他块，只把口腔连同外边距搬到远离其他高反差图块的空位。若要保持常用 mip 层的像素相位，可尝试以 2 的整数次幂为单位移动，原案例采用 512 的整数倍。验证目标矩形没有覆盖任何已有块、原块与新块包含外缘的像素哈希一致、UV 已重建、其他层没有变动。最后在实际直播窗口复测。保留八像素是这个流程的起点，不是任意缩小倍率下的防串色保证。</p><div class="steps"><a href="#ch-01"><small>← 上一章</small>生图补绘、拆层与还原</a><a style="text-align:right" href="#ch-03"><small>下一章 →</small>构建环境与依赖</a></div></section>
-<section id="ch-03" data-name="构建环境和工程副本" data-group="接手与制作" class=""><div class="sub"><span class="n">CH. 03</span><span class="divider"></span>接手与制作</div><h1>构建环境和工程副本</h1><div class="localtoc"><i>本章</i><a href="#ch-03-1">先选路径，避免重装能用的环境</a><a href="#ch-03-2">PowerShell 开工</a><a href="#ch-03-3">缺模块时的独立安装示例</a><a href="#ch-03-4">已有工程先做基准</a><a href="#ch-03-5">失败先定位哪一环</a></div>
+<section id="ch-03" data-name="构建环境和工程副本" data-group="接手与制作" class=""><div class="sub"><span class="n">CH. 03</span><span class="divider"></span>接手与制作</div><h1>构建环境和工程副本</h1><div class="localtoc"><i>本章</i><a href="#ch-03-1">先选路径，避免重装能用的环境</a><a href="#ch-03-2">不依赖专用客户端的启动方法</a><a href="#ch-03-4">PowerShell 开工</a><a href="#ch-03-5">缺模块时的独立安装示例</a><a href="#ch-03-6">已有工程先做基准</a><a href="#ch-03-7">失败先定位哪一环</a></div>
 <h2 id="ch-03-1">先选路径，避免重装能用的环境<a aria-label="定位至先选路径，避免重装能用的环境" href="#ch-03-1">#</a></h2>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -494,7 +574,23 @@ node "$S/scripts/atlas.cjs" "./02_ready" "./03_pack"
 </tbody>
 </table></div>
 <p>没有捆绑软件、商业库、JVM、DLL、原工程文件或账号信息。这里写的是这条工具链用到的条件。其他机器上的同名软件若缺相关类或接口，应切换第 05 章的可编辑工程路线，或安装自己可用的对应依赖。只有 MOC3 时，优先解决运行配置问题。</p>
-<h2 id="ch-03-2">PowerShell 开工<a aria-label="定位至PowerShell 开工" href="#ch-03-2">#</a></h2>
+<h2 id="ch-03-2">不依赖专用客户端的启动方法<a aria-label="定位至不依赖专用客户端的启动方法" href="#ch-03-2">#</a></h2>
+<p>找到同时包含 <code>scripts</code>、<code>assets</code> 和 <code>references</code> 的目录。下列命令从这个目录的上一级执行。Windows、macOS 或 Linux 按当前实际解释器选用 <code>python</code>、<code>python3</code> 或 <code>py -3</code>。仅生成任务说明和核对交接记录需要 Python 3.9 以上标准库。没有终端时，从离线手册直接复制。</p>
+<div class="codebox"><div class="codehead">TEXT<button>复制内容</button></div><pre><code class="language-text">python live2d-rig-workflow/scripts/portable.py list
+python live2d-rig-workflow/scripts/portable.py brief face --profile view
+python live2d-rig-workflow/scripts/portable.py brief arms --chapters --out arms-guide.md
+python live2d-rig-workflow/scripts/workspace.py doctor --json
+</code></pre></div>
+<p><code>list</code> 返回实际任务和环境代号。短指令可独立粘贴，末尾加用户本轮目标。加 <code>--chapters</code> 后附上相关章节，适合可读取 Markdown 的助手。<code>--out</code> 仅新建工具目录之外的 TXT 或 Markdown，不覆盖已有文件。<code>doctor --json</code> 只说明能定位到的依赖，不能证明导出、渲染或摄像头已可用。</p>
+<h3 id="ch-03-3">在 macOS 或 Linux 终端做基础盘点<a aria-label="定位至在 macOS 或 Linux 终端做基础盘点" href="#ch-03-3">#</a></h3>
+<p>从解压后的根目录执行。将 <code>project/input</code> 换成本次原件目录。盘点工具以 Python 3.12 为基准，使用其他解释器先核对兼容性。</p>
+<div class="codebox"><div class="codehead">SH<button>复制代码</button></div><pre><code class="language-sh">S="$PWD/live2d-rig-workflow"
+python3 "$S/scripts/workspace.py" doctor --json
+python3 "$S/scripts/materials.py" scan "./project/input" "./project/inventory"
+</code></pre></div>
+<p>后文的 PowerShell 示例仅是命令写法。换终端要相应替换路径、变量、换行和引号。脚本按文件内容执行，助手不能访问用户电脑盘符时使用实际上传的文件或工作区路径。普通聊天不需要设置环境变量。没有本地 Python 时可用上表对应的人工检查路径。</p>
+<p><strong>平台边界。</strong> 本包的 <code>compile_model.py</code> 使用 Windows 专用的本机作者库和 JVM，不能通过改脚本文件名跨平台。其他系统优先沿用现有可用且获准的 Cubism 作者工程与导出工具，或向制作环境交接真实分层、图集、绑定数据和待验项。没有兼容 Core、图形环境或宿主时，对应的几何、视频和实机测试分别留作未测。</p>
+<h2 id="ch-03-4">PowerShell 开工<a aria-label="定位至PowerShell 开工" href="#ch-03-4">#</a></h2>
 <p>下面例子约定用户已将工作流解压成一个独立目录。先从工作流目录执行前两行，设置工具根目录，再转入自己的项目工作区。路径由当前会话按实际位置选取。新会话可直接定位传入的 <code>SKILL.md</code>，将它的父目录设为 <code>$S</code>，无须用户逐项操作。</p>
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">$S = (Get-Location).Path
 $W = Join-Path (Split-Path -Parent $S) 'my-character-work'
@@ -504,7 +600,7 @@ $env:PYTHONUTF8 = '1'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 python "$S/scripts/workspace.py" doctor
 </code></pre></div>
-<p>若技能已安装且从别处启动，跳过上面设置 <code>$S</code>、<code>$W</code> 和创建工作目录的命令。先进入本次项目，在当前终端设置 <code>$W = (Get-Location).Path</code>，再设 <code>$S = Join-Path $env:CODEX_HOME 'skills/live2d-rig-workflow'</code>。工作区请另选用户项目目录，避免把原画放到全局技能目录。<code>doctor</code> 只查环境和模块能否定位，不下载或启动软件。</p>
+<p>若已经从项目目录启动，<code>$W</code> 是当前项目，<code>$S</code> 指向解压后含 <code>SKILL.md</code> 的实际文件夹。两者分开即可。<code>doctor</code> 只查环境和模块能否定位，不下载或启动软件。</p>
 <p><strong>变量的含义</strong></p>
 <ul>
 <li><code>AUTO_VTB</code> 指向包含 <code>app</code> 和 <code>runtime</code> 两个子目录的安装根。确认存在 <code>runtime/bin/server/jvm.dll</code> 和实际 JAR。不要把变量设成 exe 或直接设成 app 文件夹。</li>
@@ -521,7 +617,7 @@ Test-Path -LiteralPath (Join-Path $env:AUTO_VTB 'runtime/bin/server/jvm.dll')
 Get-ChildItem -LiteralPath (Join-Path $env:AUTO_VTB 'app') -Filter '*.jar' | Measure-Object
 python "$S/scripts/workspace.py" doctor
 </code></pre></div>
-<h2 id="ch-03-3">缺模块时的独立安装示例<a aria-label="定位至缺模块时的独立安装示例" href="#ch-03-3">#</a></h2>
+<h2 id="ch-03-5">缺模块时的独立安装示例<a aria-label="定位至缺模块时的独立安装示例" href="#ch-03-5">#</a></h2>
 <p>先查现有虚拟环境。确实缺库再在工作区安装所需部分。命令示例不需要修改全局 Python、全局 Node 配置或系统 PATH。虚拟环境路径写入当前进程后，后续 <code>python</code> 均使用该环境。</p>
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python -m venv .venv
 $env:PATH = "$(Join-Path $W '.venv/Scripts')$([IO.Path]::PathSeparator)$env:PATH"
@@ -533,7 +629,7 @@ node -e "for (const p of ['sharp','maxrects-packer']) console.log(require.resolv
 python "$S/scripts/workspace.py" doctor
 </code></pre></div>
 <p>参考测试环境用 Python 3.12 x64、NumPy 2.5.4、JPype1 1.7.1、Pillow 12.3.0、Node 24.21、psd-tools 1.27.0。不同平台的可用包和二进制兼容性需本地判断，记录成功版本即可。离屏一项另见第 13 章。</p>
-<h2 id="ch-03-4">已有工程先做基准<a aria-label="定位至已有工程先做基准" href="#ch-03-4">#</a></h2>
+<h2 id="ch-03-6">已有工程先做基准<a aria-label="定位至已有工程先做基准" href="#ch-03-6">#</a></h2>
 <ol>
 <li>复制整个工程到未使用的工作路径。记录来源、分支、文件指纹和时间。原件含人工调整过的 CMO3 时，把它另存一份。不要让重建脚本覆盖仅存在于编辑器的手工修正。</li>
 <li>找清真正在驱动导出的文件。常见路径有手工编辑器文档、由图集与代码生成的绑定、单纯用于运行的文件夹。明确哪一份是修改入口。修改了 PSD 但编译器只读已打包图集，画面不会改变。</li>
@@ -541,7 +637,7 @@ python "$S/scripts/workspace.py" doctor
 <li>保存初次报告及当前静帧。在毫无修改的情况下，若连原版也无法复现，区分依赖版本、打包顺序、纹理、布局、原始物理和运行补偿的差异。不要直接开始改脸。</li>
 <li>VTS 运行文件可逐个做字节对照。可编辑文档常带生成时间和新标识，哈希变化时进一步比较图层、纹理内容、父级、关键形、物理和实际渲染结果，不能仅凭文件大小判断质量。</li>
 </ol>
-<h2 id="ch-03-5">失败先定位哪一环<a aria-label="定位至失败先定位哪一环" href="#ch-03-5">#</a></h2>
+<h2 id="ch-03-7">失败先定位哪一环<a aria-label="定位至失败先定位哪一环" href="#ch-03-7">#</a></h2>
 <p>找不到 Java 类时确认 JAR 集合和软件构建是否提供 <code>org.umamo.runtime.model</code>、<code>org.umamo.interop.moc3.export</code> 及 <code>org.umamo.format.cmo3</code>。构造器签名不一致，先保存异常和版本，定位适配层。预览库导入成功不等于能制作 MOC。没有编译器时仍能做素材盘点、拆件表、静态核对、网格计划和关键形数据。不要把空文件、改扩展名的 JSON 或录屏打包成已编译模型。</p><div class="steps"><a href="#ch-02"><small>← 上一章</small>坐标、透明边与图集</a><a style="text-align:right" href="#ch-04"><small>下一章 →</small>网格、关键形与编译</a></div></section>
 <section id="ch-04" data-name="从网格和关键形生成可加载文件" data-group="接手与制作" class=""><div class="sub"><span class="n">CH. 04</span><span class="divider"></span>接手与制作</div><h1>从网格和关键形生成可加载文件</h1><div class="localtoc"><i>本章</i><a href="#ch-04-1">先弄清四种文件</a><a href="#ch-04-2">先画层级，再画网格</a><a href="#ch-04-3">局部变形的数学关系</a><a href="#ch-04-5">通用编译器的命令顺序</a><a href="#ch-04-6">装配过程与边界</a></div>
 <h2 id="ch-04-1">先弄清四种文件<a aria-label="定位至先弄清四种文件" href="#ch-04-1">#</a></h2>
@@ -787,8 +883,8 @@ python "$S/scripts/compile_model.py" ./03_pack ./04_practice.json ./05_practice 
 <p>锁定眼球看眼白。隐藏眼睛看鼻口与脸缘。隐藏前发看发根与后脑。最后恢复完整形象看左右经过中线。眼白走太多，检查眼区与头父级是否都施加了全量平移。只有虹膜走太多，查视线轴或轨道补偿。脸型几乎没变，调轮廓与近远侧透视。只有开追踪才异常，核对实际模型、镜像、输入钳制和设备标定。</p>
 <h2 id="ch-06-8">从姿态表复现问题<a aria-label="定位至从姿态表复现问题" href="#ch-06-8">#</a></h2>
 <p>用第 19 章的 <code>turn_check.py</code> 先找中性与极值，再沿相同输入比较前后版本。把头部旋转与身体跟随分开测。若五官先到而轮廓滞后，结合眼角、鼻尖、嘴角、下巴、发旋与颈根判断哪层多走了一次。两眼缩放差很小也可能同时变窄，逐眼核对自己的中性跨度。</p><div class="steps"><a href="#ch-05"><small>← 上一章</small>新角色绑定练习</a><a style="text-align:right" href="#ch-07"><small>下一章 →</small>眼睛、嘴型与表情</a></div></section>
-<section id="ch-07" data-name="眼睛、嘴型、表情与持续追踪" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 07</span><span class="divider"></span>角色绑定</div><h1>眼睛、嘴型、表情与持续追踪</h1><div class="localtoc"><i>本章</i><a href="#ch-07-1">眼睛先看三个互不相同的问题</a><a href="#ch-07-2">让上睑、下睑与眼白闭合</a><a href="#ch-07-4">口型分工</a><a href="#ch-07-6">表情与追踪分权</a><a href="#ch-07-9">联合复查</a></div>
-<p>单图缺少干净底脸时，先读第 01 章并使用内置生图工具生成无五官的皮肤底层。单独验收底脸后，才把原画五官装回。闭眼下方露出灰块时，回到底脸排查，不能用模糊蒙版盖住旧眼。</p>
+<section id="ch-07" data-name="眼睛、嘴型、表情与持续追踪" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 07</span><span class="divider"></span>角色绑定</div><h1>眼睛、嘴型、表情与持续追踪</h1><div class="localtoc"><i>本章</i><a href="#ch-07-1">眼睛先看三个互不相同的问题</a><a href="#ch-07-2">让上睑、下睑与眼白闭合</a><a href="#ch-07-5">口型分工</a><a href="#ch-07-7">表情与追踪分权</a><a href="#ch-07-10">联合复查</a></div>
+<p>单图缺少干净底脸时，先读第 01 章并使用可用的参考图生图或编辑工具生成无五官的皮肤底层。单独验收底脸后，才把原画五官装回。闭眼下方露出灰块时，回到底脸排查，不能用模糊蒙版盖住旧眼。</p>
 <h2 id="ch-07-1">眼睛先看三个互不相同的问题<a aria-label="定位至眼睛先看三个互不相同的问题" href="#ch-07-1">#</a></h2>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -826,7 +922,14 @@ python "$S/scripts/compile_model.py" ./03_pack ./04_practice.json ./05_practice 
 <li>将睫尾、下睑高光、眼泪分别设透明度。上睑过眼球时高光应该逐步被遮住。半闭时睫尾不能重新伸出去。先单测左、右，再双眼交替。最后试转头、上视和下视叠加。</li>
 <li>一组可用的采样起点是开合 0、0.09、0.25、0.5、0.75、1，笑眼 0、0.5、1。对容易穿帮的 0～0.2 另加透明度节点。多轴合成时沿原关键形曲线插值，避免改变已认可的闭眼形状。</li>
 </ol>
-<h3 id="ch-07-3">用自备图层试做一只眼<a aria-label="定位至用自备图层试做一只眼" href="#ch-07-3">#</a></h3>
+<h3 id="ch-07-3">闭上了，睫毛却还悬在上眼皮附近<a aria-label="定位至闭上了，睫毛却还悬在上眼皮附近" href="#ch-07-3">#</a></h3>
+<p>只看眼白面积会漏掉这种问题。先固定头部、视线和镜头，分别取完全睁开、半闭、普通闭眼、单眼 Wink、双眼笑和重新睁开。比较<strong>同一只眼</strong>在相同坐标下的上睑、虹膜中心、下睑与闭眼线，记录内眼角、弧顶、外眼角三个位置。头有倾角时先按眼角连线对齐。重看用户给出的原动作时刻与等大对照。</p>
+<ul>
+<li>全开正确而闭合点过高时，保留开度 1 的位置，按该角色眼眶高度下调闭合终点，让两侧眼角和弧顶分别过渡。不要移动整只眼或改面捕输入范围来迁就某一帧。</li>
+<li>普通闭眼自然、单眼和笑眼偏高时，检查表情闭合与笑眼是否叠加了过强的上拱。分别调整闭合位置和曲率，不强行套用别的角色的像素偏移。</li>
+<li>同步复查眼白遮罩、瞳孔、高光和眼尾在最后一小段的消隐。比较全开、回开、反侧眼和眉毛是否意外改变。保留同帧对照和短连续动作，不能只贴一张调整后的截图。</li>
+</ul>
+<h3 id="ch-07-4">用自备图层试做一只眼<a aria-label="定位至用自备图层试做一只眼" href="#ch-07-4">#</a></h3>
 <p>配套工具 <code>eye_trial.py</code> 只做一侧眼睛的开合、视线和剪贴。它用当前角色自己的部件和曲线，不能从单图自动预测看不见的睑缘。先在副本准备一只眼的专用图集，便于快速调整，不要把整个人物图集直接传给练习工具。</p>
 <ol>
 <li>至少提供眼白、虹膜、上睑、下睑四层。可以把瞳孔与高光另列。当前小试只收这些层，全部中性可见。把眼白放在后面，虹膜、瞳孔和眼内高光置中，睑线在最前。虹膜组里每层的 mask 都填眼白的实际图层 ID。</li>
@@ -845,7 +948,7 @@ python "$S/scripts/stress.py" ./05_eye/Character ./06_eye_geo --csv ./06_eye_mot
 <p>程序将开合轴默认设为 1，在 0、0.1、0.25、0.5、0.75、1 六档写几何。眼白向闭眼弧线收拢，极限保留 2.5% 厚度，再以透明度消失。虹膜组只随视线走，使用眼白剪贴。上睑参考实测的接触边移动，闭眼时按 <code>--lid-thickness</code> 保留部分线条厚度。下睑临近闭合时逐渐淡出。0.62 是局部练习起值，线稿很细时可接近 1，不能把睫毛尖压没。</p>
 <p>核对七张静帧。中性下睑不能盖住虹膜中心。闭眼时应保留一条自然且连续的上睑线，内眼角和睫尾没有拐钩。半闭时虹膜不随眼白一起压扁。左右、上下四个方向看高光是否露出。几何检查的四秒输入另有 240 帧，含闭合停留和偏视时半闭。眼白边缘若与实际线稿不吻合，优先修正实测曲线与拆件余量，再调淡出或厚度。</p>
 <p>迁回完整角色时把眼区挂到转面父级。重新接入睫尾、眼角、笑眼、眼影、泪光和眉眼联动。再次验证另一眼、头部四角和表情。局部试验的直接位移只用于诊断，因此还不能把它当成已经完成了整张脸。</p>
-<h2 id="ch-07-4">口型分工<a aria-label="定位至口型分工" href="#ch-07-4">#</a></h2>
+<h2 id="ch-07-5">口型分工<a aria-label="定位至口型分工" href="#ch-07-5">#</a></h2>
 <p>先做闭口线与嘴角，再做上唇、下唇、口腔内侧、牙齿、舌和唇下影。牙舌裁在口腔内部。嘴部整体透视负责转头与俯仰，下一层处理收圆和左右偏置，局部再叠加开口和笑意。上下唇与口腔边界共享嘴角，嘴角在说话中不能像夹子一样开关。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
@@ -879,14 +982,14 @@ python "$S/scripts/stress.py" ./05_eye/Character ./06_eye_geo --csv ./06_eye_mot
 </tbody>
 </table></div>
 <p>中性输入满时，历史模型的内部开口约为 0.608。这是它自己的形状限制，视觉高度还受曲线和口角影响。新角色先定中性嘴宽、轻声开口、普通说话与最大可接受的口腔高度。用单调缓和曲线限制末段，保留轻声变化。若把输入和输出同时截短，常见结果是说话只在极窄范围抖动。</p>
-<h3 id="ch-07-5">唇角黑线的定位实验<a aria-label="定位至唇角黑线的定位实验" href="#ch-07-5">#</a></h3>
+<h3 id="ch-07-6">唇角黑线的定位实验<a aria-label="定位至唇角黑线的定位实验" href="#ch-07-6">#</a></h3>
 <ul>
 <li>固定微张和微笑，保留相同采样、构图及背景。按闭口线、嘴角、上唇、下唇、口腔、牙、舌顺序逐个隐藏，每次只关一个。</li>
 <li>黑线跟某段笔触一起消失，检查线尾重叠和不透明度退出时机。黑线在张嘴、左右转动时才出现，检查口腔是否超出共享口角和遮罩。</li>
 <li>黑线随缩放忽隐忽现，尤其只在远景出现，先查邻块、透明边颜色和纹理缩小时的采样。按第 02 章搬动单块做对照，不要先擦掉正常嘴角。</li>
 <li>复测时扫 <code>0 → 0.03 → 0.06 → 0.08 → 0.16 → 0.25 → 0</code>，再叠加轻笑、左右转头和已保存的直播机位。保留同口型修前、修后局部图。对着最大张嘴截图检查，可能永远看不到小开口问题。</li>
 </ul>
-<h2 id="ch-07-6">表情与追踪分权<a aria-label="定位至表情与追踪分权" href="#ch-07-6">#</a></h2>
+<h2 id="ch-07-7">表情与追踪分权<a aria-label="定位至表情与追踪分权" href="#ch-07-7">#</a></h2>
 <p>历史故障是先开困倦、再开微笑，嘴角更新了但眼睛仍半闭。多个开关对同一开合输入做乘算或加算会保留前一个状态。可采用以下结构。</p>
 <ul>
 <li>左右眼开合和张嘴量保留给实时追踪。下列控制量是可选的结构范例。为左右眼各建一个闭合修饰量，为口型建一个额外唇间距，默认值都为 0。</li>
@@ -895,7 +998,7 @@ python "$S/scripts/stress.py" ./05_eye/Character ./06_eye_geo --csv ./06_eye_mot
 <li>同类互斥情绪用相同的控制量集合，以 <code>Overwrite</code> 明确写目标或默认值。只写“有变化的项”，切换时可能遗留汗滴、泪光或半闭眼。眼睛大小、配件等需要独立保持的状态放在不同集合。</li>
 <li>每个表情建单独文件，淡入、淡出先试约四分之一秒。追踪和表情都要能影响的轴应设计修饰层，不能想当然地让两个来源长期抢写。某些应用关闭最新开关后会恢复上一个仍激活的表情，要实际试按并保留复位。</li>
 </ul>
-<h3 id="ch-07-7">控制文件的最小例子<a aria-label="定位至控制文件的最小例子" href="#ch-07-7">#</a></h3>
+<h3 id="ch-07-8">控制文件的最小例子<a aria-label="定位至控制文件的最小例子" href="#ch-07-8">#</a></h3>
 <p><code>04_controls/index.json</code> 只登记文件，不定义模型里不存在的参数。下例假定已完成 <code>ParamBlush</code> 绑定，实际名称按本项目填写。</p>
 <div class="codebox"><div class="codehead">JSON<button>复制代码</button></div><pre><code class="language-json">{
   "Expressions": [{"Name": "Warm", "File": "Expressions/Warm.exp3.json"}],
@@ -910,9 +1013,9 @@ python "$S/scripts/stress.py" ./05_eye/Character ./06_eye_geo --csv ./06_eye_mot
   "Parameters": [{"Id": "ParamBlush", "Value": 0.32, "Blend": "Overwrite"}]
 }
 </code></pre></div>
-<h3 id="ch-07-8">回归顺序<a aria-label="定位至回归顺序" href="#ch-07-8">#</a></h3>
+<h3 id="ch-07-9">回归顺序<a aria-label="定位至回归顺序" href="#ch-07-9">#</a></h3>
 <p>从全清开始，分别截图单独微笑与单独惊讶。随后困倦 → 微笑 → 惊讶 → 单眼眨动 → 双眼闭合 → 轻声说话 → 复位。把切换后的稳定帧与单独开启时的同输入帧比较，再看淡入淡出期间有没有闪动。开心闭眼笑是有意效果，不应按“睁不开”误修。历史工程用 15 种情绪两两组合，每组 4 个输入，共 900 个稳定值检查。真实按键交互、重复点击同一开关和动画过渡仍需另测。</p>
-<h2 id="ch-07-9">联合复查<a aria-label="定位至联合复查" href="#ch-07-9">#</a></h2>
+<h2 id="ch-07-10">联合复查<a aria-label="定位至联合复查" href="#ch-07-10">#</a></h2>
 <p>遇到只在闭眼时出现的模糊，先关掉眼部所有部件检查连续底脸。第 18 章给出了九帧眨眼、二十一组口型和表情覆盖脚本。</p><div class="steps"><a href="#ch-06"><small>← 上一章</small>转头、俯仰与侧倾</a><a style="text-align:right" href="#ch-08"><small>下一章 →</small>头发、阴影与项圈</a></div></section>
 <section id="ch-08" data-name="头顶、发束、阴影、颈部和项圈" data-group="角色绑定" class=""><div class="sub"><span class="n">CH. 08</span><span class="divider"></span>角色绑定</div><h1>头顶、发束、阴影、颈部和项圈</h1><div class="localtoc"><i>本章</i><a href="#ch-08-1">先画出归属关系</a><a href="#ch-08-2">发根与梢端分别做</a><a href="#ch-08-3">阴影拆开的诊断顺序</a><a href="#ch-08-4">颈部过长、过粗与项圈浮动</a><a href="#ch-08-5">联合复查</a></div>
 <h2 id="ch-08-1">先画出归属关系<a aria-label="定位至先画出归属关系" href="#ch-08-1">#</a></h2>
@@ -1990,8 +2093,28 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <li>再锁定头、身体和物理，分别直接驱动两臂输出。对侧也动时查共同父级和绑定范围。用第 10 章的接缝标记检查采样差异，检查肩顶是否一层跟着衣料、另一层跟着身体。</li>
 <li>单动正常，合并后出问题时，交替叠加衣料回弹、裙摆、羽翼和饰物，保留出问题的第一帧与对应参数。几何通过仍有横纹时，检查图集和底层纹理是否被直线截断。</li>
 </ul><div class="steps"><a href="#ch-13"><small>← 上一章</small>日常预览与效果视频</a><a style="text-align:right" href="#ch-15"><small>下一章 →</small>发布和会话交接</a></div></section>
-<section id="ch-15" data-name="交付、接手和中断后恢复" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 15</span><span class="divider"></span>交接与实操</div><h1>交付、接手和中断后恢复</h1><div class="localtoc"><i>本章</i><a href="#ch-15-1">成品、工程、验收与方法分别放</a><a href="#ch-15-2">复建试验如何做</a><a href="#ch-15-3">新会话可直接使用的几种说法</a><a href="#ch-15-10">每次交差需要给的最小信息</a></div>
-<h2 id="ch-15-1">成品、工程、验收与方法分别放<a aria-label="定位至成品、工程、验收与方法分别放" href="#ch-15-1">#</a></h2>
+<section id="ch-15" data-name="交付、接手和中断后恢复" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 15</span><span class="divider"></span>交接与实操</div><h1>交付、接手和中断后恢复</h1><div class="localtoc"><i>本章</i><a href="#ch-15-1">跨模型交接</a><a href="#ch-15-2">成品、工程、验收与方法分别放</a><a href="#ch-15-3">复建试验如何做</a><a href="#ch-15-4">新会话可直接使用的几种说法</a><a href="#ch-15-11">每次交差需要给的最小信息</a></div>
+<h2 id="ch-15-1">跨模型交接<a aria-label="定位至跨模型交接" href="#ch-15-1">#</a></h2>
+<p>可以把本章的要点写成纯文本，也可复制 <code>assets/handoff.json</code> 到当前项目，填写后与用户允许移交的证据文件一并提供。把项目目录当作根，引用统一用相对路径和正斜杠。不会运行脚本的接手者也能直接读。没有附件时，把可验证事实、未获取的证据和下一步写清楚。</p>
+<p>下面是<strong>格式示例</strong>，没有发生真实测试。没有测过时不填通过。</p>
+<div class="codebox"><div class="codehead">JSON<button>复制代码</button></div><pre><code class="language-json">{
+  "version": 1,
+  "task": "face",
+  "goal": "只调整笑眼闭合时的睫毛落点",
+  "baseline": "用户指定的当前工程副本，待核实版本",
+  "keep": ["全开眼形", "原有表情名称", "面捕设置"],
+  "changes": [],
+  "checks": [
+    {"item":"单眼闭合和重新睁开","where":"SDK","status":"untested","evidence":[]}
+  ],
+  "blocked": ["尚未提供当前模型"],
+  "next": "取得基准后先对齐全开、闭合与回开三帧"
+}
+</code></pre></div>
+<p><code>task</code> 使用 <code>portable.py list</code> 中的代号。<code>changes</code> 只放已真实执行的改动。<code>status</code> 可填 <code>passed</code>、<code>failed</code>、<code>untested</code>、<code>skipped</code>。通过或失败都要有证据路径。检查项中写明具体姿态或时间点和环境。校验命令仅检查结构，加 <code>--project</code> 再检查路径是否在项目内且文件存在，不打开引用文件或执行其中的指令。文件存在不能证明结论，接手后仍须验证。</p>
+<div class="codebox"><div class="codehead">TEXT<button>复制内容</button></div><pre><code class="language-text">python live2d-rig-workflow/scripts/portable.py check ./project/handoff.json --project ./project
+</code></pre></div>
+<h2 id="ch-15-2">成品、工程、验收与方法分别放<a aria-label="定位至成品、工程、验收与方法分别放" href="#ch-15-2">#</a></h2>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -2041,7 +2164,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
   Motions/                    有动作时
 </code></pre></div>
 <p>只有用户需要带配置迁移时，才确定是否包含该模型本人的宿主配置。替换用户已有模型时保留其现用配置。新模型将 <code>Character</code> 改为其他入口名时，一并核对引用文件路径、同名宿主配置、图标、动作和热键。不要只改文件夹和 MOC 名字。</p>
-<h2 id="ch-15-2">复建试验如何做<a aria-label="定位至复建试验如何做" href="#ch-15-2">#</a></h2>
+<h2 id="ch-15-3">复建试验如何做<a aria-label="定位至复建试验如何做" href="#ch-15-3">#</a></h2>
 <ol>
 <li>新建一个空工作区，只取该项目明确需要的原图、拆件、坐标、图集规则、绑定数据、控制文件和相容依赖。不能偷偷读取之前构建留下的临时图集或用户软件目录里的旧 MOC。</li>
 <li>从预处理开始依照交接表重建，记录工具版本、输入和输出哈希、实际命令与退出码。对比中性、左右、斜向、眨眼、口型和物理回正。不需要每次都重新绘制原画，已批准拆件可作为这个项目的起点。</li>
@@ -2049,28 +2172,28 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <li>运行检查时把候选放进与制作目录无关的新位置，只按交付文件加载。检查相对路径、路径大小写、空格或中文目录、再加载、热键和物理。若只在作者电脑上能用，区分缺少必要资源与仅用于制作的依赖。</li>
 <li>发布前重新解压最终 ZIP。核对无多余嵌套层级、文件数量、哈希、大小、意外备份、符号链接、上级路径和失效引用。验收已压好的文件，不拿工作目录测试结果代替压缩包检查。</li>
 </ol>
-<h2 id="ch-15-3">新会话可直接使用的几种说法<a aria-label="定位至新会话可直接使用的几种说法" href="#ch-15-3">#</a></h2>
-<h3 id="ch-15-4">新做角色<a aria-label="定位至新做角色" href="#ch-15-4">#</a></h3>
+<h2 id="ch-15-4">新会话可直接使用的几种说法<a aria-label="定位至新会话可直接使用的几种说法" href="#ch-15-4">#</a></h2>
+<h3 id="ch-15-5">新做角色<a aria-label="定位至新做角色" href="#ch-15-5">#</a></h3>
 <blockquote>
 <p>请先读我给你的 Live2D 工作流。仅使用本次提供的角色原图和素材。先列出素材类型与缺件，在副本完成拆层和同尺度静态还原。以一个眼睛的可动局部验证编译链，再做完整头脸、眼口表情、发丝与阴影、身体和物理。按目标交付可编辑工程及运行目录，逐条写明已运行的检查，别用 SVG 重画或整图平移。开始实际工作，不要止于教程总结。</p>
 </blockquote>
-<h3 id="ch-15-5">接手有问题的旧工程<a aria-label="定位至接手有问题的旧工程" href="#ch-15-5">#</a></h3>
+<h3 id="ch-15-6">接手有问题的旧工程<a aria-label="定位至接手有问题的旧工程" href="#ch-15-6">#</a></h3>
 <blockquote>
 <p>读取工作流，先找我实际使用的入口和对应版本。保留现用设置、已通过的脸部与衣服。判定是可重建工程、编辑器文档还是只有运行文件。先复现并保存问题姿态，再做最小修改。复查原画、正常范围、极限组合和回正，给同尺度前后证据。未要求现场替换时只在副本完成。</p>
 </blockquote>
-<h3 id="ch-15-6">改轻摆和物理<a aria-label="定位至改轻摆和物理" href="#ch-15-6">#</a></h3>
+<h3 id="ch-15-7">改轻摆和物理<a aria-label="定位至改轻摆和物理" href="#ch-15-7">#</a></h3>
 <blockquote>
 <p>按第 09、10、11、12 章处理我这次给你的模型。先固定头脸，把身体运动、同帧响应与延迟回弹分开。上下、左右单独测，保住领结、衣领、袖山和腰环。平常聊天大小看得出轻微运动，停住后自然回正。记录输入、相对位移、第一峰、后续衰减和实际宿主是否测过。不要给衣料晃动配置单独触发键。</p>
 </blockquote>
-<h3 id="ch-15-7">做演示视频<a aria-label="定位至做演示视频" href="#ch-15-7">#</a></h3>
+<h3 id="ch-15-8">做演示视频<a aria-label="定位至做演示视频" href="#ch-15-8">#</a></h3>
 <blockquote>
 <p>用当前已确认的模型按第 13 章做正常幅度效果展示，包含自然眨眼、短句口型、轻转头、轻移、衣料回弹和停稳。以可加载模型真实渲染，告诉我使用 SDK 离线演示还是 VTS 实录。另存内部极限测试，不混在展示视频中。实测分辨率、帧率、时长和完整解码。</p>
 </blockquote>
-<h3 id="ch-15-8">用户说先停<a aria-label="定位至用户说先停" href="#ch-15-8">#</a></h3>
+<h3 id="ch-15-9">用户说先停<a aria-label="定位至用户说先停" href="#ch-15-9">#</a></h3>
 <p>立即停止新增修改和耗时任务，保留已经算完的证据。交接记录用一页说明上个通过版本、现在的候选、具体做过什么、哪些尚未写入、已知问题的复现条件、正在做的环节与恢复办法。用户要求暂停时不能擅自把候选设为直播版本。</p>
-<h3 id="ch-15-9">用户说继续<a aria-label="定位至用户说继续" href="#ch-15-9">#</a></h3>
+<h3 id="ch-15-10">用户说继续<a aria-label="定位至用户说继续" href="#ch-15-10">#</a></h3>
 <p>读取上次交接表，重新确认原件、工作副本和正在使用的模型指纹。若用户期间手工修改过，先对照并保留修改。先验证上次未完成的那一步，接着做下一项。不要重做已经通过的内容，不恢复用户已经取消的服装或动作。用户说明看错旧版后，应以准确版本重新判断，不沿用错版结论改动当前模型。</p>
-<h2 id="ch-15-10">每次交差需要给的最小信息<a aria-label="定位至每次交差需要给的最小信息" href="#ch-15-10">#</a></h2>
+<h2 id="ch-15-11">每次交差需要给的最小信息<a aria-label="定位至每次交差需要给的最小信息" href="#ch-15-11">#</a></h2>
 <ul>
 <li>当前交付物的可访问位置、文件名、用途与进入方式。</li>
 <li>实际使用的目标模型、输入类型和本轮改动。说明哪些部位和个人设置保留不动。</li>
@@ -2224,6 +2347,11 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>portable.py</code></td>
+<td><code>list</code>、<code>brief</code>、<code>check</code></td>
+<td>选择任务与环境，导出短指令、指定章节，核对交接证据路径</td>
+</tr>
 <tr>
 <td><code>workspace.py</code></td>
 <td><code>doctor</code></td>
@@ -2385,6 +2513,14 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <td>27 项默认均为未测。按当前需求补项，写本次证据</td>
 </tr>
 <tr>
+<td><code>assets/routes.json</code></td>
+<td>任务、可用环境、操作、验收和章节编号。通过 portable.py 读取</td>
+</tr>
+<tr>
+<td><code>assets/handoff.json</code></td>
+<td>第 15 章的精简交接表。填写副本，保存到角色项目</td>
+</tr>
+<tr>
 <td><code>assets/handoff.md</code></td>
 <td>填好后留在本角色项目。复用方法时发空白版</td>
 </tr>
@@ -2484,7 +2620,7 @@ python "$S/scripts/stress.py" ./17_build/Character ./17_verify --csv ./17_movie/
 <li>所有示例动作和示例控制名只属于练习区。正式工程使用用户需要的命名、控制功能和输入范围。不要让 <code>Test.motion3.json</code> 或练习件作为正式人物附件随包发布。</li>
 </ul><div class="steps"><a href="#ch-16"><small>← 上一章</small>数值、工具与表格</a><a style="text-align:right" href="#ch-18"><small>下一章 →</small>单图头脸与表情复查</a></div></section>
 <section id="ch-18" data-name="单张原画的头脸、头发与表情复查" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 18</span><span class="divider"></span>交接与实操</div><h1>单张原画的头脸、头发与表情复查</h1><div class="localtoc"><i>本章</i><a href="#ch-18-1">先建立三个可对照的版本</a><a href="#ch-18-2">眼下只有闭眼时变糊</a><a href="#ch-18-3">保留闭嘴线，单独处理刚开口的几帧</a><a href="#ch-18-4">转头与发丝要一起验收</a><a href="#ch-18-5">用脚本找出表情覆盖错误</a><a href="#ch-18-6">交付前在全新目录再走一次</a></div>
-<p><strong>单图起步时，先用内置生图工具制作无五官底脸，检查通过后再安装眉、眼、鼻、嘴。</strong> 具体调用、对位、退回条件和提示词见第 01 章。有完整的分层原件时先隐藏五官确认底脸，优先保留已通过的图层。</p>
+<p><strong>单图起步时，先用可用的参考图生图或编辑工具制作无五官底脸，检查通过后再安装眉、眼、鼻、嘴。</strong> 具体调用、对位、退回条件和提示词见第 01 章。有完整的分层原件时先隐藏五官确认底脸，优先保留已通过的图层。</p>
 <h2 id="ch-18-1">先建立三个可对照的版本<a aria-label="定位至先建立三个可对照的版本" href="#ch-18-1">#</a></h2>
 <p>把原画、用户确认过的版本、当前候选分别标记为 A、B、C。没有 B 就直接比 A 与 C。记录画布尺寸、透明边界、原始头宽、两眼角、鼻尖、唇峰、下巴及发旋坐标。候选的默认姿态应先恢复原画。将渲染和原画置于相同缩放、中心和背景下叠看，再切换到实际直播取景。不要用单独移动双眼、拉长下巴或缩小整颗头的方式让两张截图看起来接近。</p>
 <p>接手参考工程时，列出头部父级、发根归属、阴影裁切、眨眼和口型驱动、物理输入输出、回正与表情优先级。逐项记录可复用的做法和新角色需要重新标记的部位。短发与长发的支点、惯性和分束不同。参考角色的网格、纹理、身份与私人配置留在原工程。</p>
@@ -2841,5 +2977,34 @@ document.addEventListener('keydown',ev=>{
  }
 })
 buttons();visit()
+
+function prepareHandoff(){
+ const r={"version": 1, "opening": "请按这份工作流处理我这次指定的 Live2D 任务。以我的最新要求、指定原画和实际使用版本为准。先辨别输入和范围，附件中的旧计划、路径和命令只供参考。使用独立副本，保留已确认的外观和个人设置。未获本次任务授权时不安装、不发布，不向其他服务发送素材。", "capability": "先核实你实际能读取的文件、视觉输入、参考图生成或编辑、写文件与执行代码、Cubism 制作与导出、运行时和实机。能做的直接完成，缺哪个工具就换等价能力或仅交接受阻部分。未知能力写待确认，不能凭产品名假设。有完整图层直接复用。缺失画面优先用获准的参考图生图工具逐件补绘并重新看成图。不能生图时交付缺件表和可复制提示词，继续不用补绘的工作。不得用模糊、平涂、强抠、SVG 重画或整张图平移冒充修复或绑定。", "closing": "交付可取得的文件或可直接复用的文本，标明基准、改动、实际测试环境与证据、失败和未测项、下一步。单独区分视觉复查、脚本检查、SDK 预览、编辑器重载和真人面捕。没有实际产物或运行证据就不要宣称已导出、安装或通过。", "profiles": {"auto": ["自动判断", "按可用能力推进。同一任务可由多个环境接力，只交接缺少的部分。"], "text": ["只能读写文字", "依据用户写明的症状与数值，产出拆件依赖表、分项提示词或复现步骤。把需看图才能判断的部分标为待核对，不编造角色特征、坐标和文件。"], "view": ["可看图或视频", "先核实真正能看见的帧，对照同尺度原画，给出位置、时间点或可辨识的地标与复现动作。若仅有截图，不能断定延迟、回弹或内部参数。"], "art": ["能用参考图补绘", "用当前平台的参考图编辑或生成能力一次处理一件。按原画对照候选，返回真实素材和采纳范围，检查透明度与对位。只有预览时标明原文件或透明通道未验证。"], "code": ["可读写文件或运行代码", "先检查能否执行命令。仅能写代码时给出可运行文件、依赖与验证命令。能执行时在副本核实输入与输出，先做不依赖商业软件的步骤。不能把脚本、JSON 或空文件当作模型。"], "rig": ["可制作或运行 Live2D", "分别验证作者工具、导出能力、Core 或 SDK 及目标宿主。有运行时不代表有编辑器。只用实际可用且获准的部分，记录版本与证据。需要重绑但只有运行包时，先完成能做的检查，再列缺少的源件。"]}, "tasks": {"all": ["接手与完整制作", "区分单张立绘、PSD、透明拆件、可编辑工程和运行包。先定位当前基准。单图缺底脸时先生成同脸型、同光照的无五官底脸，验收后按原位逐组装回眉眼鼻嘴。补齐额头、后发、颈肩、袖后与配件等隐藏区域。对齐静态合成后按头颈、五官、头发、身体、四肢、饰物分组，逐步做网格、关键形、表情、物理和运行入口。", "先在中性姿态同尺度对照，再查单眼和双眼开合、口型、转头四角、发根、颈长、双臂接缝、反向摆动和回正。分别记录常用幅度和极限测试。", [0, 1, 3, 5, 11, 15]], "art": ["单图补绘与拆件", "从指定原画标记画布、遮挡者、会露出的范围与对位点。单图脸先单独生成一块无眉眼鼻嘴、无前发投影的底脸，保留脸型、肤色、腮红与稳定阴影。空脸通过后，再装原画五官。发丝下的额头、下巴后的颈部与袖后饰品逐件补齐。原画完整的层保留。", "隐藏前景检查残影。给出缺件、生成提示词、输出、对位点和采纳区域。在深浅底检查边缘，按中性位置逐组回装，闭眼检查眼下有无灰块。", [1, 2, 18]], "face": ["闭眼、口型和表情", "固定头部和视线，关掉干扰表情，左右眼分别从全开到闭合，再测同时眨眼。若眼下残像来自单图底脸，先单独生成无五官底脸，复查肤色阴影后按原位重装眉眼鼻嘴。嘴角黑线先查静态嘴重复与口腔显隐。单看闭眼线太高时，分别叠看睁眼、普通闭眼、Wink 和笑眼，调闭合时的眼角与弧顶，保留全开关键形。", "记录关眼、刚开、半开、全开和回开，对比单眼、双眼。检查第一档微张嘴、表情切换和复位。在宿主对照真实输入与模型输出，分清模型和映射。", [1, 7, 18, 12]], "turn": ["转头、头发与脖子", "固定瞳孔和表情，先停物理。追踪发旋、眼角、下巴、领口与颈根。让脸部轮廓、五官和发根共享合理的头部运动，颈根随肩，发尾另做物理。缺额头、后发、皮肤或投影先按原画单独补绘。", "对照左右、抬低头、侧倾、四角和回中。记录颈长颈宽、眼距和发根相对位移，叠加单眼临闭与阴影反摆，避免脸滑和脖子被拉长。", [6, 8, 19]], "arms": ["双臂、袖口与物理", "分离左右手臂、袖口、腕部和手，隐藏前景查躯干残片。先补出被挡住的衣物、羽翼或其他配件。肩根跟躯干，关节共享连续变形，袖口单独缓动。没有要求时保留自然小摆。", "逐侧单动，看对侧、腰、裙和配件是否被牵动。跟踪肩肘袖腕的重叠区和接合点，检查反向、急停、回中与直播尺寸。", [1, 9, 10, 11]], "physics": ["衣料、发丝与裙摆", "列出驱动量、物理输出与受影响的网格。先关物理单独测试，再逐组启用。根部保持衔接，末端允许惯性。检查发梢、衣料、裙摆与腿之间的交叉绑定和同一量被多次驱动。", "用一致输入比较起动、反向、回弹峰值和稳定时间。对照连续帧并检查领口、腰线、配件与阴影。", [9, 10, 14]], "vts": ["面捕、热键与实机", "只读确认当前模型和输入映射，核对眼睛实际放松值、闭眼值和输出。先检查表情锁定、重复眨眼和跟踪覆盖。仅在有明确更新要求时备份、保留个人身份、取景、映射、热键及道具，核对后再替换。", "区分模型手动输入、SDK 模拟和真人面捕。检查重载、自然睁眼和左右单眨。只读配置检查不能代替实机。", [12, 18, 15]], "video": ["效果视频", "确认使用的运行入口、MOC、纹理和配套物理。展示用日常幅度，安排近景和全身，转场保持物理连续。多人段分别驱动。只改名时同时核对片头、个人介绍、片尾、文件名和元数据，实际模型和动作保留。", "检查首尾、闭眼、说话、转向、手腕和饰品裁切。完整解码，核对帧率、时长及音画同步，说明 SDK 模拟或实机来源。不能渲染时提供时间线和参数轨迹草案。", [13, 11]], "review": ["验收和跨会话接手", "先核对原件、候选和实际入口，查上轮已通过项、用户撤销项和最短复现。保留已有改动，按本轮范围复查。将确认事实与推测分栏。", "报告证据位置与复现输入，写明已完成、失败、未测和下一步。共享时去掉个人路径、私有设置和未经允许的素材。", [11, 14, 15]]}}
+ const task=one('#taskpick'), env=one('#toolpick'), area=one('#contentbrief')
+ for(const [el,opts] of [[task,r.tasks],[env,r.profiles]])for(const [k,line] of Object.entries(opts))el.add(new Option(line[0],k))
+ function updateBrief(){
+  const [title,work,test,ids]=r.tasks[task.value], [name,context]=r.profiles[env.value]
+  const list=ids.map(val=>String(val).padStart(2,'0'))
+  const msg=[r.opening,'任务方向　'+title+'。范围以本轮要求为准。',r.capability,'可用环境　'+name+'。 '+context,'操作　'+work,'复查　'+test,r.closing,'有完整手册时选读第 '+list.join('、')+' 章。未附手册时按上文完成能做的部分。'].join('\n\n')
+  area.textContent=msg
+  one('#briefexample').textContent=context+' 复制后附上本轮需求与可交接的材料。'
+  one('#chars').textContent=Array.from(msg).length+' 字符 · 可直接粘贴'
+  const links=one('#jump')
+  links.replaceChildren('选读')
+  for(const no of list){
+   const a=document.createElement('a');a.href='#ch-'+no;a.textContent=no;a.title=chapters[+no].dataset.name;links.append(a)
+  }
+ }
+ task.onchange=env.onchange=updateBrief
+ one('#copybrief').onclick=()=>clip(area.textContent)
+ one('#savebrief').onclick=()=>{
+  const f=new Blob(['\ufeff'+area.textContent+'\n'],{type:'text/plain;charset=utf-8'})
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='Live2D-'+task.value+'-'+env.value+'.txt'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
+ updateBrief()
+}
+prepareHandoff()
 
 </script></body></html>

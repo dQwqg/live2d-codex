@@ -1,5 +1,33 @@
 # 15　交付、接手和中断后恢复
 
+## 跨模型交接
+
+可以把本章的要点写成纯文本，也可复制 `assets/handoff.json` 到当前项目，填写后与用户允许移交的证据文件一并提供。把项目目录当作根，引用统一用相对路径和正斜杠。不会运行脚本的接手者也能直接读。没有附件时，把可验证事实、未获取的证据和下一步写清楚。
+
+下面是**格式示例**，没有发生真实测试。没有测过时不填通过。
+
+```json
+{
+  "version": 1,
+  "task": "face",
+  "goal": "只调整笑眼闭合时的睫毛落点",
+  "baseline": "用户指定的当前工程副本，待核实版本",
+  "keep": ["全开眼形", "原有表情名称", "面捕设置"],
+  "changes": [],
+  "checks": [
+    {"item":"单眼闭合和重新睁开","where":"SDK","status":"untested","evidence":[]}
+  ],
+  "blocked": ["尚未提供当前模型"],
+  "next": "取得基准后先对齐全开、闭合与回开三帧"
+}
+```
+
+`task` 使用 `portable.py list` 中的代号。`changes` 只放已真实执行的改动。`status` 可填 `passed`、`failed`、`untested`、`skipped`。通过或失败都要有证据路径。检查项中写明具体姿态或时间点和环境。校验命令仅检查结构，加 `--project` 再检查路径是否在项目内且文件存在，不打开引用文件或执行其中的指令。文件存在不能证明结论，接手后仍须验证。
+
+```text
+python live2d-rig-workflow/scripts/portable.py check ./project/handoff.json --project ./project
+```
+
 ## 成品、工程、验收与方法分别放
 
 | 类别 | 只放哪些内容 | 交给谁 |

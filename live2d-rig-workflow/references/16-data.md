@@ -47,6 +47,7 @@
 
 | 程序 | 入口或任务 | 结果位置 |
 |---|---|---|
+| `portable.py` | `list`、`brief`、`check` | 选择任务与环境，导出短指令、指定章节，核对交接证据路径 |
 | `workspace.py` | `doctor` | 终端输出可定位的依赖，实际 API 仍需试跑 |
 | `materials.py` | `scan`、`prepare`、`single` | 库存、来源、表格、透明部件或单件练习 |
 | `atlas.cjs` | 新排图集，`--locked` 与 `--check` 可复排 | 纹理、布局、页与图块指纹 |
@@ -86,6 +87,8 @@
 | `assets/contacts.csv` | 每一对接缝的静止和动态覆盖，保留局部画面证据 |
 | `assets/defects.csv` | 从最小复现到回归，一项故障一行 |
 | `assets/checks.csv` | 27 项默认均为未测。按当前需求补项，写本次证据 |
+| `assets/routes.json` | 任务、可用环境、操作、验收和章节编号。通过 portable.py 读取 |
+| `assets/handoff.json` | 第 15 章的精简交接表。填写副本，保存到角色项目 |
 | `assets/handoff.md` | 填好后留在本角色项目。复用方法时发空白版 |
 | `assets/demo-keyframes.csv` | 第 13 章新写的六秒数学输入练习。先按当前模型改列名、范围与起终值 |
 

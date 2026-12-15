@@ -1,12 +1,24 @@
-# Live2D 制作工作流 · Codex
+# Live2D 制作工作流 V6 · 跨模型版
 
 从角色原画、分层 PSD、透明 PNG 或已有 Live2D 工程出发，按步骤完成素材整理、网格绑定、动态调校与验收。既能用来制作新角色，也可以用来接手旧模型，定位某个角度、表情或动作下的问题。
 
+**只想马上用？** 把 [START_HERE.txt](./START_HERE.txt) 全文复制到当前聊天，再写明本轮目标，附上你允许使用的角色材料。不要求对方支持 Codex 技能系统。
+
 **[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
 
-包含 20 章中文操作指南、20 个通用工具模块、14 份记录模板和练习资料。离线手册支持全文搜索、代码复制、章节导航与验收清单。
+离线手册首页新增 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。9 类任务、6 种能力，共 54 种组合。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
 
-**[单张立绘先生成缺件](./live2d-rig-workflow/references/01-art.md)**　单图先用内置生图工具生成无五官底脸，再把眉、眼、鼻、嘴按原位装回。提供参考提示词、补图记录表和退回重做条件。
+| 可以给对方的内容 | 推荐入口 |
+| --- | --- |
+| 只能粘贴文字，或上下文较小 | [通用短指令](./START_HERE.txt) 或离线手册生成的任务指令，附上实际问题和已知数据 |
+| 能读附件，无法解压 | [单文件手册](./Live2D制作工作流_单文件.md) 或按任务导出的章节 |
+| 能看图和补绘 | [图层补绘与验收](./live2d-rig-workflow/references/01-art.md)，使用这个平台允许的参考图能力 |
+| 能读目录、运行脚本或调用本地工具 | [完整 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)，先验证实际环境 |
+| 切换模型、换电脑或接手已完成的部分 | [交接说明](./live2d-rig-workflow/references/15-handoff.md) 与 [JSON 模板](./live2d-rig-workflow/assets/handoff.json) 或 [文本模板](./live2d-rig-workflow/assets/handoff.md) |
+
+包含 20 章中文操作指南、21 个工具模块和 16 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
+
+**[单张立绘先生成缺件](./live2d-rig-workflow/references/01-art.md)**　单图先用可用的参考图生图工具生成无五官底脸，再把眉、眼、鼻、嘴按原位装回。提供参考提示词、补图记录表和退回重做条件。
 
 **[手臂拆分与接缝](./live2d-rig-workflow/references/10-limbs.md)**　左右独立绑定，先补齐袖后被挡的配件，再查底图残影。新增 `arm_check.py` 跟踪每处搭接的三个标记，配合重叠面积与反向画面复查。
 
@@ -18,28 +30,36 @@
 
 单图起步可看 [第 18 章　单张原画的头脸、头发与表情复查](./live2d-rig-workflow/references/18-regression.md)。新增闭眼和微张嘴逐帧检查、头发与饰品反向摆动测试，以及能列出表情覆盖冲突的 `regression.py`。
 
-## 第一次使用
+## 给新会话的例子
 
-1. 下载完整 ZIP 并解压。把 `live2d-rig-workflow` 目录和本次要处理的角色素材交给 Codex，或在会话中明确指定它们的位置。
-2. 复制下面的指令，把最后一句改成自己的制作目标。
-3. 按 [构建环境](./live2d-rig-workflow/references/03-build.md) 检查本机依赖。首次试跑可用一张自备透明挂件 PNG，跟做 [单部件练习](./live2d-rig-workflow/references/17-lab.md)。
+提供短指令、单文件手册或完整目录后，可以附上下面这样的具体需求。
 
 ```text
-先读 live2d-rig-workflow/SKILL.md 和 references/00-start.md，按这次任务选读对应章节。
-只使用我本次提供的素材。先核对原画、现有模型与版本，在独立工程副本上实际制作。
-遇到单图或缺失图层时，先用 view_image 看原件和遮挡关系，再用内置 image_gen 分次生成缺失的画面。单图脸先生成同脸型、同肤色与同光影的无五官底脸，检查通过后再装回独立五官。对闭眼线、口腔、发后皮肤、袖后配件和布料内衬同样优先用生图工具补齐。不要靠硬抠、模糊、取色涂平或拉伸边缘遮住缺口。原画已经完整、验收过的图层保留。左右手臂独立分组，分别驱动并复查肩、肘、袖口和腕部。
-保留原画的五官、比例、线条和纹理，不要用 SVG 重画角色或用整图平移模拟绑定。
-按第 18 章检查底脸、闭眼、微张嘴、发根、阴影与表情切换。先检查静态还原，再做头脸、表情、发丝、身体与物理。按第 19 章复查头颈分层、转头时的眼宽、发根与临近闭眼的遮挡。日常幅度与极限组合分开验收。
-交付实际文件、同尺度对照、检查记录和未验证事项。未经要求不要替换正在使用的模型或配置。
-本轮目标是……
+本轮只修单眼闭合时睫毛过高。保留睁眼的形状、虹膜位置和其他表情。
+对齐同一角度的全开、普通闭眼、Wink、笑眼和回开帧。先查闭合关键形，不动面捕范围。
+有绑定和渲染能力就用工程副本修好并给出同帧对照。只能看图时标出证据和待核实项。
 ```
+
+## 从命令行按任务取用
+
+在解压目录或仓库根目录运行。生成说明和检查交接文件只用 Python 3.9 以上标准库。需要时将 `python` 换成当前环境实际可用的 Python 3 命令。文件输出请选新路径。
+
+```text
+python live2d-rig-workflow/scripts/portable.py list
+python live2d-rig-workflow/scripts/portable.py brief face --profile view
+python live2d-rig-workflow/scripts/portable.py brief turn --chapters --out turn-guide.md
+python live2d-rig-workflow/scripts/portable.py check project/handoff.json --project project
+python live2d-rig-workflow/scripts/workspace.py doctor --json
+```
+
+`brief` 只输出对应的任务指令，加 `--chapters` 后附选定章节。`check` 核对已填写的交接记录与证据文件路径，不执行记录里的内容。接手者仍应复核实际结果。可在项目里引用 [SKILL.md](./live2d-rig-workflow/SKILL.md)，或从 [第 00 章](./live2d-rig-workflow/references/00-start.md) 开始。不要覆盖已有项目指令。
 
 ### 作为 Codex 技能使用
 
 将完整的 `live2d-rig-workflow` 目录放入自己的 Codex 技能目录，保留 `SKILL.md`、`agents`、`references`、`scripts` 和 `assets` 的相对位置。开启新会话后可以这样调用。
 
 ```text
-$live2d-rig-workflow 请用我提供的原画和拆件制作模型，单图先用生图工具制作无五官底脸，再装五官并完成单眼眨动和视线测试，再继续整脸绑定。
+$live2d-rig-workflow 请用我提供的原画和拆件制作模型，单图先用可用的生图工具制作无五官底脸，再装五官并完成单眼眨动和视线测试，再继续整脸绑定。
 ```
 
 也可以直接向会话提供 [SKILL.md](./live2d-rig-workflow/SKILL.md) 所在的完整目录。正式工程和输出请放在技能目录外。

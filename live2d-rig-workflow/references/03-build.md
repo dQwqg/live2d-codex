@@ -16,6 +16,33 @@
 
 没有捆绑软件、商业库、JVM、DLL、原工程文件或账号信息。这里写的是这条工具链用到的条件。其他机器上的同名软件若缺相关类或接口，应切换第 05 章的可编辑工程路线，或安装自己可用的对应依赖。只有 MOC3 时，优先解决运行配置问题。
 
+## 不依赖专用客户端的启动方法
+
+找到同时包含 `scripts`、`assets` 和 `references` 的目录。下列命令从这个目录的上一级执行。Windows、macOS 或 Linux 按当前实际解释器选用 `python`、`python3` 或 `py -3`。仅生成任务说明和核对交接记录需要 Python 3.9 以上标准库。没有终端时，从离线手册直接复制。
+
+```text
+python live2d-rig-workflow/scripts/portable.py list
+python live2d-rig-workflow/scripts/portable.py brief face --profile view
+python live2d-rig-workflow/scripts/portable.py brief arms --chapters --out arms-guide.md
+python live2d-rig-workflow/scripts/workspace.py doctor --json
+```
+
+`list` 返回实际任务和环境代号。短指令可独立粘贴，末尾加用户本轮目标。加 `--chapters` 后附上相关章节，适合可读取 Markdown 的助手。`--out` 仅新建工具目录之外的 TXT 或 Markdown，不覆盖已有文件。`doctor --json` 只说明能定位到的依赖，不能证明导出、渲染或摄像头已可用。
+
+### 在 macOS 或 Linux 终端做基础盘点
+
+从解压后的根目录执行。将 `project/input` 换成本次原件目录。盘点工具以 Python 3.12 为基准，使用其他解释器先核对兼容性。
+
+```sh
+S="$PWD/live2d-rig-workflow"
+python3 "$S/scripts/workspace.py" doctor --json
+python3 "$S/scripts/materials.py" scan "./project/input" "./project/inventory"
+```
+
+后文的 PowerShell 示例仅是命令写法。换终端要相应替换路径、变量、换行和引号。脚本按文件内容执行，助手不能访问用户电脑盘符时使用实际上传的文件或工作区路径。普通聊天不需要设置环境变量。没有本地 Python 时可用上表对应的人工检查路径。
+
+**平台边界。** 本包的 `compile_model.py` 使用 Windows 专用的本机作者库和 JVM，不能通过改脚本文件名跨平台。其他系统优先沿用现有可用且获准的 Cubism 作者工程与导出工具，或向制作环境交接真实分层、图集、绑定数据和待验项。没有兼容 Core、图形环境或宿主时，对应的几何、视频和实机测试分别留作未测。
+
 ## PowerShell 开工
 
 下面例子约定用户已将工作流解压成一个独立目录。先从工作流目录执行前两行，设置工具根目录，再转入自己的项目工作区。路径由当前会话按实际位置选取。新会话可直接定位传入的 `SKILL.md`，将它的父目录设为 `$S`，无须用户逐项操作。
@@ -30,7 +57,7 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 python "$S/scripts/workspace.py" doctor
 ```
 
-若技能已安装且从别处启动，跳过上面设置 `$S`、`$W` 和创建工作目录的命令。先进入本次项目，在当前终端设置 `$W = (Get-Location).Path`，再设 `$S = Join-Path $env:CODEX_HOME 'skills/live2d-rig-workflow'`。工作区请另选用户项目目录，避免把原画放到全局技能目录。`doctor` 只查环境和模块能否定位，不下载或启动软件。
+若已经从项目目录启动，`$W` 是当前项目，`$S` 指向解压后含 `SKILL.md` 的实际文件夹。两者分开即可。`doctor` 只查环境和模块能否定位，不下载或启动软件。
 
 **变量的含义**
 

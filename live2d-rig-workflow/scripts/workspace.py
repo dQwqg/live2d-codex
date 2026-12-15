@@ -113,6 +113,10 @@ def doctor():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["doctor"])
-    p.parse_args()
+    p.add_argument("--json", action="store_true", help="只输出 UTF-8 JSON")
+    opt = p.parse_args()
+    if opt.json and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf8")
     print(json.dumps(doctor(), ensure_ascii=False, indent=2))
-    print("仅检查能否定位。实际兼容性以本机编译、回读和加载为准。")
+    if not opt.json:
+        print("仅检查能否定位。实际兼容性以本机编译、回读和加载为准。")

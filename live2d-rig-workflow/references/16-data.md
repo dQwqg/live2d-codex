@@ -60,6 +60,7 @@
 | `physics_probe.py` | 解析物理链并逐个推动输出，详见第 09 章 | links.csv、effects.csv、summary.json 和可选 track.csv |
 | `turn_check.py` | 中性像素标记与标准角度，按第 19 章指定眨眼姿态 | turn.csv、review.csv、anchors.csv、summary.json 和可选眨眼表 |
 | `stress.py` | 默认快速抽样，`--full` 扩大，`--csv` 按实测重放 | stress.json、samples.csv，可加锚点 |
+| `arm_check.py` | 从每对图层实际重叠区抽三个固定标记，按参数表比对位移 | anchors.csv、drift.csv、summary.json |
 | `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
 | `tracks.py` | 从时间关键点生成测试动作和逐帧表 | Test.motion3.json、preview.csv、track-info.json |
 | `preview.py` | 单轴静帧或逐帧输入，可选原生物理及视频 | 报告、实际参数、取样帧、可选 MP4 |
@@ -80,10 +81,11 @@
 | `assets/eye-profile.csv` | 由画面左向右测量一眼的上下睑和闭眼弧线，供第 07 章练习使用 |
 | `assets/controls.csv` | 每个通道的所有者、默认值、来源、冲突及热键 |
 | `assets/physics.csv` | 每条输出、每个试验条件分行，记录峰值与回正 |
+| `assets/generation.csv` | 缺失区域、原件、生成指令、实际输出、对位和验收决定。只在角色工程里填写 |
 | `assets/pairs.csv` | 接缝名称及两个真实图层 ID，提供给 `contact.py` |
 | `assets/contacts.csv` | 每一对接缝的静止和动态覆盖，保留局部画面证据 |
 | `assets/defects.csv` | 从最小复现到回归，一项故障一行 |
-| `assets/checks.csv` | 23 项默认均为未测。按当前需求补项，写本次证据 |
+| `assets/checks.csv` | 27 项默认均为未测。按当前需求补项，写本次证据 |
 | `assets/handoff.md` | 填好后留在本角色项目。复用方法时发空白版 |
 | `assets/demo-keyframes.csv` | 第 13 章新写的六秒数学输入练习。先按当前模型改列名、范围与起终值 |
 

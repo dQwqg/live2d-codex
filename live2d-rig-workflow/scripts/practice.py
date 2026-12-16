@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 import json
 import math
 from pathlib import Path

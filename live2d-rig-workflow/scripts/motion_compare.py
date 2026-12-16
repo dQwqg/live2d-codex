@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """用同一轨迹比较两版 MOC。输出逐帧数据、分段范围和可离线查看的对照报告。"""
 import argparse
 import csv

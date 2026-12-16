@@ -1,4 +1,12 @@
-# Live2D 制作工作流 V7 · 同帧动作对照与换版复验
+# Live2D 制作工作流 V8 · Lilac 实例与同帧复核
+
+**整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。** [查看使用声明](./LICENSE)
+
+**Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认**
+
+[第 22 章 · Lilac 动作实例](./live2d-rig-workflow/references/22-case.md)　·　[第 23 章 · 用自己的模型复核](./live2d-rig-workflow/references/23-reference.md)
+
+附 960 帧复放的测量摘要和关键帧号。参考方法保留署名，原画、模型和录像留在原项目。
 
 从角色原画、分层 PSD、透明 PNG 或已有 Live2D 工程出发，按步骤完成素材整理、网格绑定、动态调校与验收。既能用来制作新角色，也可以用来接手旧模型，定位某个角度、表情或动作下的问题。
 
@@ -6,7 +14,7 @@
 
 **[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
 
-离线手册首页新增 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。12 类任务、6 种能力，共 72 种组合。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
+离线手册首页新增 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。13 类任务、6 种能力，共 78 种组合。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
 
 | 可以给对方的内容 | 推荐入口 |
 | --- | --- |
@@ -16,7 +24,7 @@
 | 能读目录、运行脚本或调用本地工具 | [完整 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)，先验证实际环境 |
 | 切换模型、换电脑或接手已完成的部分 | [交接说明](./live2d-rig-workflow/references/15-handoff.md) 与 [JSON 模板](./live2d-rig-workflow/assets/handoff.json) 或 [文本模板](./live2d-rig-workflow/assets/handoff.md) |
 
-包含 22 章中文操作指南、23 个工具模块和 20 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
+包含 24 章中文操作指南、24 个工具模块和 22 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
 
 **[新旧版动作对照](./live2d-rig-workflow/references/20-motion.md)**　用同一条轨迹比较头、肩、腰和发梢，浏览器离线查看曲线，可选加载同帧对比片、逐帧核对、慢放并跳到最大差异帧。
 
@@ -50,6 +58,8 @@
 
 ```text
 python live2d-rig-workflow/scripts/portable.py list
+python live2d-rig-workflow/scripts/portable.py brief reference --chapters
+python live2d-rig-workflow/scripts/reference_review.py credit --example
 python live2d-rig-workflow/scripts/portable.py brief motion --profile code
 python live2d-rig-workflow/scripts/portable.py brief face --profile view
 python live2d-rig-workflow/scripts/portable.py brief turn --chapters --out turn-guide.md

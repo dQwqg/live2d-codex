@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """只读检查图集里的离散色块。配合原始 layout 和 Core，区分图上存在与实际 UV 覆盖。"""
 import argparse
 import json

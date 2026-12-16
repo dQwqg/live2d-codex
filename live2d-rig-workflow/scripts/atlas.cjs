@@ -1,3 +1,4 @@
+// 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 'use strict'
 // Atlas packaging only. Bake 8px hidden RGB padding without recomposing the portrait.
 // node atlas.cjs <prepared-directory> <new-build-directory> [--locked <layout.json>] [--check <Character-dir>]

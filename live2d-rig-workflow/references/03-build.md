@@ -105,3 +105,6 @@ python "$S/scripts/workspace.py" doctor
 ## 失败先定位哪一环
 
 找不到 Java 类时确认 JAR 集合和软件构建是否提供 `org.umamo.runtime.model`、`org.umamo.interop.moc3.export` 及 `org.umamo.format.cmo3`。构造器签名不一致，先保存异常和版本，定位适配层。预览库导入成功不等于能制作 MOC。没有编译器时仍能做素材盘点、拆件表、静态核对、网格计划和关键形数据。不要把空文件、改扩展名的 JSON 或录屏打包成已编译模型。
+
+
+本工作流、脚本和文档禁止商业使用。

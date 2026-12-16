@@ -37,3 +37,8 @@ python "$S/scripts/motion_compare.py" "$A" "$B" "./points.csv" "./a/actual.csv" 
 - `gapY` 是下巴到领口的纵向间距变化，`neckLength` 和 `neckWidth` 量颈部自身。俯仰引起的遮挡变化应与网格伸长分别判断。
 
 frames.csv 保存逐帧相对中性变化，spans.csv 记录每段最大值减最小值、倍率和最大差异帧，summary.json 记录中性坐标、输入指纹和测量边界。默认基准不超过 0.5 像素或 0.1 度时不算倍率，可调 `--floor-px` 和 `--floor-deg`。负相关只提示复看。网格透明、遮挡或透视变化时必须看实际画面。
+
+
+## 参考模型与署名
+
+Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。

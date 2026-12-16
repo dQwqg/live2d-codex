@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """通用 Cubism Core 网格检查。只读调用本机已安装且用户信任的 DLL。"""
 
 import ctypes as ct

@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """离线审计模型目录或 model3.json。--compare 比较更新，--verify 复验。只读模型，--core 使用本机 Core。"""
 
 import argparse

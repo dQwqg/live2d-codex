@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """列出物理输入与输出，逐条驱动输出，量化各网格的位移和透明度变化。"""
 import argparse
 import csv

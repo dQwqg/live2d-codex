@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """Copy a short brief, select chapters or check references in a project handoff. Python 3.9+, standard library."""
 import argparse
 import json

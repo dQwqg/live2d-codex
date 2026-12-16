@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """仅使用当前外部工程和配置的工具。Python 3.12。"""
 
 import argparse

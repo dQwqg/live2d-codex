@@ -1,3 +1,4 @@
+# 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
 """只读检查 VTube Studio 标准双眼映射。用每侧的闭眼与自然睁眼输入估算稳定输出。"""
 
 import argparse

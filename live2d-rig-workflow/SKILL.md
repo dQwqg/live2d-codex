@@ -34,6 +34,9 @@ description: 从用户提供的原画、PSD、拆层 PNG、Live2D Cubism 工程�
 | 头转过度、脸滑、眼口变形、表情冲突 | [06 转面量测](references/06-head.md)、[07 五官](references/07-face.md) |
 | 单图补脸、闭眼变糊、张嘴跳变、发饰露缝、表情切换 | [18 分步复查与测试脚本](references/18-regression.md) |
 | 脖子过长、脸眼转速不同、动头后白眼或闭眼漏点 | [19 头颈联合复查](references/19-turn.md)，用自己的中性标记复测转头、颈宽和单眼开合 |
+| 猫耳、兽角和发饰像贴上去 | [24 支点和发丝遮挡](references/24-accessory.md) |
+| 隐藏配件仍有变化或图集串色 | [25 关闭后无损逐帧复查](references/25-off.md) |
+| 连续抖耳、动作打断和回弹 | [26 独立播放实例与事件表](references/26-replay.md) |
 | 头顶、刘海、投影、项圈、脖子 | [08 发根与颈部](references/08-hair.md) |
 | 头发飘动带偏五官、转头引起裙摆和袖口误动 | [09 分离输入与网格影响](references/09-physics.md)，检查独立驱动、交叉影响、回正和轮廓重复 |
 | 起动、回弹、接缝、手臂和饰品 | [09 物理](references/09-physics.md)、[10 轻摆与动作](references/10-limbs.md) |

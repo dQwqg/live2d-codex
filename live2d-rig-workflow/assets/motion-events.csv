@@ -1,0 +1,5 @@
+frame,action,target
+6,expression,ShowAccessory
+20,motion,Motions/Flick.motion3.json
+85,motion,Motions/Flick.motion3.json
+160,reset,

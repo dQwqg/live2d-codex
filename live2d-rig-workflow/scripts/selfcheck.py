@@ -1,0 +1,76 @@
+# 本工作流、脚本和文档禁止商业使用。详见 NOTICE.txt。
+"""离线快速自检。只用标准库、合成数字和临时目录，不接触模型或宿主。"""
+import csv
+import tempfile
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+from audit import supplemental
+from event_check import analyze
+from evidence import actual
+from portable import DATA, ROOT, brief
+from usage_estimate import estimate
+
+
+class QuickCheck(unittest.TestCase):
+    def test_routes(self):
+        chapters = {int(p.stem.split("-")[0]) for p in (ROOT/"references").glob("*.md")}
+        for task, (_, _, _, ids) in DATA["tasks"].items():
+            self.assertTrue(ids and set(ids) <= chapters and len(ids) == len(set(ids)))
+            for ability in DATA["profiles"]:
+                short = brief(task, ability, compact=True)
+                self.assertLess(len(short), len(brief(task, ability)))
+                self.assertIn("禁止商业使用", short)
+                self.assertIn("dQwqg", short)
+
+    def test_table(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            def read(rows):
+                with (p/"actual.csv").open("w", encoding="utf-8-sig", newline="") as f:
+                    csv.writer(f).writerows(rows)
+                return actual(p, {"frames":2, "parameterIDs":["A","B"]})
+            cols, a, b = ["frame","A","B"], [0,1,0], [1,2,0]
+            self.assertEqual(read([cols,a,b])[1]["A"], 2)
+            for rows in ([cols,a], [cols,a,a], [cols,a,[1,"NaN",0]], [cols,a,[1,0]],
+                         [["frame","A","A"],a,b], [cols,a,[1,0,"inf"]]):
+                with self.assertRaises(ValueError):
+                    read(rows)
+
+    def test_two_triggers(self):
+        log = dict(fps=30, frames=15, events=[
+            dict(frame=i, action="motion", target="Demo", parameters=["A"], duration=.2)
+            for i in (0,6)], source="example", actualSHA="example")
+        def test(second, tail=0):
+            signal = [0,1,.5,0,0,0] + second + [0,0,tail]
+            return analyze(log, [{"A":v} for v in signal], "Demo", "A", 0,.4,2,3,.01,.9,"up",50)["passed"]
+        GOOD = [0,1,.5,0,0,0]
+        self.assertTrue(test(GOOD))
+        self.assertFalse(test(GOOD,.1))
+        for case in ([0]*6, [0,-1,0,0,0,0], [0,.6,.3,0,0,0], [0,0,0,1,0,0]):
+            self.assertFalse(test(case))
+
+    def test_personal_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            (p/"keep.txt").write_text("example")
+            initial, n, k = supplemental(p, {}, {}, {"Keep.txt":"digest"})
+            self.assertEqual((n,k), (1,1))
+            (p/"keep.txt").write_text("changed")
+            self.assertNotEqual(initial, supplemental(p, {}, {}, {})[0])
+
+    def test_usage(self):
+        v = estimate(100000,80000,10000,[100,5,500],2,[10,13],True)
+        self.assertEqual(v["totalTokens"],110000)
+        self.assertEqual(Decimal(v["estimatedCredits"]),Decimal("14.8"))
+        self.assertEqual(v["observedPercentagePoints"],"3")
+        self.assertIsNone(estimate(0,0,0)["estimatedCredits"])
+        for args in ((2,3,1),(1,0,-1),(1,0,1,[1,"NaN",1]),(1,0,1,None,1,[20,10],True),
+                     (1,0,1,None,1,[10,20],False)):
+            with self.assertRaises(ValueError):
+                estimate(*args)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

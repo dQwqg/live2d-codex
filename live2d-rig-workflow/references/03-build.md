@@ -68,12 +68,22 @@ python "$S/scripts/workspace.py" doctor
 - 编译器启动自己的 JVM，使用本项目的导出接口。Python 不用 `-O` 或 `-OO`，避免丢失断言。每次重编译用新的 Python 进程。JVM 使用的内存上限按当前工具设为 4800 MB，系统还要给 Python、纹理、编辑器和其他软件留空间。
 
 ```powershell
-# 将下列路径改为当前电脑上验证过的实际位置
-$env:AUTO_VTB = 'D:\Apps\Auto_Vtb'
-$env:CSM_CORE = 'D:\Apps\VTube Studio\VTube Studio_Data\Plugins\x86_64\Live2DCubismCore.dll'
-$env:FFMPEG = 'D:\Tools\ffmpeg\bin\ffmpeg.exe'
-Test-Path -LiteralPath (Join-Path $env:AUTO_VTB 'runtime/bin/server/jvm.dll')
-Get-ChildItem -LiteralPath (Join-Path $env:AUTO_VTB 'app') -Filter '*.jar' | Measure-Object
+# 只配置本轮需要的工具。三个变量由当前工程或操作者提供，不设默认盘符。
+# $CompilerRoot 是含 app 和 runtime 的目录。其余两项应指向实际文件。
+if ($CompilerRoot) {
+    $resolved = (Resolve-Path -LiteralPath $CompilerRoot -ErrorAction Stop).Path
+    if (!(Test-Path -LiteralPath (Join-Path $resolved 'runtime/bin/server/jvm.dll') -PathType Leaf)) { throw '请确认编译器根目录' }
+    $env:AUTO_VTB = $resolved
+    Get-ChildItem -LiteralPath (Join-Path $resolved 'app') -Filter '*.jar' | Measure-Object
+}
+if ($CoreFile) {
+    if (!(Test-Path -LiteralPath $CoreFile -PathType Leaf)) { throw '请确认 Core 动态库文件' }
+    $env:CSM_CORE = (Resolve-Path -LiteralPath $CoreFile).Path
+}
+if ($FFmpegFile) {
+    if (!(Test-Path -LiteralPath $FFmpegFile -PathType Leaf)) { throw '请确认 FFmpeg 可执行文件' }
+    $env:FFMPEG = (Resolve-Path -LiteralPath $FFmpegFile).Path
+}
 python "$S/scripts/workspace.py" doctor
 ```
 

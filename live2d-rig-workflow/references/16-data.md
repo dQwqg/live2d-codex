@@ -47,14 +47,14 @@
 
 | 程序 | 入口或任务 | 结果位置 |
 |---|---|---|
-| `portable.py` | `list`、`brief`、`check` | 选择任务与环境，导出短指令、指定章节，核对交接证据路径 |
+| `portable.py` | `list`、`brief`、`--short`、`check` | 选择任务与环境，导出短指令、指定章节，核对交接证据路径 |
 | `workspace.py` | `doctor` | 终端输出可定位的依赖，实际 API 仍需试跑 |
 | `materials.py` | `scan`、`prepare`、`single` | 库存、来源、表格、透明部件或单件练习 |
 | `atlas.cjs` | 新排图集，`--locked` 与 `--check` 可复排 | 纹理、布局、页与图块指纹 |
 | `rigdata.py` | `init` 和 `check` | 新角色绑定空表、数值检查 |
 | `compile_model.py` | 当前图集和绑定生成运行入口、可选 CMO | Character、Editor、graph、check |
 | `editable.py` | 编译器内部模块 | 转换编辑文档，嵌入原生物理并重新读取 |
-| `audit.py` | `--graph`、`--core` 和可组合的 `--compare`，用 `--verify` 复验 | 文件、几何或差异报告 |
+| `audit.py` | `--graph`、`--core`、`--compare`、`--protect-all` 和 `--verify` | 文件、几何或差异报告 |
 | `core_probe.py` | 检查器内部模块 | Core 参数、网格、索引、面积及不透明度 |
 | `blink_check.py` | 读取双眼映射与两侧采样值，详见第 12 章 | 在终端显示稳定开度估算与复查提示 |
 | `regression.py` | 核对同组覆盖参数和驱动冲突，详见第 18 章 | conflicts.json、pairs.csv、face.csv、counts.json |
@@ -67,6 +67,13 @@
 | `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
 | `tracks.py` | 从时间关键点生成测试动作和逐帧表 | Test.motion3.json、preview.csv、track-info.json |
 | `preview.py` | 单轴静帧或逐帧输入，可选原生物理及视频 | 报告、实际参数、取样帧、可选 MP4 |
+| `preview_events.py` | 第 26 章按入口引用和帧号核对计划 | 事件与重叠区间 |
+| `evidence.py` | 只读共用模块 | 核对报告、轨迹和实测表 |
+| `frame_check.py` | 第 25 章比较两个完整序列 | 画面差异、参数差异与异常帧 |
+| `event_check.py` | 第 26 章测实际响应 | 方向、达标帧、重复峰值比例与回中 |
+| `reference_review.py` | 第 23 章核对参考与动作 | 相对行程、反向区间、署名 |
+| `usage_estimate.py` | 第 27 章离线试算 | 任务用量、积分估算和窗口差额 |
+| `selfcheck.py` | 匿名练习，在新环境先运行 | 标准库快速自检 |
 | `practice.py` | 第 05 章单件练习，工作目录固定相对名称 | 04_practice.json |
 | `eye_trial.py` | 用自己的一侧眼睛拆件和实测睑缘制作局部练习 | 眼部绑定数据及四秒测试关键点 |
 | `lesson.py` | 第 17 章扩展练习 | 3 个参数的练习数据、原生物理和测试表 |

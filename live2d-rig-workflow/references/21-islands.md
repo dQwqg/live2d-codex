@@ -20,7 +20,7 @@ python "$S/scripts/island_check.py" "$A" "./layout.json" --core --compare "$B" -
 先用第 12 章确定当前正式目录、候选以及用户最后保留的版本。完整备份放在扫描目录外，核对文件清单。下面的命令不安装也不启动软件。报告写入工作区新路径。
 
 ```powershell
-python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --out "./before.json"
+python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --protect-all --out "./before.json"
 ```
 
 核对入口、变更和新增引用、缺失面捕输出及热键引用。coreDifference 按 ID 核对范围、默认值、图层顺序、中性几何、遮罩、UV 和可用的中性绘制顺序。道具仍需在目标姿态看附着点。缺 Core 时可去掉该选项，明确未核验项。配合 --graph 时只核对候选的图谱。
@@ -31,7 +31,7 @@ python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core 
 python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --verify "./before.json" --out "./after.json"
 ```
 
-verification 分别核对同一目标、同一候选资源、正式运行引用与候选一致、保护文件未变。不一致会返回失败，先排查路径、配对资源和程序写回，不要强盖。保护指纹包含目录下的 vtube 配置、当前入口配置的图标及固定道具文件。其他私人附件需另核完整清单。通过仅证明相应文件一致，软件重载、真人面捕、热键和道具分别记录。差异报告和备份只在本地保存。
+verification 分别核对同一目标、同一候选资源、正式运行引用与候选一致、保护文件未变。不一致会返回失败，先排查路径、配对资源和程序写回，不要强盖。保护指纹包含目录下的 vtube 配置、当前入口配置的图标及固定道具文件。加 `--protect-all` 时，还会递归核对现用目录内未引用文件的相对路径和内容，报告只增加附件数、冲突数与整体摘要。复验自动沿用基准并增加 supplementalUnchanged。更改、改名、增删会让比对失败。候选运行路径冲突会中止。遇到链接或同名大小写冲突，先核实真实位置。旧版基准未记录附件时需在换版前重建。旧运行文件在新版变成未引用文件也会触发差异，先查清来源，不能自动删旧。此项不校验空目录、时间戳和文件权限，也不能代替完整备份。通过仅证明相应文件一致，软件重载、真人面捕、热键和道具分别记录。差异报告和备份只在本地保存。
 
 
 ## 参考模型与署名

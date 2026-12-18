@@ -435,7 +435,31 @@ def core_diff(a, b):
     )
 
 
-def compare(current, incoming, *, core=False, graph=None, verify=None):
+def supplemental(folder, runtime, protected, incoming):
+    """仅在本地取附加文件摘要，不写出文件名或内容。"""
+    root = folder.resolve()
+    skip = {safe_rel(p).as_posix().casefold() for p in set(runtime) | set(protected)}
+    assigned = {safe_rel(p).as_posix().casefold() for p in incoming}
+    ancestors = {d.as_posix().casefold() for p in incoming for d in safe_rel(p).parents}
+    stack, seen, extra, conflicts = [root], set(), {}, 0
+    while stack:
+        for p in stack.pop().iterdir():
+            need(not unsafe(p) and p.resolve().is_relative_to(root), "附件目录包含链接或越界路径，停止核对")
+            rel = p.relative_to(root).as_posix()
+            key = rel.casefold()
+            need(key not in seen, "附件目录的路径存在大小写冲突")
+            seen.add(key)
+            if p.is_dir():
+                stack.append(p)
+                conflicts += int(key in assigned)
+            elif key not in skip:
+                need(p.is_file(), "附件目录中存在非常规文件，无法核对")
+                extra[rel] = sha(p)
+                conflicts += int(key in assigned or key in ancestors)
+    return digest(extra), len(extra), conflicts
+
+
+def compare(current, incoming, *, core=False, graph=None, verify=None, protect_all=False):
     import os
 
     old, new = get_model(current), get_model(incoming)
@@ -480,8 +504,14 @@ def compare(current, incoming, *, core=False, graph=None, verify=None):
         protected=digest(protected),
     )
     checks = None
+    prior = read(Path(verify))["fingerprints"] if verify else {}
+    extra_count, extra_conflicts = None, None
+    if protect_all or "supplemental" in prior:
+        need(not verify or "supplemental" in prior, "之前没有附件摘要，请在更新前重新建立基准")
+        stamp["supplemental"], extra_count, extra_conflicts = supplemental(old.parent, src, protected, dst)
+        if extra_conflicts:
+            warnings.append("候选运行路径可能覆盖个人附件或目录，暂停换版，先核对独立副本")
     if verify:
-        prior = read(Path(verify))["fingerprints"]
         need(prior.get("schema") == 1, "复验需要同格式的换版前差异报告")
         checks = dict(
             sameTarget=stamp["targetPath"] == prior["targetPath"],
@@ -489,7 +519,11 @@ def compare(current, incoming, *, core=False, graph=None, verify=None):
             installedMatchesCandidate=stamp["currentRuntime"] == prior["incomingRuntime"],
             protectedUnchanged=stamp["protected"] == prior["protected"],
         )
+        if "supplemental" in prior:
+            checks["supplementalUnchanged"] = stamp["supplemental"] == prior["supplemental"]
     return dict(
+        extraFileCount=extra_count,
+        extraConflictCount=extra_conflicts,
         mode="只读核对运行引用和保护文件。未写入模型，未启动宿主。",
         current=a["moc3"],
         incoming=b["moc3"],
@@ -520,12 +554,15 @@ def main():
     p.add_argument("--core", action="store_true")
     p.add_argument("--compare", help="候选模型，可与 --core 合用")
     p.add_argument("--verify", help="配合 --compare 复查替换前生成的本机差异报告")
+    p.add_argument("--protect-all", action="store_true", help="配合 --compare 校验现用目录全部附加文件，复验沿用基准")
     p.add_argument("--out", help="写入一个不存在的 JSON，默认打印概要")
     a = p.parse_args()
+    if a.protect_all and not a.compare:
+        p.error("--protect-all 需要 --compare 候选模型")
     if a.verify and not a.compare:
         p.error("--verify 需要 --compare 候选模型")
     if a.compare:
-        r = compare(a.model, a.compare, core=a.core, graph=a.graph, verify=a.verify)
+        r = compare(a.model, a.compare, core=a.core, graph=a.graph, verify=a.verify, protect_all=a.protect_all)
     else:
         r = audit(a.model, a.graph, a.core)
     if a.out:
@@ -537,6 +574,8 @@ def main():
     print(
         json.dumps({k: (len(v) if k == "files" else v) for k, v in r.items()}, ensure_ascii=False, indent=2)
     )
+    if a.compare and (r["extraConflictCount"] or r["protectedCollisions"]):
+        raise SystemExit("候选运行文件与现用受保护路径冲突，停止换版")
     if a.verify and not all(r["verification"].values()):
         raise SystemExit("复验不一致，请核对目标、候选和保护文件，勿继续覆盖")
 

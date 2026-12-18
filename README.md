@@ -1,12 +1,16 @@
-# Live2D 制作工作流 V9 · 配件衔接、逐帧对照与连续触发
+# Live2D 制作工作流 V10 · 逐帧验收、换版保护与用量估算
 
 **整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。** [查看使用声明](./LICENSE)
 
 **Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认**
 
+[第 27 章 · 估算 token 与订阅额度](./live2d-rig-workflow/references/27-usage.md)　·　[第 21 章 · 保护个人附件](./live2d-rig-workflow/references/21-islands.md)　·　[解压自检](./live2d-rig-workflow/scripts/selfcheck.py)
+
 [第 24 章 · 猫耳与发饰衔接](./live2d-rig-workflow/references/24-accessory.md)　·　[第 25 章 · 关闭配件逐帧比对](./live2d-rig-workflow/references/25-off.md)　·　[第 26 章 · 连续触发](./live2d-rig-workflow/references/26-replay.md)
 
 [第 22 章 · Lilac 动作实例](./live2d-rig-workflow/references/22-case.md)　·　[第 23 章 · 用自己的模型复核](./live2d-rig-workflow/references/23-reference.md)
+
+本版将像素一致与实际参数一致分开验证，增加动作方向、两次响应、回中和个人附件检查。用量工具使用手填汇总，不读取账户或会话。解压后运行 `python live2d-rig-workflow/scripts/selfcheck.py`，可先用合成数据自检，不需要角色文件。
 
 附 960 帧复放的测量摘要和关键帧号。参考方法保留署名，原画、模型和录像留在原项目。
 
@@ -16,7 +20,7 @@
 
 **[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
 
-离线手册首页新增 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。16 类任务、6 种能力，共 96 种组合。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
+离线手册首页提供 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。17 类任务、6 种能力，共 102 种组合。每组都可选常规或精简指令。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
 
 | 可以给对方的内容 | 推荐入口 |
 | --- | --- |
@@ -26,7 +30,7 @@
 | 能读目录、运行脚本或调用本地工具 | [完整 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)，先验证实际环境 |
 | 切换模型、换电脑或接手已完成的部分 | [交接说明](./live2d-rig-workflow/references/15-handoff.md) 与 [JSON 模板](./live2d-rig-workflow/assets/handoff.json) 或 [文本模板](./live2d-rig-workflow/assets/handoff.md) |
 
-包含 27 章中文操作指南、26 个工具模块和 23 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
+包含 28 章中文操作指南、30 个工具模块和 23 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
 
 **[新旧版动作对照](./live2d-rig-workflow/references/20-motion.md)**　用同一条轨迹比较头、肩、腰和发梢，浏览器离线查看曲线，可选加载同帧对比片、逐帧核对、慢放并跳到最大差异帧。
 
@@ -59,7 +63,10 @@
 在解压目录或仓库根目录运行。生成说明和检查交接文件只用 Python 3.9 以上标准库。需要时将 `python` 换成当前环境实际可用的 Python 3 命令。文件输出请选新路径。
 
 ```text
+python live2d-rig-workflow/scripts/selfcheck.py
 python live2d-rig-workflow/scripts/portable.py list
+python live2d-rig-workflow/scripts/portable.py brief replay --profile code --short
+python live2d-rig-workflow/scripts/usage_estimate.py --input 100000 --cached 80000 --output 10000
 python live2d-rig-workflow/scripts/portable.py brief reference --chapters
 python live2d-rig-workflow/scripts/reference_review.py credit --example
 python live2d-rig-workflow/scripts/portable.py brief motion --profile code

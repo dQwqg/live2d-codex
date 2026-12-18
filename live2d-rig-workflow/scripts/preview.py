@@ -5,8 +5,7 @@ import argparse
 import csv
 import itertools
 import math
-import hashlib
-import json
+from evidence import fingerprint
 import time
 from contextlib import ExitStack, contextmanager
 
@@ -44,8 +43,10 @@ def prepare(opt, out):
         save(target / selected["Physics"], physics)
     events = []
     if opt.events:
-        with Path(opt.csv).open(encoding="utf-8-sig", newline="") as f:
-            n = sum(1 for _ in csv.DictReader(f, strict=True))
+        n = opt.frames
+        if opt.csv:
+            with Path(opt.csv).open(encoding="utf-8-sig", newline="") as f:
+                n = sum(1 for _ in csv.DictReader(f, strict=True))
         events = preview_events.schedule(p, opt.events, n, opt.fps)
         preview_events.stage(p, target, selected, events)
     point = target / "test.model3.json"
@@ -54,20 +55,22 @@ def prepare(opt, out):
 
 
 def poses(m, opt, keys, forbidden):
+    if opt.frames:
+        return [{} for _ in range(opt.frames)]
     if opt.csv:
         with Path(opt.csv).open(encoding="utf-8-sig", newline="") as f:
-            reader = csv.DictReader(f)
+            reader = csv.DictReader(f, strict=True)
             fields = reader.fieldnames or []
             need(len(fields) == len(set(fields)) and all(fields), '表头为空或重复')
-            columns = [k for k in fields if k.startswith("Param")]
-            need(columns and len(columns) == len(set(columns)), "找不到唯一的 Param 列名")
+            columns = [k for k in fields if k in keys or k not in ("frame", "time", "seconds")]
+            need(columns and len(columns) == len(set(columns)), "至少需要一个有效模型参数列")
             bad = set(columns) - set(keys)
             need(not bad, "未声明参数 " + str(sorted(bad)))
             need(not (set(columns) & forbidden), "轨迹不可同时写入物理输出")
             values = []
             for line, row in enumerate(reader, 2):
                 need(
-                    None not in row and all(row.get(k) for k in columns),
+                    None not in row and None not in row.values() and all(row.get(k) for k in columns),
                     f"第 {line} 行请检查 CSV 字段数量及空值",
                 )
                 if "frame" in fields:
@@ -178,6 +181,9 @@ def render(opt, out, ff, gl, live2d, model_file, physics, drivers, events, size)
         track = poses(m, opt, names, physics)
         queue = {}
         for e in events:
+            need(e["frame"] < len(track), "事件超出实际输入范围")
+            unknown = set(e.get("parameters", [])) - set(names)
+            need(not unknown, "事件参数不属于当前模型 " + str(sorted(unknown)))
             queue.setdefault(e["frame"], []).append(e)
             conflicts = set(e.get("parameters", [])) & physics
             need(not conflicts, "动作或表情与物理同时写入 " + str(sorted(conflicts)))
@@ -187,8 +193,8 @@ def render(opt, out, ff, gl, live2d, model_file, physics, drivers, events, size)
         def apply(frame):
             for name, default in defaults.items():
                 m.SetSaveParamById(name, frame.get(name, default))
-            m.Update(1.0 / opt.fps if opt.csv else 0.0)
-        if opt.csv:
+            m.Update(1.0 / opt.fps if opt.dynamic else 0.0)
+        if opt.dynamic:
             for _ in range(opt.warmup):
                 apply(track[0])
         common = [str(ff), "-hide_banner", "-v", "error", "-nostdin", "-n",
@@ -221,7 +227,7 @@ def render(opt, out, ff, gl, live2d, model_file, physics, drivers, events, size)
                 measured = [m.GetParamValueById(n) for n in names]
                 need(all(math.isfinite(v) for v in measured), "运行参数出现非有限值")
                 wr.writerow([i, *measured])
-                capture = opt.all_frames or not opt.csv or i in {0, len(track)-1} or i % opt.fps == 0
+                capture = opt.all_frames or not opt.dynamic or i in {0, len(track)-1} or i % opt.fps == 0
                 if not (capture or movie):
                     continue
                 gl.glViewport(0, 0, w, h)
@@ -246,15 +252,16 @@ def render(opt, out, ff, gl, live2d, model_file, physics, drivers, events, size)
             row["sha256"] = sha(out / row["file"])
         ref = load(model_file)["FileReferences"]
         root = model_file.parent
-        inputs = json.dumps(track, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
         driver = lambda name: (gl.glGetString(name) or b"").decode("utf8", errors="replace")
-        return dict(schema=2, resolution=[w,h], frames=len(track),
+        variable_inputs = sorted(k for k in track[0] if any(r.get(k) != track[0][k] for r in track))
+        return dict(schema=2, resolution=[w,h], frames=len(track), variableInputs=variable_inputs,
                     source=sha(root / ref["Moc"]), textures=[sha(root / n) for n in ref["Textures"]],
                     nativePhysics=bool(opt.native), physicsSHA=sha(root / ref["Physics"]) if opt.native else None,
-                    fps=opt.fps if opt.csv else None, warmup=opt.warmup if opt.csv else 0,
+                    fps=opt.fps if opt.dynamic else None, warmup=opt.warmup if opt.dynamic else 0,
                     zoom=opt.zoom, offset=opt.offset, view=opt.view, background=opt.background,
                     renderer=[str(getattr(live2d, "__version__", "")), driver(gl.GL_RENDERER), driver(gl.GL_VERSION)],
-                    inputSHA=hashlib.sha256(inputs).hexdigest(), actualSHA=sha(actual), events=events,
+                    inputSHA=fingerprint(track), actualSHA=sha(actual), events=events,
+                    eventSHA=fingerprint(events), poseSHA=fingerprint(index), parameterIDs=names,
                     samples=index, allFrames=len(index)==len(track), isVTSRecording=False)
     finally:
         m = None
@@ -268,8 +275,10 @@ def run(opt):
     need(all(64 <= x <= 4096 and x % 2 == 0 for x in opt.size), "画面宽高应为 64 至 4096 之间的偶数")
     need(0 < opt.zoom <= 30 and 1 <= opt.fps <= 240 and 0 <= opt.warmup <= 6000, "请检查 zoom、fps、warmup")
     need(all(math.isfinite(x) for x in opt.offset) and all(0 <= x <= 1 for x in opt.background), "镜头或背景无效")
-    need(not (opt.video or opt.native or opt.events) or opt.csv, "动态导出、物理与事件都需要逐帧输入 CSV")
-    need(not opt.axis or not opt.csv, "单轴与 CSV 分开测试")
+    opt.dynamic = bool(opt.csv or opt.frames)
+    need(opt.frames is None or opt.frames > 0, "--frames 必须为正整数")
+    need(sum(bool(x) for x in (opt.frames, opt.axis, opt.csv)) <= 1, "单轴、固定帧数和 CSV 只能选一种")
+    need(not (opt.video or opt.native or opt.events) or opt.dynamic, "动态导出、物理与事件需要 --csv 或 --frames")
     ff = Path(os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "")
     need(ff.is_file(), "请在 FFMPEG 里指定可信的 ffmpeg 程序")
     entry = get_model(opt.model)
@@ -315,11 +324,12 @@ if __name__ == "__main__":
     p.add_argument("--offset", nargs=2, type=float, default=[0.0, 0.0])
     p.add_argument("--csv")
     p.add_argument("--native")
+    p.add_argument("--frames", type=int, help="用模型默认值作逐帧输入，适合单独测表情与动作")
     p.add_argument("--video", action="store_true")
     p.add_argument("--fps", type=int, default=60)
     p.add_argument("--warmup", type=int, default=120)
     p.add_argument("--all-frames", action="store_true", help="为每一个输入帧保存无损 RGBA PNG")
-    p.add_argument("--events", help="第 26 章的动作与表情事件表，需同时传入 --csv")
+    p.add_argument("--events", help="第 26 章的动作与表情事件表，配合 --csv 或 --frames")
     p.add_argument("--view", nargs=3, type=float, metavar=("SPAN","X","Y"), help="按 Core 画布像素指定取景宽度与中心，左上为原点")
     p.add_argument("--background", nargs=3, type=float, default=[.91,.91,.92], metavar=("R","G","B"))
     p.add_argument("--quiet", action="store_true", help="单线程编码，每个绘制帧后短暂让出资源，时间轴不变")

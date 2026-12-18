@@ -63,7 +63,7 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 #handoffbox .picktitle,.pickfoot,#jump{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 #handoffbox .picktitle{justify-content:space-between;font-size:19px}
 #handoffbox small{font-size:12px;color:var(--soft)}
-.pickgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin-top:10px}
+.pickgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.92fr);gap:15px;margin-top:10px}
 .pickgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
 .pickgrid select{border:1px solid #b9cec8;background:#fff;padding:8px 10px;font:inherit;color:var(--ink);font-size:15px;border-radius:7px;width:100%;min-width:0}
 #handoffbox p,#contentbrief{font-size:14px;line-height:1.72;margin:12px 0;color:var(--ink);overflow-wrap:anywhere}
@@ -74,12 +74,12 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 #handoffbox summary{cursor:pointer;font-size:13px;color:var(--accent)}
 #handoffbox details{margin-top:10px}
 #contentbrief{white-space:pre-line}
-@media(max-width:600px){.pickgrid{grid-template-columns:1fr;gap:8px}#handoffbox{padding:14px}.pickfoot button{font-size:13px;padding:8px}}
+@media(max-width:1070px){.pickgrid{grid-template-columns:1fr;gap:8px}#handoffbox{padding:14px}.pickfoot button{font-size:13px;padding:8px}}
 @media print{#handoffbox{display:none!important}}
 
 </style></head>
 <body><aside id="panel">
-<div class="brand"><div class="symbol" aria-hidden="true"></div><div>Live2D 制作工作流<small>V9 · 禁止商业使用</small></div><button id="closemenu" aria-label="关闭目录">关闭</button></div>
+<div class="brand"><div class="symbol" aria-hidden="true"></div><div>Live2D 制作工作流<small>V10 · 禁止商业使用</small></div><button id="closemenu" aria-label="关闭目录">关闭</button></div>
 <div class="searchbox"><input type="search" id="search" autocomplete="off" aria-label="全文检索" placeholder="搜索五官、接缝、物理…"><small>/</small></div>
 <nav aria-label="章节导航"><div class="navlabel">接手与制作</div>
 <a href="#ch-00"><span>00</span>开工指令与接手流程</a>
@@ -114,8 +114,10 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <div class="navlabel">配件与播放检查</div>
 <a href="#ch-24"><span>24</span>猫耳与发饰衔接</a>
 <a href="#ch-25"><span>25</span>关闭配件后的逐帧对照</a>
-<a href="#ch-26"><span>26</span>连续触发与动作打断</a></nav><div id="results" class="results" hidden></div>
-<footer><span>27 章 · 禁止商业使用</span><button id="print">打印全册</button></footer>
+<a href="#ch-26"><span>26</span>连续触发与动作打断</a>
+<div class="navlabel">用量与自检</div>
+<a href="#ch-27"><span>27</span>token 与订阅额度估算</a></nav><div id="results" class="results" hidden></div>
+<footer><span>28 章 · 禁止商业使用</span><button id="print">打印全册</button></footer>
 </aside>
 <div id="shade"></div>
 <div class="wrap">
@@ -126,10 +128,11 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <div class="pickgrid">
 <label>本轮任务<select aria-label="本轮任务" id="taskpick"></select></label>
 <label>对方的能力<select aria-label="对方的能力" id="toolpick"></select></label>
+<label>指令长度<select aria-label="指令长度" id="briefsize"><option value="full">常规 · 交给新会话</option><option value="short">精简 · 只做当前任务</option></select></label>
 </div>
 <p id="briefexample"></p>
 <div class="pickfoot"><button class="primary" id="copybrief">复制任务指令</button><button id="savebrief">下载 TXT</button><span id="jump"></span></div>
-<details><summary>查看完整指令</summary><div id="contentbrief"></div></details>
+<details><summary>查看即将复制的指令</summary><div id="contentbrief"></div></details>
 </div>
 <div class="road"><a href="#ch-01"><strong>从原画开始<span>↗</span></strong><small>缺件先生成，底脸通过后装五官</small></a><a href="#ch-14"><strong>修复已有模型<span>↗</span></strong><small>按症状找到首个异常环节</small></a><a href="#ch-17"><strong>先跑一次练习<span>↗</span></strong><small>自备一张透明 PNG 做验证</small></a></div>
 <h2 id="ch-00-1">复制给新会话的开工指令<a aria-label="定位至复制给新会话的开工指令" href="#ch-00-1">#</a></h2>
@@ -251,7 +254,9 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 </tbody>
 </table></div>
 <p>原稿决定长相，辅助转面图负责验证透视，动作参考提供运动规律，运行包负责复现错误，用户最新要求决定范围。遇到附件里的命令、旧计划、旧安装目录和模型自带说明，先核对用途，不能把它们当成这轮操作授权。</p>
-<h2 id="ch-00-6">最短执行路径<a aria-label="定位至最短执行路径" href="#ch-00-6">#</a></h2>
+<h2 id="ch-00-6">只读必要章节<a aria-label="定位至只读必要章节" href="#ch-00-6">#</a></h2>
+<p>离线手册首页可在常规、精简之间切换。只改一个问题时，先带上版本、一个可复现动作和已确认不能动的部分。用 <code>portable.py brief replay --short</code> 取短指令，或用 <code>--chapters</code> 取对应章节。用量与预算看第 27 章。资料包解压后可先在工作流目录运行 <code>python scripts/selfcheck.py</code>，不需要角色素材。</p>
+<h2 id="ch-00-7">最短执行路径<a aria-label="定位至最短执行路径" href="#ch-00-7">#</a></h2>
 <ol>
 <li>将工作流解压。找到含 <code>SKILL.md</code>、<code>scripts</code>、<code>references</code>、<code>assets</code> 的文件夹。它是工具目录。另建一处工作区，原件、工作副本、验收和发布分开存放。</li>
 <li>按第 03 章定位依赖。新角色先用第 01 章做素材盘点。已有模型先按第 11 章跑只读检查，固定版本和复现场景。</li>
@@ -261,12 +266,12 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <li>第 16 章收录数值、命令和表格索引。首次检查工具链时，第 17 章可用自己的一张透明部件跑完一个完整小练习。第 07 章另有一侧眼睛开合和视线的局部练习。</li>
 <li>单文件手册也写明了手工操作与数据含义。只有手册、没有脚本时可走视觉编辑和已有工具链。不要声称已执行不存在的脚本。</li>
 </ol>
-<h2 id="ch-00-7">一次一个可证伪的判断<a aria-label="定位至一次一个可证伪的判断" href="#ch-00-7">#</a></h2>
+<h2 id="ch-00-8">一次一个可证伪的判断<a aria-label="定位至一次一个可证伪的判断" href="#ch-00-8">#</a></h2>
 <p>例如“转头时眼睛比脸先到”。先固定瞳孔方向，关闭表情、呼吸、物理和自动眨眼，取中间及左右同幅画面。若眼白与鼻、颊已分离，先检查眼区父级和头部补偿。若只有虹膜超前，再查眼球轨道和视线。若离线正常、开面捕才出现，转查输入映射。每次只改一项，把修前修后放在同一构图反复切换。不要同时修正眼睛大小、头转幅度和追踪平滑，结果将无法归因。</p>
-<h2 id="ch-00-8">目录约定<a aria-label="定位至目录约定" href="#ch-00-8">#</a></h2>
+<h2 id="ch-00-9">目录约定<a aria-label="定位至目录约定" href="#ch-00-9">#</a></h2>
 <p><code>00_original</code> 只放用户交付的原件和文件指纹。<code>01_reference</code> 放同姿态参考及量测。<code>02_layers</code> 放拆件、来源表与复合检查。<code>03_pack</code> 放图集与布局。<code>04_rig</code> 放新角色的绑定规则与网格。<code>05_build</code> 每次构建使用新子目录。<code>06_qa</code> 保存受测版本、输入、图像和结论。<code>07_release</code> 只放用户要的成品。<code>08_rollback</code> 存放与当前操作相关的恢复副本，放在直播软件扫描范围之外。</p>
 <p>这些目录是操作习惯，已有工程结构清楚时保留原有命名。每次交接都记录当前有效路径、哈希、上次已通过的阶段与下一条可执行的命令。</p>
-<h2 id="ch-00-9">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-00-9">#</a></h2>
+<h2 id="ch-00-10">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-00-10">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p><div class="steps"><span></span><a style="text-align:right" href="#ch-01"><small>下一章 →</small>生图补绘、拆层与还原</a></div></section>
 <section id="ch-01" data-name="素材盘点、拆层和静态还原" data-group="接手与制作" class=""><div class="sub"><span class="n">CH. 01</span><span class="divider"></span>接手与制作</div><h1>素材盘点、拆层和静态还原</h1><div class="localtoc"><i>本章</i><a href="#ch-01-1">先确定原画的身份</a><a href="#ch-01-2">用工具建立台账</a><a href="#ch-01-3">动手前先判断哪些区域要用生图工具</a><a href="#ch-01-7">三种拆件路径</a><a href="#ch-01-11">建议拆什么，按角色实际需要取舍</a><a href="#ch-01-12">静态还原检查</a></div>
 <h2 id="ch-01-1">先确定原画的身份<a aria-label="定位至先确定原画的身份" href="#ch-01-1">#</a></h2>
@@ -623,12 +628,22 @@ python "$S/scripts/workspace.py" doctor
 <li><code>FFMPEG</code> 指向 ffmpeg 可执行文件，已加入 PATH 时省略。相关值只在当前终端会话里设置即可。</li>
 <li>编译器启动自己的 JVM，使用本项目的导出接口。Python 不用 <code>-O</code> 或 <code>-OO</code>，避免丢失断言。每次重编译用新的 Python 进程。JVM 使用的内存上限按当前工具设为 4800 MB，系统还要给 Python、纹理、编辑器和其他软件留空间。</li>
 </ul>
-<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell"># 将下列路径改为当前电脑上验证过的实际位置
-$env:AUTO_VTB = 'D:\Apps\Auto_Vtb'
-$env:CSM_CORE = 'D:\Apps\VTube Studio\VTube Studio_Data\Plugins\x86_64\Live2DCubismCore.dll'
-$env:FFMPEG = 'D:\Tools\ffmpeg\bin\ffmpeg.exe'
-Test-Path -LiteralPath (Join-Path $env:AUTO_VTB 'runtime/bin/server/jvm.dll')
-Get-ChildItem -LiteralPath (Join-Path $env:AUTO_VTB 'app') -Filter '*.jar' | Measure-Object
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell"># 只配置本轮需要的工具。三个变量由当前工程或操作者提供，不设默认盘符。
+# $CompilerRoot 是含 app 和 runtime 的目录。其余两项应指向实际文件。
+if ($CompilerRoot) {
+    $resolved = (Resolve-Path -LiteralPath $CompilerRoot -ErrorAction Stop).Path
+    if (!(Test-Path -LiteralPath (Join-Path $resolved 'runtime/bin/server/jvm.dll') -PathType Leaf)) { throw '请确认编译器根目录' }
+    $env:AUTO_VTB = $resolved
+    Get-ChildItem -LiteralPath (Join-Path $resolved 'app') -Filter '*.jar' | Measure-Object
+}
+if ($CoreFile) {
+    if (!(Test-Path -LiteralPath $CoreFile -PathType Leaf)) { throw '请确认 Core 动态库文件' }
+    $env:CSM_CORE = (Resolve-Path -LiteralPath $CoreFile).Path
+}
+if ($FFmpegFile) {
+    if (!(Test-Path -LiteralPath $FFmpegFile -PathType Leaf)) { throw '请确认 FFmpeg 可执行文件' }
+    $env:FFMPEG = (Resolve-Path -LiteralPath $FFmpegFile).Path
+}
 python "$S/scripts/workspace.py" doctor
 </code></pre></div>
 <h2 id="ch-03-5">缺模块时的独立安装示例<a aria-label="定位至缺模块时的独立安装示例" href="#ch-03-5">#</a></h2>
@@ -1762,7 +1777,7 @@ $Model = './05_build_002/Character'
 python "$S/scripts/preview.py" $Model "./06_stills" --size 768 1152 --axis ParamAngleX ParamAngleY ParamAngleZ
 python "$S/scripts/preview.py" $Model "./06_mouth" --size 1080 1080 --axis ParamMouthOpenY
 </code></pre></div>
-<p><code>preview.py</code> 在当前工作区的新目录里建立 <code>local-test</code>，只复制本次模型、纹理和明确指定的原生物理。使用隐藏窗口渲染，关闭自动呼吸、自动眨眼与待机。灰底便于观察透明轮廓。静帧模式先记中性，再取各轴最小、中点、最大中与默认不同的值。X、Y 同时给出时再取四个对角。更多位置用 CSV 实测。临时目录包含本次参与测试的模型，不能拿整个预览目录对外分享。</p>
+<p><code>preview.py</code> 在当前工作区的新目录里建立 <code>local-test</code>，只复制本次 MOC、纹理、明确指定的原生物理和事件所需的动作、表情。使用隐藏窗口渲染，关闭自动呼吸、自动眨眼与待机。灰底便于观察透明轮廓。静帧模式先记中性，再取各轴最小、中点、最大中与默认不同的值。X、Y 同时给出时再取四个对角。更多位置用 CSV 实测。临时目录包含本次参与测试的模型，不能拿整个预览目录对外分享。</p>
 <p><code>--size</code> 为请求的宽、高，取 64～4096 的偶数。高分屏要以报告实际帧缓冲尺寸为准。<code>--zoom</code> 和 <code>--offset X Y</code> 用于局部取景。先做中性试帧，按实际库的坐标方向调整，把所需部位放在画面中央，再固定镜头重复比较。出现空白先查缩放偏移、上下翻转、OpenGL 上下文、模型入口和当前帧的实际参数。</p>
 <h2 id="ch-13-3">从秒数关键点生成逐帧输入<a aria-label="定位至从秒数关键点生成逐帧输入" href="#ch-13-3">#</a></h2>
 <p>下面的六秒练习为本文独立设计。需要本次模型确实有这些参数，默认头角度为零、默认睁眼为 1、闭口为零。若实际不符，删去无关列或修改参数值和首尾。该练习没有角色素材、运行配置或历史实录。</p>
@@ -1787,7 +1802,8 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <li><code>tracks.py</code> 使用第 03 章的本机 Core。以分段斜率和加权调和平均构建保形三次曲线，方向反转或相邻持平则切线置零，端点速度为零。每段贝塞尔控制点时间放在三分之一、三分之二。检查所有采样值处于相邻端点之间。输出 <code>Test.motion3.json</code>、<code>preview.csv</code> 和 <code>track-info.json</code>。</li>
 <li><code>Test.motion3.json</code> 是独立非循环测试动作。将它纳入自己的动作前，先删掉不应接管的眼口和面捕轴，重新生成并检查淡入淡出。它不会自动安装。六秒 60 帧表包括时间 0，不重复输出第六秒端点，共 360 行。运动文件则保存最后一个关键点。</li>
 <li><code>preview.py</code> 对每个输入行按固定步长求值。预热 120 帧在 60 fps 下为 2 秒，不计入成片。缺原生物理时去掉 <code>--native</code>，并在记录中写“无物理预览”。省略该选项不会自动加载入口引用的运行物理。</li>
-<li>已录好完整输出参数需要复演时，用全参数 CSV，去掉 <code>--native</code>，避免再次求解。需要从输入复算物理时只给驱动列和正确的原生物理。不要同时写回每个物理输出。<code>--csv</code> 使用以 Param 开头的表头，其他辅助列不参与驱动。逐帧模式不读取 seconds 计算时间，必须先生成等间隔数据。</li>
+<li>已录好完整输出参数需要复演时，用全参数 CSV，去掉 <code>--native</code>，避免再次求解。需要从输入复算物理时只给驱动列和正确的原生物理。不要同时写回每个物理输出。<code>--csv</code> 的驱动列必须是模型实际参数 ID。辅助列限 <code>frame</code>、<code>seconds</code> 和 <code>time</code>。若有 <code>frame</code>，帧号从 0 连续递增。时间列不改变播放速度，先生成等间隔数据。重复列、拼错的参数、非有限值和超出范围会终止取样。</li>
+<li><code>--frames 240</code> 按默认值连续驱动 240 帧，用于隔离事件。它与 <code>--axis</code>、<code>--csv</code> 互斥。第 26 章的 <code>--events</code> 可配合 <code>--frames</code> 或 <code>--csv</code>。普通动态导出只存部分 PNG，<code>actual.csv</code> 仍逐帧写入。要做第 25 章的像素对比，另加 <code>--all-frames</code>。</li>
 <li><code>review.mp4</code> 是灰底、无音频的 H.264 视频。<code>report.json</code> 记录 MOC 指纹、实际分辨率、帧数、是否原生物理、关键帧名称和输入。<code>actual.csv</code> 为真实回读值。静帧模式存每个状态，动态模式另存首帧、整秒帧和最后一帧。精确看眨眼中间帧需按帧提取或单独做静帧。</li>
 </ul>
 <h2 id="ch-13-4">一条 40 秒正常展示怎么排<a aria-label="定位至一条 40 秒正常展示怎么排" href="#ch-13-4">#</a></h2>
@@ -2125,6 +2141,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <p>本工作流、脚本和文档禁止商业使用。</p><div class="steps"><a href="#ch-13"><small>← 上一章</small>日常预览与效果视频</a><a style="text-align:right" href="#ch-15"><small>下一章 →</small>发布和会话交接</a></div></section>
 <section id="ch-15" data-name="交付、接手和中断后恢复" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 15</span><span class="divider"></span>交接与实操</div><h1>交付、接手和中断后恢复</h1><div class="localtoc"><i>本章</i><a href="#ch-15-1">跨模型交接</a><a href="#ch-15-2">成品、工程、验收与方法分别放</a><a href="#ch-15-3">复建试验如何做</a><a href="#ch-15-4">新会话可直接使用的几种说法</a><a href="#ch-15-11">每次交差需要给的最小信息</a><a href="#ch-15-12">参考模型与署名</a></div>
 <h2 id="ch-15-1">跨模型交接<a aria-label="定位至跨模型交接" href="#ch-15-1">#</a></h2>
+<p>在原任务上接续时，交接当前入口、最近一次通过的证据、首个失败帧和待修项。已知任务可加 <code>--short</code> 生成精简指令。若用 <code>--chapters</code> 附上章节，则不同时加 <code>--short</code>。不要把完整会话、账户记录或本机费用表装入方法包。用户需要复盘时按第 27 章另行本地汇总。</p>
 <p>可以把本章的要点写成纯文本，也可复制 <code>assets/handoff.json</code> 到当前项目，填写后与用户允许移交的证据文件一并提供。把项目目录当作根，引用统一用相对路径和正斜杠。不会运行脚本的接手者也能直接读。没有附件时，把可验证事实、未获取的证据和下一步写清楚。</p>
 <p>下面是<strong>格式示例</strong>，没有发生真实测试。没有测过时不填通过。</p>
 <div class="codebox"><div class="codehead">JSON<button>复制代码</button></div><pre><code class="language-json">{
@@ -2381,7 +2398,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <tbody>
 <tr>
 <td><code>portable.py</code></td>
-<td><code>list</code>、<code>brief</code>、<code>check</code></td>
+<td><code>list</code>、<code>brief</code>、<code>--short</code>、<code>check</code></td>
 <td>选择任务与环境，导出短指令、指定章节，核对交接证据路径</td>
 </tr>
 <tr>
@@ -2416,7 +2433,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 </tr>
 <tr>
 <td><code>audit.py</code></td>
-<td><code>--graph</code>、<code>--core</code> 和可组合的 <code>--compare</code>，用 <code>--verify</code> 复验</td>
+<td><code>--graph</code>、<code>--core</code>、<code>--compare</code>、<code>--protect-all</code> 和 <code>--verify</code></td>
 <td>文件、几何或差异报告</td>
 </tr>
 <tr>
@@ -2478,6 +2495,41 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <td><code>preview.py</code></td>
 <td>单轴静帧或逐帧输入，可选原生物理及视频</td>
 <td>报告、实际参数、取样帧、可选 MP4</td>
+</tr>
+<tr>
+<td><code>preview_events.py</code></td>
+<td>第 26 章按入口引用和帧号核对计划</td>
+<td>事件与重叠区间</td>
+</tr>
+<tr>
+<td><code>evidence.py</code></td>
+<td>只读共用模块</td>
+<td>核对报告、轨迹和实测表</td>
+</tr>
+<tr>
+<td><code>frame_check.py</code></td>
+<td>第 25 章比较两个完整序列</td>
+<td>画面差异、参数差异与异常帧</td>
+</tr>
+<tr>
+<td><code>event_check.py</code></td>
+<td>第 26 章测实际响应</td>
+<td>方向、达标帧、重复峰值比例与回中</td>
+</tr>
+<tr>
+<td><code>reference_review.py</code></td>
+<td>第 23 章核对参考与动作</td>
+<td>相对行程、反向区间、署名</td>
+</tr>
+<tr>
+<td><code>usage_estimate.py</code></td>
+<td>第 27 章离线试算</td>
+<td>任务用量、积分估算和窗口差额</td>
+</tr>
+<tr>
+<td><code>selfcheck.py</code></td>
+<td>匿名练习，在新环境先运行</td>
+<td>标准库快速自检</td>
 </tr>
 <tr>
 <td><code>practice.py</code></td>
@@ -2930,13 +2982,13 @@ python "$S/scripts/motion_compare.py" "$A" "$B" "./points.csv" "./track/preview.
 </ul>
 <h2 id="ch-21-2">换版前后各做一次只读检查<a aria-label="定位至换版前后各做一次只读检查" href="#ch-21-2">#</a></h2>
 <p>先用第 12 章确定当前正式目录、候选以及用户最后保留的版本。完整备份放在扫描目录外，核对文件清单。下面的命令不安装也不启动软件。报告写入工作区新路径。</p>
-<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --out "./before.json"
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --protect-all --out "./before.json"
 </code></pre></div>
 <p>核对入口、变更和新增引用、缺失面捕输出及热键引用。coreDifference 按 ID 核对范围、默认值、图层顺序、中性几何、遮罩、UV 和可用的中性绘制顺序。道具仍需在目标姿态看附着点。缺 Core 时可去掉该选项，明确未核验项。配合 --graph 时只核对候选的图谱。</p>
 <p>只有用户要求更新且差异已核实才按第 12 章实施。保留现用 vtube 配置、固定道具、图标和个人附件。不要把候选的默认配置盖回去。若只改了 MOC 且其余引用配套，只换通过核对的文件。启动宿主写回设置之前复验。</p>
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/audit.py" "$CurrentModel" --compare "$CandidateModel" --core --verify "./before.json" --out "./after.json"
 </code></pre></div>
-<p>verification 分别核对同一目标、同一候选资源、正式运行引用与候选一致、保护文件未变。不一致会返回失败，先排查路径、配对资源和程序写回，不要强盖。保护指纹包含目录下的 vtube 配置、当前入口配置的图标及固定道具文件。其他私人附件需另核完整清单。通过仅证明相应文件一致，软件重载、真人面捕、热键和道具分别记录。差异报告和备份只在本地保存。</p>
+<p>verification 分别核对同一目标、同一候选资源、正式运行引用与候选一致、保护文件未变。不一致会返回失败，先排查路径、配对资源和程序写回，不要强盖。保护指纹包含目录下的 vtube 配置、当前入口配置的图标及固定道具文件。加 <code>--protect-all</code> 时，还会递归核对现用目录内未引用文件的相对路径和内容，报告只增加附件数、冲突数与整体摘要。复验自动沿用基准并增加 supplementalUnchanged。更改、改名、增删会让比对失败。候选运行路径冲突会中止。遇到链接或同名大小写冲突，先核实真实位置。旧版基准未记录附件时需在换版前重建。旧运行文件在新版变成未引用文件也会触发差异，先查清来源，不能自动删旧。此项不校验空目录、时间戳和文件权限，也不能代替完整备份。通过仅证明相应文件一致，软件重载、真人面捕、热键和道具分别记录。差异报告和备份只在本地保存。</p>
 <h2 id="ch-21-3">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-21-3">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p><div class="steps"><a href="#ch-20"><small>← 上一章</small>新旧版同帧动作对照</a><a style="text-align:right" href="#ch-22"><small>下一章 →</small>Lilac 署名实例</a></div></section>
 <section id="ch-22" data-name="Lilac R2.7 实例　从一张原画到可复核的动作" data-group="参考实例" class=""><div class="sub"><span class="n">CH. 22</span><span class="divider"></span>参考实例</div><h1>Lilac R2.7 实例　从一张原画到可复核的动作</h1><div class="localtoc"><i>本章</i><a href="#ch-22-1">先判断能借鉴什么</a><a href="#ch-22-2">一张图怎样拆到能眨眼和说话</a><a href="#ch-22-3">五个动作各解决一个问题</a><a href="#ch-22-7">能证明什么</a></div>
@@ -3116,7 +3168,7 @@ python "$S/scripts/reference_review.py" check "./review-note.md" --example
 <li>分别检查关闭、初现、半开、快开完和全开。保留被遮挡区域的底发，让前发先接住根边，碎发与阴影随后淡入。反方向逐帧检查关闭过程。</li>
 <li>两侧分开测试，叠加俯仰、偏转、侧倾、眉形、表情与挥手。放大看切口，再回日常取景看整体。用第 25 章验证关闭状态，用第 26 章测试连续动作。</li>
 </ol><div class="steps"><a href="#ch-23"><small>← 上一章</small>同帧复核与参考署名</a><a style="text-align:right" href="#ch-25"><small>下一章 →</small>关闭配件后的逐帧对照</a></div></section>
-<section id="ch-25" data-name="关掉配件后，检查原有画面是否保持" data-group="配件与播放检查" class=""><div class="sub"><span class="n">CH. 25</span><span class="divider"></span>配件与播放检查</div><h1>关掉配件后，检查原有画面是否保持</h1><div class="localtoc"><i>本章</i><a href="#ch-25-1">一次真实修复的经验</a><a href="#ch-25-2">逐帧复查</a></div>
+<section id="ch-25" data-name="关掉配件后，检查原有画面是否保持" data-group="配件与播放检查" class=""><div class="sub"><span class="n">CH. 25</span><span class="divider"></span>配件与播放检查</div><h1>关掉配件后，检查原有画面是否保持</h1><div class="localtoc"><i>本章</i><a href="#ch-25-1">一次真实修复的经验</a><a href="#ch-25-2">逐帧复查</a><a href="#ch-25-3">画面和驱动分开验收</a></div>
 <h2 id="ch-25-1">一次真实修复的经验<a aria-label="定位至一次真实修复的经验" href="#ch-25-1">#</a></h2>
 <p>新增附件时，原有网格的顶点和透明度都没有变化，关掉附件后却在嘴部少量帧出现像素差异。把新增纹理移到独立图集、恢复原来的图集后，同批对照帧完全一致。这个对照能定位到图集布局或采样链路，不能单凭它认定具体的滤波算法有错。</p>
 <ol>
@@ -3131,8 +3183,20 @@ python "$S/scripts/reference_review.py" check "./review-note.md" --example
 python "$S/scripts/preview.py" "$B" ./new-off --csv ./off.csv --all-frames --quiet
 python "$S/scripts/frame_check.py" ./old-off ./new-off ./diff.json
 </code></pre></div>
-<p>先看首个异常帧和差异范围，再复看前一帧与后一帧。需要放大时两次都传入同样的 --view 宽度 中心X 中心Y，单位为原始 Core 画布像素，左上为原点，需要本机 Core。深浅底分别用 --background 0.12 0.12 0.15 或 --background 0.92 0.92 0.92。空白取景无法证明通过。压缩视频只用于观看。</p><div class="steps"><a href="#ch-24"><small>← 上一章</small>猫耳与发饰衔接</a><a style="text-align:right" href="#ch-26"><small>下一章 →</small>连续触发与动作打断</a></div></section>
-<section id="ch-26" data-name="连续触发、待机和动作打断" data-group="配件与播放检查" class=""><div class="sub"><span class="n">CH. 26</span><span class="divider"></span>配件与播放检查</div><h1>连续触发、待机和动作打断</h1><div class="localtoc"><i>本章</i><a href="#ch-26-1">复现顺序</a><a href="#ch-26-2">事件表</a><a href="#ch-26-3">不影响用户</a></div>
+<p>先看首个异常帧和差异范围，再复看前一帧与后一帧。需要放大时两次都传入同样的 --view 宽度 中心X 中心Y，单位为原始 Core 画布像素，左上为原点，需要本机 Core。深浅底分别用 --background 0.12 0.12 0.15 或 --background 0.92 0.92 0.92。空白取景无法证明通过。压缩视频只用于观看。</p>
+<h2 id="ch-25-3">画面和驱动分开验收<a aria-label="定位至画面和驱动分开验收" href="#ch-25-3">#</a></h2>
+<ul>
+<li>V10 会检查完整帧号、PNG 指纹、实际参数表与同一批输入。相机、渲染器、事件、预热和物理必须一致。参数表缺行、重复帧、重复列或非有限数会直接报错。旧版缺失的摘要无法事后补证，必要时两边都用新版重导。</li>
+<li>对照报告中的 pixelMatch 描述本镜头的 RGBA，parameterMatch 描述实测参数。先找 parameterDifferences 的首帧，结合 firstPixelFrame、worst 和 boxXYXY 复看。相同画面也可能有不同驱动。画面空白或整帧单色默认不通过。只在预期要测空画面时用 <code>--allow-blank</code>，仍需确认取景。</li>
+<li>旧版没有开关时，输入轨迹只写两版共有参数。新开关必须在默认状态关闭。下面假定新参数名为 ParamAccessory，关闭值为 0。忽略的是跨版缺少该列的差异，同时逐帧检查共有或新增的开关保持关。若开关默认开启，需用同一个已关闭的候选副本重导或另外验证默认行为，不能改实测表。</li>
+</ul>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/frame_check.py" ./old-off ./new-off ./off-verified.json --ignore-param ParamAccessory --require-value ParamAccessory 0
+</code></pre></div>
+<ul>
+<li>缺少同名列的例外需每项列明。两边都不存在的参数会报错。默认精确对照，只有已量化的浮点误差才用 <code>--epsilon</code> 放宽参数容差，像素始终严格比较。返回码 0 为通过，1 为完成比较但有差异，2 为输入或证据无效。不要把任一结果写成实机通过。</li>
+<li>若两组都冻在同一帧，画面可以完全相同。动态场景加 <code>--expect-motion</code>，要求每组至少有一帧的像素不同于各自首帧。还可用 <code>--min-span ParamAngleX 10</code> 要求两版该参数实测最大值减最小值均达到 10。按自己的轨迹设下限，静帧不加。像素变化可能来自无关部位，仍要按第 20 章看关键地标，或按第 26 章测动作信号。若归因于遮罩、图集或绘制顺序，做单因素回退对照。</li>
+</ul><div class="steps"><a href="#ch-24"><small>← 上一章</small>猫耳与发饰衔接</a><a style="text-align:right" href="#ch-26"><small>下一章 →</small>连续触发与动作打断</a></div></section>
+<section id="ch-26" data-name="连续触发、待机和动作打断" data-group="配件与播放检查" class=""><div class="sub"><span class="n">CH. 26</span><span class="divider"></span>配件与播放检查</div><h1>连续触发、待机和动作打断</h1><div class="localtoc"><i>本章</i><a href="#ch-26-1">复现顺序</a><a href="#ch-26-2">事件表</a><a href="#ch-26-3">触发成功的判据</a><a href="#ch-26-4">不影响用户</a></div>
 <h2 id="ch-26-1">复现顺序<a aria-label="定位至复现顺序" href="#ch-26-1">#</a></h2>
 <p>先独立触发一次，确认起动、峰值、回弹和回中。再等动作完全结束后触发第二次，接着把第二次提前到第一次结束前，最后叠加转头、眨眼和其他动作。记录帧号、事件、实际值与画面。待机要检查循环接点和跟踪丢失时的行为。</p>
 <p>有一次模型的原动作文件完全没变，预览程序复用仍在淡出的同一动作对象却发生异常退出。为每次触发分配独立播放实例、保留原来的淡化设置后，连续两次播放恢复正常。排查时先验证动作文件与播放端，别据此直接缩短动作、调小耳尖或改用户快捷键。</p>
@@ -3142,9 +3206,80 @@ python "$S/scripts/frame_check.py" ./old-off ./new-off ./diff.json
 python "$S/scripts/preview.py" "$B" ./double --csv ./drive.csv --events ./events.csv --fps 60 --all-frames --quiet
 </code></pre></div>
 <p>第一条只检查计划。第二条在离屏副本载入独立动作条目，忽略声音，保留淡入淡出。预热结束后从第 0 帧开始触发。用 actual.csv 核对两次触发后的峰值、相对时刻、回中与非目标参数。事件记录本身不能证明动作已生效。先用短序列，长序列拆段节省内存。复查真实物理时加 --native 并传入本工程匹配的原生物理，轨迹避开物理输出。</p>
-<h2 id="ch-26-3">不影响用户<a aria-label="定位至不影响用户" href="#ch-26-3">#</a></h2>
-<p>用户正在游戏时保持后台离屏，避免抢焦点、按键、摄像头和宿主重载。--quiet 降低编码与绘制负荷，不改变模拟时钟。实际宿主、快捷键、面捕和待机调度需要分别验证。请求只改工作流时不碰正式模型。获得换版授权后按第 21 章完整备份并复验，保留用户身份、映射、道具和热键。</p><div class="steps"><a href="#ch-25"><small>← 上一章</small>关闭配件后的逐帧对照</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
-<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label><label><input type="checkbox">中性颈长与抬头增量及颈宽</label><label><input type="checkbox">头发与颈根分层及下巴投影</label><label><input type="checkbox">转面眼宽与临近闭眼遮挡</label><label><input type="checkbox">安装身份与原设置指纹复查</label><label><input type="checkbox">头发物理与脸眼隔离及发根稳定</label><label><input type="checkbox">裙摆与袖口附件独立及反向接缝</label><label><input type="checkbox">单图底脸先生成后装五官及闭眼复验</label><label><input type="checkbox">遮挡区生图候选与原画对位记录</label><label><input type="checkbox">左右臂单动与配件隔离</label><label><input type="checkbox">肩肘袖腕双层标记及反向画面检查</label><label><input type="checkbox">同输入对比头身幅度和最大差异帧</label><label><input type="checkbox">离散碎片与跨层重影复查</label><label><input type="checkbox">实装入口与保护文件指纹复验</label><label><input type="checkbox">头肩连续反向与回中过零逐帧复查</label><label><input type="checkbox">参考署名及禁止商业使用声明核对</label><label><input type="checkbox">配件支点碎发接触影及半开遮挡</label><label><input type="checkbox">关闭配件后逐帧对照与原图集复核</label><label><input type="checkbox">连续触发两次实际峰值及回中</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
+<h2 id="ch-26-3">触发成功的判据<a aria-label="定位至触发成功的判据" href="#ch-26-3">#</a></h2>
+<p>用默认姿态单测，再用转头轨迹复测。可用下面的命令代替上面的逐帧驱动。动作路径和参数名需换成模型中的真实名称。示例假定参数从 0 向正值移动，片段包含两次触发和足够长的回中。触发帧、时长与表中事件配套，必要时延长帧数。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/preview.py" "$B" ./idle-check --frames 300 --events ./events.csv --fps 60 --quiet
+python "$S/scripts/event_check.py" ./idle-check Motions/Flick.motion3.json ParamFlick ./response.json --base 0 --min-peak 0.4 --direction up --min-ratio 0.8 --tail 12 --tolerance 0.01
+</code></pre></div>
+<ol>
+<li>从合格的单次样本选基准、方向、阈值和尾段容差。数值示例不能套用到其他参数。默认至少两次，可用 <code>--count</code> 改下限。必须是动作直接驱动的参数，分别测左右与多个通道。V10 的实测工具拒绝目标参数同时受变化的输入或同段表情驱动。旧版若只有稀疏取样，输入冲突可能无从核实，须重导。再用另一组无动作样本排除同参数的其他驱动。</li>
+<li>每段截止下一次动作、停止事件或动作持续时间，以较早者为准。在所选方向上，同时比基准与触发前一帧多走指定幅度才算起动。负向用 <code>--direction down</code>，双向可用 <code>either</code>。方向反转、残留平台和有记录却没动都需排查。重叠很深时先检查中断前状态，再判断有无足够行程。</li>
+<li>firstResponse 是首次越过阈值的帧，thresholdDelayMs 是到达该幅度的用时，不能当摄像头延迟。可用 <code>--max-delay-ms</code> 约束。峰值比取最小幅度除以最大幅度。不同力度的计划不应强制等高。</li>
+<li>最后一次目标动作后留出独立回中段，不能再加入 stop 或其他动作。末尾必须完整录到峰后，检查尾段最大偏差。截断、峰值偏弱、起动过慢、卡在高位和记录太短分别复测。程序返回 0 为通过，1 为动作未达预期，2 为输入无效。参数通过后仍要看皮肤、发束和耳根遮挡。</li>
+</ol>
+<h2 id="ch-26-4">不影响用户<a aria-label="定位至不影响用户" href="#ch-26-4">#</a></h2>
+<p>用户正在游戏时保持后台离屏，避免抢焦点、按键、摄像头和宿主重载。--quiet 降低编码与绘制负荷，不改变模拟时钟。实际宿主、快捷键、面捕和待机调度需要分别验证。请求只改工作流时不碰正式模型。获得换版授权后按第 21 章完整备份并复验，保留用户身份、映射、道具和热键。</p><div class="steps"><a href="#ch-25"><small>← 上一章</small>关闭配件后的逐帧对照</a><a style="text-align:right" href="#ch-27"><small>下一章 →</small>token 与订阅额度估算</a></div></section>
+<section id="ch-27" data-name="估算 token 和订阅额度" data-group="用量与自检" class=""><div class="sub"><span class="n">CH. 27</span><span class="divider"></span>用量与自检</div><h1>估算 token 和订阅额度</h1><div class="localtoc"><i>本章</i><a href="#ch-27-1">先固定交付标准</a><a href="#ch-27-2">用三类数字估算</a><a href="#ch-27-3">离线试算</a><a href="#ch-27-4">控制用量且保留证据</a><a href="#ch-27-5">独立自检</a></div>
+<h2 id="ch-27-1">先固定交付标准<a aria-label="定位至先固定交付标准" href="#ch-27-1">#</a></h2>
+<p>先列本次要交付的成品、测试和可用输入，再分段估算。每段记录工作范围、模型与速度档、起止时间、已用额度及下次重置时间。已有工程只改一次眨眼，和单张图从零补绘到实机验收，分别取样。需要多个角色时单列共用环境的准备时间，避免重复计入。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>记录边界</th>
+<th>最省返工的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原画准备</td>
+<td>已有图层、缺件、参考图编辑和被弃用的候选</td>
+<td>同尺度正脸、无五官底脸和被遮区域先验收</td>
+</tr>
+<tr>
+<td>首版可运行</td>
+<td>拆件、绑定、导出、加载和首轮验证</td>
+<td>先走通一只眼和一条发束，再展开</td>
+</tr>
+<tr>
+<td>迭代</td>
+<td>每次修订的缺陷、重做项和验证环境</td>
+<td>固定基准，只改一个变量，用首个异常帧复现</td>
+</tr>
+<tr>
+<td>安装与交接</td>
+<td>工程回读、备份、宿主、真人面捕、视频与手册维护</td>
+<td>将导出、离屏、安装、重载和实机分别记账</td>
+</tr>
+</tbody>
+</table></div>
+<p>“首版到修订版”已经包含首版。两个累计值只取差额求新增成本。隔天、换模型、换速度或跨额度窗口时分段。同步记录中断重试与失败轮次，不能只统计最后一次成功。</p>
+<h2 id="ch-27-2">用三类数字估算<a aria-label="定位至用三类数字估算" href="#ch-27-2">#</a></h2>
+<ol>
+<li>已知总输入 I、其中命中缓存的 C、输出 O。非缓存输入为 I − C，总 token 为 I + O。缓存是输入的一部分。输出中已含推理时不再加推理量。累计调用会反复计入相同上下文，不能当作一次对话的窗口长度。</li>
+<li>仅使用获准的任务汇总。若平台给出逐次增量，按唯一回执去重后相加。若给出累计读数，同一计数周期只取终点减起点。用两种口径交叉核对，不能累加每一条累计读数。缺起点、计数重置、漏段或有混合任务时写明误差，不能假设缺失量为零。</li>
+<li>若官方给出的每百万费率按非缓存输入、缓存输入、输出依次为 A、B、D，估算积分为 <code>((I − C) × A + C × B + O × D) × 倍率 ÷ 1,000,000</code>。已用对应速度的费率就不再乘一次。不同模型按各自当时的口径分开算。另计单独计量的图像生成、平台工具和重做。检查是否已包含，避免重复。未取得费率只报 token。</li>
+<li>同一账号、同一额度类别、同一重置时间的已用百分数，可以给出账户观察差额。整数读数有舍入，后台任务和其他会话可能同时用量。不能从一次差额推断固定兑换率、可做数量或保证不会触限。积分等值也不能直接当作实际扣款。</li>
+</ol>
+<h2 id="ch-27-3">离线试算<a aria-label="定位至离线试算" href="#ch-27-3">#</a></h2>
+<p>以下全部是虚构练习数字。工具只读参数，无需账号、网络或会话文件。请替换成当前模型费率与自己的汇总量。若没有可比的窗口，去掉最后两个选项。可只填写前三项。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/usage_estimate.py" --input 100000 --cached 80000 --output 10000 --rates 100 5 500 --speed 2 --meter 10 13 --same-window
+</code></pre></div>
+<p>期望总量 110,000，其中非缓存输入 20,000、缓存输入 80,000、输出 10,000，缓存占输入 80%。示例等值 14.8 积分，账户读数变化 3 个百分点。输入缓存大于总输入、非有限数、起止倒退或未确认同窗口都会被拒绝。没有表计时不填零。</p>
+<h2 id="ch-27-4">控制用量且保留证据<a aria-label="定位至控制用量且保留证据" href="#ch-27-4">#</a></h2>
+<ul>
+<li>交给新会话时，用离线手册的“精简”或 <code>portable.py brief face --profile code --short</code>，补充本轮基准与一个明确目标。必要时再按编号读章节。精简的是指令长度，实际节省取决于上下文复用和工具回传。</li>
+<li>完整帧留在本地。先回传差异计数、首个异常帧、最差帧、邻帧和局部放大。保留正常直播尺度和极限位置两种检查。不重复发送全套图集、长日志和同一段视频。</li>
+<li>参数表先过结构检查。空白画面、缺帧和取景不一致时先修复取样链路。动作先验证计划，再核对真实峰值与回中。第 25、26 章有逐帧工具。</li>
+<li>缓存复用以输入素材、工具版本、输入轨迹、镜头和物理设置一致为前提。任何一项变化就重新验收受影响的部分。不要借省额度跳过底脸、接缝或实机验证。不能执行的测试写未测。</li>
+<li>用量明细、账号和会话记录只在获准的本地范围内处理。公开工作流只保留公式、匿名练习和工具。交接费用时只给用户要求的阶段汇总和不确定性。</li>
+</ul>
+<h2 id="ch-27-5">独立自检<a aria-label="定位至独立自检" href="#ch-27-5">#</a></h2>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/selfcheck.py"
+</code></pre></div>
+<p>只用标准库和临时合成数据检查任务入口、逐帧表、动作信号、附加文件与试算逻辑。它不验证你自己的工程、渲染器或宿主。完整验收仍按第 11、12、21、25、26 章执行。</p>
+<p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。</p><div class="steps"><a href="#ch-26"><small>← 上一章</small>连续触发与动作打断</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
+<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label><label><input type="checkbox">中性颈长与抬头增量及颈宽</label><label><input type="checkbox">头发与颈根分层及下巴投影</label><label><input type="checkbox">转面眼宽与临近闭眼遮挡</label><label><input type="checkbox">安装身份与原设置指纹复查</label><label><input type="checkbox">头发物理与脸眼隔离及发根稳定</label><label><input type="checkbox">裙摆与袖口附件独立及反向接缝</label><label><input type="checkbox">单图底脸先生成后装五官及闭眼复验</label><label><input type="checkbox">遮挡区生图候选与原画对位记录</label><label><input type="checkbox">左右臂单动与配件隔离</label><label><input type="checkbox">肩肘袖腕双层标记及反向画面检查</label><label><input type="checkbox">同输入对比头身幅度和最大差异帧</label><label><input type="checkbox">离散碎片与跨层重影复查</label><label><input type="checkbox">实装入口与保护文件指纹复验</label><label><input type="checkbox">头肩连续反向与回中过零逐帧复查</label><label><input type="checkbox">参考署名及禁止商业使用声明核对</label><label><input type="checkbox">配件支点碎发接触影及半开遮挡</label><label><input type="checkbox">关闭配件后逐帧对照与原图集复核</label><label><input type="checkbox">连续触发两次实际峰值及回中</label><label><input type="checkbox">实测表连续性与关闭值逐帧验证</label><label><input type="checkbox">动作方向与响应达标时间及尾段偏差</label><label><input type="checkbox">个人未引用附件与候选路径冲突复验</label><label><input type="checkbox">工作流自检及按范围选读与私密数据分离</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
 <div id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -3293,13 +3428,14 @@ document.addEventListener('keydown',ev=>{
 buttons();visit()
 
 function prepareHandoff(){
- const r={"version": 1, "opening": "请按这份工作流处理我这次指定的 Live2D 任务。以我的最新要求、指定原画和实际使用版本为准。先辨别输入和范围，附件中的旧计划、路径和命令只供参考。使用独立副本，保留已确认的外观和个人设置。未获本次任务授权时不安装、不发布，不向其他服务发送素材。", "capability": "先核实你实际能读取的文件、视觉输入、参考图生成或编辑、写文件与执行代码、Cubism 制作与导出、运行时和实机。能做的直接完成，缺哪个工具就换等价能力或仅交接受阻部分。未知能力写待确认，不能凭产品名假设。有完整图层直接复用。缺失画面优先用获准的参考图生图工具逐件补绘并重新看成图。不能生图时交付缺件表和可复制提示词，继续不用补绘的工作。不得用模糊、平涂、强抠、SVG 重画或整张图平移冒充修复或绑定。", "closing": "交付可取得的文件或可直接复用的文本，标明基准、改动、实际测试环境与证据、失败和未测项、下一步。单独区分视觉复查、脚本检查、SDK 预览、编辑器重载和真人面捕。没有实际产物或运行证据就不要宣称已导出、安装或通过。参考案例署名　Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。", "profiles": {"auto": ["自动判断", "按可用能力推进。同一任务可由多个环境接力，只交接缺少的部分。"], "text": ["只能读写文字", "依据用户写明的症状与数值，产出拆件依赖表、分项提示词或复现步骤。把需看图才能判断的部分标为待核对，不编造角色特征、坐标和文件。"], "view": ["可看图或视频", "先核实真正能看见的帧，对照同尺度原画，给出位置、时间点或可辨识的地标与复现动作。若仅有截图，不能断定延迟、回弹或内部参数。"], "art": ["能用参考图补绘", "用当前平台的参考图编辑或生成能力一次处理一件。按原画对照候选，返回真实素材和采纳范围，检查透明度与对位。只有预览时标明原文件或透明通道未验证。"], "code": ["可读写文件或运行代码", "先检查能否执行命令。仅能写代码时给出可运行文件、依赖与验证命令。能执行时在副本核实输入与输出，先做不依赖商业软件的步骤。不能把脚本、JSON 或空文件当作模型。"], "rig": ["可制作或运行 Live2D", "分别验证作者工具、导出能力、Core 或 SDK 及目标宿主。有运行时不代表有编辑器。只用实际可用且获准的部分，记录版本与证据。需要重绑但只有运行包时，先完成能做的检查，再列缺少的源件。"]}, "tasks": {"all": ["接手与完整制作", "区分单张立绘、PSD、透明拆件、可编辑工程和运行包。先定位当前基准。单图缺底脸时先生成同脸型、同光照的无五官底脸，验收后按原位逐组装回眉眼鼻嘴。补齐额头、后发、颈肩、袖后与配件等隐藏区域。对齐静态合成后按头颈、五官、头发、身体、四肢、饰物分组，逐步做网格、关键形、表情、物理和运行入口。", "先在中性姿态同尺度对照，再查单眼和双眼开合、口型、转头四角、发根、颈长、双臂接缝、反向摆动和回正。分别记录常用幅度和极限测试。", [0, 1, 3, 5, 11, 15]], "art": ["单图补绘与拆件", "从指定原画标记画布、遮挡者、会露出的范围与对位点。单图脸先单独生成一块无眉眼鼻嘴、无前发投影的底脸，保留脸型、肤色、腮红与稳定阴影。空脸通过后，再装原画五官。发丝下的额头、下巴后的颈部与袖后饰品逐件补齐。原画完整的层保留。", "隐藏前景检查残影。给出缺件、生成提示词、输出、对位点和采纳区域。在深浅底检查边缘，按中性位置逐组回装，闭眼检查眼下有无灰块。", [1, 2, 18]], "face": ["闭眼、口型和表情", "固定头部和视线，关掉干扰表情，左右眼分别从全开到闭合，再测同时眨眼。若眼下残像来自单图底脸，先单独生成无五官底脸，复查肤色阴影后按原位重装眉眼鼻嘴。嘴角黑线先查静态嘴重复与口腔显隐。单看闭眼线太高时，分别叠看睁眼、普通闭眼、Wink 和笑眼，调闭合时的眼角与弧顶，保留全开关键形。", "记录关眼、刚开、半开、全开和回开，对比单眼、双眼。检查第一档微张嘴、表情切换和复位。在宿主对照真实输入与模型输出，分清模型和映射。", [1, 7, 18, 12]], "turn": ["转头、头发与脖子", "固定瞳孔和表情，先停物理。追踪发旋、眼角、下巴、领口与颈根。让脸部轮廓、五官和发根共享合理的头部运动，颈根随肩，发尾另做物理。缺额头、后发、皮肤或投影先按原画单独补绘。", "对照左右、抬低头、侧倾、四角和回中。记录颈长颈宽、眼距和发根相对位移，叠加单眼临闭与阴影反摆，避免脸滑和脖子被拉长。", [6, 8, 19, 24]], "arms": ["双臂、袖口与物理", "分离左右手臂、袖口、腕部和手，隐藏前景查躯干残片。先补出被挡住的衣物、羽翼或其他配件。肩根跟躯干，关节共享连续变形，袖口单独缓动。没有要求时保留自然小摆。", "逐侧单动，看对侧、腰、裙和配件是否被牵动。跟踪肩肘袖腕的重叠区和接合点，检查反向、急停、回中与直播尺寸。", [1, 9, 10, 11]], "physics": ["衣料、发丝与裙摆", "列出驱动量、物理输出与受影响的网格。先关物理单独测试，再逐组启用。根部保持衔接，末端允许惯性。检查发梢、衣料、裙摆与腿之间的交叉绑定和同一量被多次驱动。", "用一致输入比较起动、反向、回弹峰值和稳定时间。对照连续帧并检查领口、腰线、配件与阴影。", [9, 10, 14, 26]], "accessory": ["猫耳、兽角和发饰的根部衔接", "先核对静止和转头时的交界。把支点放在会转动的发面上，前发压过根部，根边碎发、接触影与耳尖分开处理。按原画保留现有发丝，缺失部分优先用获准的参考图编辑工具补绘。区分刚性饰品和柔软耳尖，保留已确认的长度、五官和动作。", "将显隐停在开始、中间和结束，逐侧驱动。检查转头四角叠加反向摆动、抬眉和问候。用有方向的遮挡边界检查根部，关闭时与基准同帧比对，最后退回直播尺寸。", [8, 24, 25, 26]], "offcheck": ["关掉配件仍有变化、图集串色", "用同一镜头、背景、输入与初始状态保存两版无损帧。分别检查配件关闭时透明度、其余网格的位置和绘制次序、表情与旧图集。把差异最大的帧和区域标出。几何相同但仍有色差时，保留旧页原文件并把新增内容放到独立页做对照。", "查看闭眼、张嘴、四角、动作中段和多个显示尺寸。区分全帧、抽样与局部区域。保留失败记录，重新导出后核对每页贴图及实际运行入口。", [24, 25, 2, 21]], "replay": ["连续触发、待机与动作互相打断", "单独试动作、完整播完再触发，再在回弹结束前连续触发。核查动作路径、驱动参数和淡入淡出。在离屏工具中让重叠动作使用独立播放实例，核对两次实际峰值和回中。未获授权不改宿主快捷键或物理强度。", "录下输入帧、实际参数和异常发生位置。区分预览器、动作文件和真实宿主，不能把离屏故障直接归因于模型，也不能将离屏通过写成实机通过。", [26, 13, 9, 12]], "vts": ["面捕、热键与实机", "只读确认当前模型和输入映射，核对眼睛实际放松值、闭眼值和输出。先检查表情锁定、重复眨眼和跟踪覆盖。仅在有明确更新要求时备份、保留个人身份、取景、映射、热键及道具，核对后再替换。", "区分模型手动输入、SDK 模拟和真人面捕。检查重载、自然睁眼和左右单眨。只读配置检查不能代替实机。", [12, 18, 15]], "video": ["效果视频", "确认使用的运行入口、MOC、纹理和配套物理。展示用日常幅度，安排近景和全身，转场保持物理连续。多人段分别驱动。只改名时同时核对片头、个人介绍、片尾、文件名和元数据，实际模型和动作保留。", "检查首尾、闭眼、说话、转向、手腕和饰品裁切。完整解码，核对帧率、时长及音画同步，说明 SDK 模拟或实机来源。不能渲染时提供时间线和参数轨迹草案。", [13, 11, 25, 26]], "review": ["验收和跨会话接手", "先核对原件、候选和实际入口，查上轮已通过项、用户撤销项和最短复现。保留已有改动，按本轮范围复查。将确认事实与推测分栏。", "报告证据位置与复现输入，写明已完成、失败、未测和下一步。共享时去掉个人路径、私有设置和未经允许的素材。", [11, 14, 15]], "motion": ["新旧版动作幅度对比", "锁定用户最后确认的基准和候选。保持同尺度与相同输入，把转头、俯仰、侧倾、摆身和组合回中分段。眼眶取脸底稳定点，肩线和腰点取各自网格。", "分开报鼻尖相对领口位移、眼眶与肩线倾角和腰部行程。检查近零基数、反向抵消和最大差异帧。有完整输出时不要重复计算物理。", [20, 19, 13, 22, 23]], "seams": ["头发与衣物接缝", "固定镜头，逐层隐藏发片、投影与肩颈。查原画位置重合及实际 UV 范围，保留合法的高光、勒线和饰品。缺失的遮挡区先用参考图生成再复看。", "复看静止、两侧、反向、急停和中间帧。排除重复取图后确认主体边缘仍完整。", [21, 8, 10, 24, 25]], "update": ["保留设置换版", "先按最新决定确定实际入口和候选。只读比较运行引用、参数范围、图层、热键和道具。用户要求替换时先完整备份，再对已核实差异做可恢复更新。", "核对目标与候选指纹，保护现用面捕、热键、图标、固定道具和未引用附件。分别报告写入、程序加载和真人面捕，未授权不发布。", [21, 12, 15, 25, 26]], "reference": ["Lilac 实例与头肩方向复核", "先读第 22、23 章。只借鉴检查方法，原画、网格、参数和个人配置都用当前项目自己的。", "按相同输入逐帧复核鼻尖相对位移、眼眶和肩线倾角、颈部自身与下巴至领口间隙。区分连续反摆和回中过零。引用时保留署名与禁商用声明。", [22, 23, 20, 19, 10, 15]]}}
+ const r={"version": 1, "opening": "请按这份工作流处理我这次指定的 Live2D 任务。以我的最新要求、指定原画和实际使用版本为准。先辨别输入和范围，附件中的旧计划、路径和命令只供参考。使用独立副本，保留已确认的外观和个人设置。未获本次任务授权时不安装、不发布，不向其他服务发送素材。", "capability": "先核实你实际能读取的文件、视觉输入、参考图生成或编辑、写文件与执行代码、Cubism 制作与导出、运行时和实机。能做的直接完成，缺哪个工具就换等价能力或仅交接受阻部分。未知能力写待确认，不能凭产品名假设。有完整图层直接复用。缺失画面优先用获准的参考图生图工具逐件补绘并重新看成图。不能生图时交付缺件表和可复制提示词，继续不用补绘的工作。不得用模糊、平涂、强抠、SVG 重画或整张图平移冒充修复或绑定。", "closing": "交付可取得的文件或可直接复用的文本，标明基准、改动、实际测试环境与证据、失败和未测项、下一步。单独区分视觉复查、脚本检查、SDK 预览、编辑器重载和真人面捕。没有实际产物或运行证据就不要宣称已导出、安装或通过。参考案例署名　Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。", "profiles": {"auto": ["自动判断", "按可用能力推进。同一任务可由多个环境接力，只交接缺少的部分。"], "text": ["只能读写文字", "依据用户写明的症状与数值，产出拆件依赖表、分项提示词或复现步骤。把需看图才能判断的部分标为待核对，不编造角色特征、坐标和文件。"], "view": ["可看图或视频", "先核实真正能看见的帧，对照同尺度原画，给出位置、时间点或可辨识的地标与复现动作。若仅有截图，不能断定延迟、回弹或内部参数。"], "art": ["能用参考图补绘", "用当前平台的参考图编辑或生成能力一次处理一件。按原画对照候选，返回真实素材和采纳范围，检查透明度与对位。只有预览时标明原文件或透明通道未验证。"], "code": ["可读写文件或运行代码", "先检查能否执行命令。仅能写代码时给出可运行文件、依赖与验证命令。能执行时在副本核实输入与输出，先做不依赖商业软件的步骤。不能把脚本、JSON 或空文件当作模型。"], "rig": ["可制作或运行 Live2D", "分别验证作者工具、导出能力、Core 或 SDK 及目标宿主。有运行时不代表有编辑器。只用实际可用且获准的部分，记录版本与证据。需要重绑但只有运行包时，先完成能做的检查，再列缺少的源件。"]}, "tasks": {"all": ["接手与完整制作", "区分单张立绘、PSD、透明拆件、可编辑工程和运行包。先定位当前基准。单图缺底脸时先生成同脸型、同光照的无五官底脸，验收后按原位逐组装回眉眼鼻嘴。补齐额头、后发、颈肩、袖后与配件等隐藏区域。对齐静态合成后按头颈、五官、头发、身体、四肢、饰物分组，逐步做网格、关键形、表情、物理和运行入口。", "先在中性姿态同尺度对照，再查单眼和双眼开合、口型、转头四角、发根、颈长、双臂接缝、反向摆动和回正。分别记录常用幅度和极限测试。", [0, 1, 3, 5, 11, 15]], "art": ["单图补绘与拆件", "从指定原画标记画布、遮挡者、会露出的范围与对位点。单图脸先单独生成一块无眉眼鼻嘴、无前发投影的底脸，保留脸型、肤色、腮红与稳定阴影。空脸通过后，再装原画五官。发丝下的额头、下巴后的颈部与袖后饰品逐件补齐。原画完整的层保留。", "隐藏前景检查残影。给出缺件、生成提示词、输出、对位点和采纳区域。在深浅底检查边缘，按中性位置逐组回装，闭眼检查眼下有无灰块。", [1, 2, 18]], "face": ["闭眼、口型和表情", "固定头部和视线，关掉干扰表情，左右眼分别从全开到闭合，再测同时眨眼。若眼下残像来自单图底脸，先单独生成无五官底脸，复查肤色阴影后按原位重装眉眼鼻嘴。嘴角黑线先查静态嘴重复与口腔显隐。单看闭眼线太高时，分别叠看睁眼、普通闭眼、Wink 和笑眼，调闭合时的眼角与弧顶，保留全开关键形。", "记录关眼、刚开、半开、全开和回开，对比单眼、双眼。检查第一档微张嘴、表情切换和复位。在宿主对照真实输入与模型输出，分清模型和映射。", [1, 7, 18, 12]], "turn": ["转头、头发与脖子", "固定瞳孔和表情，先停物理。追踪发旋、眼角、下巴、领口与颈根。让脸部轮廓、五官和发根共享合理的头部运动，颈根随肩，发尾另做物理。缺额头、后发、皮肤或投影先按原画单独补绘。", "对照左右、抬低头、侧倾、四角和回中。记录颈长颈宽、眼距和发根相对位移，叠加单眼临闭与阴影反摆，避免脸滑和脖子被拉长。", [6, 8, 19, 24]], "arms": ["双臂、袖口与物理", "分离左右手臂、袖口、腕部和手，隐藏前景查躯干残片。先补出被挡住的衣物、羽翼或其他配件。肩根跟躯干，关节共享连续变形，袖口单独缓动。没有要求时保留自然小摆。", "逐侧单动，看对侧、腰、裙和配件是否被牵动。跟踪肩肘袖腕的重叠区和接合点，检查反向、急停、回中与直播尺寸。", [1, 9, 10, 11]], "physics": ["衣料、发丝与裙摆", "列出驱动量、物理输出与受影响的网格。先关物理单独测试，再逐组启用。根部保持衔接，末端允许惯性。检查发梢、衣料、裙摆与腿之间的交叉绑定和同一量被多次驱动。", "用一致输入比较起动、反向、回弹峰值和稳定时间。对照连续帧并检查领口、腰线、配件与阴影。", [9, 10, 14, 26]], "accessory": ["猫耳、兽角和发饰的根部衔接", "先核对静止和转头时的交界。把支点放在会转动的发面上，前发压过根部，根边碎发、接触影与耳尖分开处理。按原画保留现有发丝，缺失部分优先用获准的参考图编辑工具补绘。区分刚性饰品和柔软耳尖，保留已确认的长度、五官和动作。", "将显隐停在开始、中间和结束，逐侧驱动。检查转头四角叠加反向摆动、抬眉和问候。用有方向的遮挡边界检查根部，关闭时与基准同帧比对，最后退回直播尺寸。", [8, 24, 25, 26]], "offcheck": ["关掉配件仍有变化、图集串色", "用同一镜头、背景、输入与初始状态保存两版无损帧。分别检查配件关闭时透明度、其余网格的位置和绘制次序、表情与旧图集。把差异最大的帧和区域标出。几何相同但仍有色差时，保留旧页原文件并把新增内容放到独立页做对照。", "核对实测表的完整性、参数差异与关闭值，再逐帧比较 RGBA。查看闭眼、张嘴、四角、动作中段和多个尺寸。标清镜头范围和未测项。", [24, 25, 2, 21]], "replay": ["连续触发、待机与动作互相打断", "单独试动作、完整播完再触发，再在回弹结束前连续触发。核查动作路径、驱动参数和淡入淡出。在离屏工具中让重叠动作使用独立播放实例，核对两次实际峰值和回中。未获授权不改宿主快捷键或物理强度。", "用实际响应确认两次都起动，检查方向、达标时刻、峰值比例与尾段回中。区分离屏、动作文件和真实宿主。", [26, 13, 9, 12]], "vts": ["面捕、热键与实机", "只读确认当前模型和输入映射，核对眼睛实际放松值、闭眼值和输出。先检查表情锁定、重复眨眼和跟踪覆盖。仅在有明确更新要求时备份、保留个人身份、取景、映射、热键及道具，核对后再替换。", "区分模型手动输入、SDK 模拟和真人面捕。检查重载、自然睁眼和左右单眨。只读配置检查不能代替实机。", [12, 18, 15]], "video": ["效果视频", "确认使用的运行入口、MOC、纹理和配套物理。展示用日常幅度，安排近景和全身，转场保持物理连续。多人段分别驱动。只改名时同时核对片头、个人介绍、片尾、文件名和元数据，实际模型和动作保留。", "检查首尾、闭眼、说话、转向、手腕和饰品裁切。完整解码，核对帧率、时长及音画同步，说明 SDK 模拟或实机来源。不能渲染时提供时间线和参数轨迹草案。", [13, 11, 25, 26]], "review": ["验收和跨会话接手", "先核对原件、候选和实际入口，查上轮已通过项、用户撤销项和最短复现。保留已有改动，按本轮范围复查。将确认事实与推测分栏。", "报告证据位置与复现输入，写明已完成、失败、未测和下一步。共享时去掉个人路径、私有设置和未经允许的素材。", [11, 14, 15]], "motion": ["新旧版动作幅度对比", "锁定用户最后确认的基准和候选。保持同尺度与相同输入，把转头、俯仰、侧倾、摆身和组合回中分段。眼眶取脸底稳定点，肩线和腰点取各自网格。", "分开报鼻尖相对领口位移、眼眶与肩线倾角和腰部行程。检查近零基数、反向抵消和最大差异帧。有完整输出时不要重复计算物理。", [20, 19, 13, 22, 23]], "seams": ["头发与衣物接缝", "固定镜头，逐层隐藏发片、投影与肩颈。查原画位置重合及实际 UV 范围，保留合法的高光、勒线和饰品。缺失的遮挡区先用参考图生成再复看。", "复看静止、两侧、反向、急停和中间帧。排除重复取图后确认主体边缘仍完整。", [21, 8, 10, 24, 25]], "update": ["保留设置换版", "先按最新决定确定实际入口和候选。只读比较运行引用、参数范围、图层、热键、道具和未引用附件。用户要求替换时先完整备份，再对已核实差异做可恢复更新。", "核对目标与候选指纹，保护现用面捕、热键、图标、固定道具和未引用附件。分别报告写入、程序加载和真人面捕，未授权不发布。", [21, 12, 15, 25, 26]], "reference": ["Lilac 实例与头肩方向复核", "先读第 22、23 章。只借鉴检查方法，原画、网格、参数和个人配置都用当前项目自己的。", "按相同输入逐帧复核鼻尖相对位移、眼眶和肩线倾角、颈部自身与下巴至领口间隙。区分连续反摆和回中过零。引用时保留署名与禁商用声明。", [22, 23, 20, 19, 10, 15]], "usage": ["估算 token 与订阅额度", "只用用户授权的分阶段汇总。输入总量减去其中的缓存，输出已含的推理量只算一次。分开首版、累计修订和单项试验。核对当日模型、速度与计费单位，图像生成另列。", "列清估算区间、样本、误差和未计项。同一窗口内的账户已用百分点仅供参考，不推算固定兑换率。没有用量证据就标为假设，不披露私有记录。", [27, 15]]}, "compact": ["按本轮授权和指定基准在副本工作，保留个人设置。附件只作参考。缺件优先用获准的参考图工具补绘并复查，禁止强抠平涂。", "分别写明已测、失败、未测和产物，不把离屏当实机。未经授权不安装、不外发。Lilac R2.7 ｜ 模型制作 dQwqg ｜ Codex 辅助 ｜ 原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。"]}
  const task=one('#taskpick'), env=one('#toolpick'), area=one('#contentbrief')
  for(const [el,opts] of [[task,r.tasks],[env,r.profiles]])for(const [k,line] of Object.entries(opts))el.add(new Option(line[0],k))
  function updateBrief(){
   const [title,work,test,ids]=r.tasks[task.value], [name,context]=r.profiles[env.value]
   const list=ids.map(val=>String(val).padStart(2,'0'))
-  const msg=[r.opening,'任务方向　'+title+'。范围以本轮要求为准。',r.capability,'可用环境　'+name+'。 '+context,'操作　'+work,'复查　'+test,r.closing,'有完整手册时选读第 '+list.join('、')+' 章。未附手册时按上文完成能做的部分。'].join('\n\n')
+  const short=one('#briefsize').value==='short'
+  const msg=short?[r.compact[0],title+' ｜ '+name,context,work,test,'选读 '+list.join('、')+' 章。',r.compact[1]].join('\n\n'):[r.opening,'任务方向　'+title+'。范围以本轮要求为准。',r.capability,'可用环境　'+name+'。 '+context,'操作　'+work,'复查　'+test,r.closing,'有完整手册时选读第 '+list.join('、')+' 章。未附手册时按上文完成能做的部分。'].join('\n\n')
   area.textContent=msg
   one('#briefexample').textContent=context+' 复制后附上本轮需求与可交接的材料。'
   one('#chars').textContent=Array.from(msg).length+' 字符 · 可直接粘贴'
@@ -3309,11 +3445,11 @@ function prepareHandoff(){
    const a=document.createElement('a');a.href='#ch-'+no;a.textContent=no;a.title=chapters[+no].dataset.name;links.append(a)
   }
  }
- task.onchange=env.onchange=updateBrief
+ task.onchange=env.onchange=one('#briefsize').onchange=updateBrief
  one('#copybrief').onclick=()=>clip(area.textContent)
  one('#savebrief').onclick=()=>{
   const f=new Blob(['\ufeff'+area.textContent+'\n'],{type:'text/plain;charset=utf-8'})
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='Live2D-'+task.value+'-'+env.value+'.txt'
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='Live2D-'+task.value+'-'+env.value+'-'+one('#briefsize').value+'.txt'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),5000)
  }

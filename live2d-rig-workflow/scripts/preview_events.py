@@ -40,6 +40,7 @@ def schedule(entry, file, frames, fps):
             channels.add(channel)
             item = dict(frame=frame, action=op, target=name)
             if op == "motion":
+                need(name, "缺少动作路径")
                 choices = motions.get(name, [])
                 need(choices and all(x == choices[0] for x in choices), "动作引用缺失或淡化设置有歧义 " + name)
                 ref = choices[0]
@@ -55,6 +56,7 @@ def schedule(entry, file, frames, fps):
                     item.update(intervalSeconds=delta, insidePreviousDuration=delta < duration)
                 last[name] = frame
             elif op == "expression":
+                need(name, "缺少表情名称")
                 options = expressions.get(name, [])
                 need(len(options) == 1, "表情名称缺失或不唯一 " + name)
                 path = confined(entry.parent, options[0])
@@ -121,6 +123,8 @@ def main():
     entry = get_model(opt.model)
     events = schedule(entry, opt.events, opt.frames, opt.fps)
     quick = [e["frame"] for e in events if e.get("insidePreviousDuration")]
+    output = Path(opt.out).resolve()
+    need(not output.is_relative_to(entry.parent.resolve()), "事件计划请写在模型目录外")
     save(opt.out, dict(mode="事件计划检查，未播放", fps=opt.fps, frames=opt.frames, events=events,
                        repeatedWithinDuration=quick, actuallyPlayed=False))
     print(len(events), "个事件。短于上次同名动作标称时长的重复帧", quick, "。未播放。")

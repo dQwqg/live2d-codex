@@ -19,7 +19,7 @@ def asset(name):
 DATA = asset("routes.json")
 
 
-def brief(task="all", profile="auto", detail=False):
+def brief(task="all", profile="auto", detail=False, compact=False):
     title, work, test, ids = DATA["tasks"][task]
     name, context = DATA["profiles"][profile]
     lines = [
@@ -32,6 +32,11 @@ def brief(task="all", profile="auto", detail=False):
         DATA["closing"],
         "有完整手册时选读第 " + "、".join("%02d" % i for i in ids) + " 章。未附手册时按上文完成能做的部分。",
     ]
+    if compact:
+        require(not detail, "精简和全文只能选一个")
+        intro, end = DATA["compact"]
+        lines = [intro, title + " ｜ " + name, context, work, test,
+                 "选读 " + "、".join("%02d" % i for i in ids) + " 章。", end]
     if detail:
         lines.append("以下是配套参考。命令只在有对应文件、依赖和任务授权时使用。")
         for i in ids:
@@ -91,7 +96,9 @@ def main():
     p = sub.add_parser("brief")
     p.add_argument("task", choices=DATA["tasks"])
     p.add_argument("--profile", default="auto", choices=DATA["profiles"])
-    p.add_argument("--chapters", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--chapters", action="store_true")
+    mode.add_argument("--short", action="store_true", help="仅保留当前任务、操作、检查、边界和署名")
     p.add_argument("--out", type=Path)
     p = sub.add_parser("check")
     p.add_argument("handoff", type=Path)
@@ -105,7 +112,7 @@ def main():
         elif opt.op == "check":
             print(json.dumps(handoff(opt.handoff, opt.project), ensure_ascii=False))
         else:
-            text = brief(opt.task, opt.profile, opt.chapters)
+            text = brief(opt.task, opt.profile, opt.chapters, opt.short)
             if opt.out:
                 require(opt.out.suffix.lower() in (".md", ".txt"), "请选择新建的 .txt 或 .md 文件")
                 require(not opt.out.resolve().is_relative_to(ROOT), "请把任务输出写到工作流目录之外")

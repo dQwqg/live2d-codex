@@ -14,6 +14,25 @@ from usage_estimate import estimate
 
 
 class QuickCheck(unittest.TestCase):
+    def test_scope(self):
+        from readiness import assess
+        from workspace import load
+        plan=load(ROOT/"assets/limits.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            (folder/"example.txt").write_text("synthetic review")
+            plan.update(sourceFacePx=200,displayFacePx=300,coverage="shared")
+            for k in ("neutral","corners","edges","blink","gripContact","limitedMotion"):
+                plan["checks"][k]=["passed",["example.txt"]]
+            self.assertTrue(assess(plan,folder)["evidenceComplete"])
+            for target in ("live","editable","full"):
+                self.assertFalse(assess(plan,folder,target)["evidenceComplete"])
+            for key,value in [("turn","wide"),("grip","release"),("coverage","unknown")]:
+                self.assertFalse(assess({**plan,key:value},folder)["evidenceComplete"])
+            plan["checks"]["hostLoad"]=["passed",[]]
+            with self.assertRaises(ValueError):
+                assess(plan,folder,"live")
+
     def test_routes(self):
         chapters = {int(p.stem.split("-")[0]) for p in (ROOT/"references").glob("*.md")}
         for task, (_, _, _, ids) in DATA["tasks"].items():

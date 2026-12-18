@@ -414,6 +414,14 @@ def compile_job(args):
         from editable import emit_document
 
         report["editable"] = emit_document(a, m, recipe, atlas, ed, rt, native)
+        edinfo = report["editable"]
+        edinfo["cmoSHA256"] = sha(ed/"Character.cmo3")
+        edinfo["sourceArtWarning"] = "MissingSourceArt" in edinfo.get("notice","")
+        if (src/"parts").is_dir() and (src/"layers.json").is_file():
+            from source_check import source_index
+            edinfo.update(source_index(src, [r["id"] for r in g["layers"]]))
+        if edinfo["sourceArtWarning"]:
+            report["warnings"].append("MissingSourceArt 仍存在。保留原始拆件，在解压后的工程执行第 28 章源层复排和编辑器重载检查。")
     report["exportNotices"] = notes
     save(d / "check.json", report)
     print("已写入", d, "引用文件", len(report["files"]), "提示", report["warnings"])

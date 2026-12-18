@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "turn": "small",
+  "grip": "held",
+  "coverage": "unknown",
+  "sourceFacePx": null,
+  "displayFacePx": null,
+  "checks": {
+    "neutral": [
+      "untested",
+      []
+    ],
+    "corners": [
+      "untested",
+      []
+    ],
+    "sideRefs": [
+      "untested",
+      []
+    ],
+    "gripContact": [
+      "untested",
+      []
+    ],
+    "releaseFrames": [
+      "untested",
+      []
+    ],
+    "edges": [
+      "untested",
+      []
+    ],
+    "blink": [
+      "untested",
+      []
+    ],
+    "underlay": [
+      "untested",
+      []
+    ],
+    "limitedMotion": [
+      "untested",
+      []
+    ],
+    "editorReload": [
+      "untested",
+      []
+    ],
+    "hostLoad": [
+      "untested",
+      []
+    ],
+    "tracking": [
+      "untested",
+      []
+    ],
+    "hostReload": [
+      "untested",
+      []
+    ]
+  }
+}

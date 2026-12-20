@@ -8,7 +8,7 @@
 
 用 [截面计划](./live2d-rig-workflow/assets/fit.json) 和 `fit_check.py` 追踪躯干轴，比较同一姿势下的腰身、腰封与胯线。
 
-换装前先用 `--base` 选定受测造型。用 `wardrobe_check.py` 检查多套造型的应显与应隐藏图层，用 `arm_motion.py` 逐侧检查弯肘、翻腕、换手型与回位。第 30 章给出无需角色文件的练习和真实工程的操作顺序。工具只报告列入计划的测量，画面与真人面捕分开验收。
+换装前先用 `--base` 选定受测造型。用 `wardrobe_check.py` 检查多套造型的应显与应隐藏图层，用 `arm_motion.py` 逐侧检查弯肘、翻腕、换手型与回位。用 [指尖遮挡检查](./live2d-rig-workflow/scripts/contact.py) 的 `--exposure` 模式追踪指腹，找出袖口、腕带挡住手指的帧。第 30 章给出无需角色文件的练习和真实工程的操作顺序。工具只报告列入计划的测量，画面与真人面捕分开验收。
 
 **[第 29 章 · 全身与衣料](./live2d-rig-workflow/references/29-stance.md)**　·　[逐帧工具](./live2d-rig-workflow/scripts/stance_check.py)　·　[合成数据](./live2d-rig-workflow/assets/stance.csv)
 

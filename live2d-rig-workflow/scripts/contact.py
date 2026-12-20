@@ -1,5 +1,5 @@
 # 本工作流、脚本和文档禁止商业使用。 详见 NOTICE.txt。
-"""用 Core 变形后的三角形和图集真实 Alpha 估算两个部件的接触面积。支持单源正向剪贴。"""
+"""用 Core 变形后的三角形和图集真实 Alpha 估算两个部件的接触面积。可选检查指定标记的前景遮挡。支持单源正向剪贴。"""
 
 import argparse
 import csv
@@ -114,6 +114,131 @@ class Coverage:
         return float(np.count_nonzero(passed)) / self.options.samples**2
 
 
+
+def weights_at(points, triangles, target):
+    """返回覆盖该点的三角形及重心坐标。可用于图集 UV 和变形后的画布。"""
+    a, b, c = points[triangles].transpose(1, 0, 2)
+    x, y = (target - a).T
+    u, v = (b - a).T
+    s, t = (c - a).T
+    d = u * t - v * s
+    live = np.abs(d) > 1.e-12
+    w1 = np.divide(x * t - y * s, d, out=np.zeros_like(d), where=live)
+    w2 = np.divide(u * y - v * x, d, out=np.zeros_like(d), where=live)
+    w = np.c_[1. - w1 - w2, w1, w2]
+    hits = live & (w.min(axis=1) >= -1.e-7)
+    return triangles[hits], w[hits]
+
+
+def checked_layer(cov, i, seen):
+    m = cov.m
+    name = m.ids[i]
+    need(i not in seen, "遮罩成环 " + name)
+    masks = m.maskmap[name]
+    need(len(masks) <= 1 and int(m.flags[i]) & 11 == 0, "仅支持普通混合与单个正向遮罩 " + name)
+    if masks:
+        checked_layer(cov, cov.ids[masks[0]], seen | {i})
+
+
+def finish_alpha(cov, i, point, ink):
+    m = cov.m
+    a = float(m.alphas[i])
+    need(math.isfinite(a) and -1.e-6 <= a <= 1.000001, "图层透明度异常 " + m.ids[i])
+    masks = m.maskmap[m.ids[i]]
+    if masks:
+        a *= alpha_at(cov, cov.ids[masks[0]], point)
+    return float(ink) * min(1., max(0., a))
+
+
+def alpha_at(cov, i, point):
+    m = cov.m
+    tri, w = weights_at(cov.xy(i), m.indices[i], point)
+    if not len(tri):
+        return 0.
+    uv = np.einsum("nk,nkd->nd", w, m.uv[i][tri])
+    need(np.isfinite(uv).all(), "UV 非有限")
+    return finish_alpha(cov, i, point, np.max(bilinear(cov.page(i), uv)))
+
+
+def exposure_points(cov, plan):
+    need(isinstance(plan, list) and plan, "可见性检查需要非空的标记数组")
+    result = {}
+    for item in plan:
+        need(isinstance(item, dict) and set(item) == {"name", "layer", "atlas", "blockers", "minVisible"},
+             "标记必须包含 name、layer、atlas、blockers、minVisible")
+        name, layer, loc, front, limit = (item[k] for k in ("name", "layer", "atlas", "blockers", "minVisible"))
+        need(isinstance(name, str) and name.strip() == name and name and name not in result, "标记空白或重复")
+        need(isinstance(layer, str) and layer in cov.ids, "目标层不存在 " + name)
+        need(isinstance(front, list) and front and all(isinstance(v, str) and v in cov.ids for v in front)
+             and layer not in front and len(set(front)) == len(front), "候选遮挡层缺失、重复或包含自身 " + name)
+        need(type(limit) in (int, float) and 0 < limit <= 1, "可见比例须在 (0,1] 内 " + name)
+        i = cov.ids[layer]
+        obstacles = [cov.ids[k] for k in front]
+        for idx in [i, *obstacles]:
+            checked_layer(cov, idx, set())
+        tex = cov.page(i)
+        h, w = tex.shape
+        need(isinstance(loc, list) and len(loc) == 2 and all(type(x) in (int, float) for x in loc)
+             and 0 <= loc[0] <= w-1 and 0 <= loc[1] <= h-1, "图集坐标超出范围 " + name)
+        uv = np.array([(loc[0]+.5)/w, 1.-(loc[1]+.5)/h])
+        tri, weights = weights_at(cov.m.uv[i].astype(float), cov.m.indices[i], uv)
+        need(len(tri) == 1, "坐标落在网格外、UV 重叠区或公共边上，请向内挪动 " + name)
+        ink = float(bilinear(tex, uv[None, :])[0])
+        need(ink > 0, "标记落在透明底上 " + name)
+        result[name] = (i, tri[0], weights[0], ink, obstacles, limit)
+    return result
+
+
+def exposure(opt, cov, report):
+    """跟踪应当露出的指尖或扣件，只对计划列出的前景层估计可见比例。"""
+    m = cov.m
+    need("RenderOrders" in m.orders, "当前 Core 无法读取实时渲染顺序")
+    order = m.orders["RenderOrders"]
+    plan = load(opt.pairs)
+    points = exposure_points(cov, plan)
+    ref = baseline(m, opt)
+    cases = sequence(m, opt) if opt.csv else iter([("reference", ref)])
+    if opt.csv:
+        next(cases)  # 专查指定片段，隐藏手型的默认姿势不计入片段。
+    out = folder(opt.out)
+    warnings, worst, count = [], {}, 0
+    with (out / "exposure.csv").open("x", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["sample", "point", "x", "y", "sourceAlpha", "visibleRatio", "front", "issue"])
+        for j, (_, inputs) in enumerate(cases, int(bool(opt.csv))):
+            m.set(inputs)
+            count += 1
+            need(not m.inverted(), "几何异常，先对同一输入执行 stress.py")
+            for name, (i, tri, weights, ink, obstacles, limit) in points.items():
+                point = weights @ cov.xy(i)[tri]
+                need(np.isfinite(point).all(), "标记投影异常 " + name)
+                alpha = finish_alpha(cov, i, point, ink)
+                left, hits = 1., []
+                for b in obstacles:
+                    if order[b] < order[i] or m.alphas[b] <= 0:
+                        continue
+                    a = alpha_at(cov, b, point)
+                    if a > 0:
+                        need(order[b] != order[i], "前后层次无法区分 " + name)
+                        left *= 1. - a
+                        hits.append(m.ids[b])
+                issue = "source-faint" if alpha < opt.threshold else ("blocked" if left < limit else "")
+                if issue:
+                    warnings.append([j, name, issue])
+                if name not in worst or left < worst[name]["ratio"]:
+                    worst[name] = dict(sample=j, ratio=left, sourceAlpha=alpha, front=hits)
+                writer.writerow([j, name, *(point / cov.mult), alpha, left, "|".join(hits), issue])
+    save(out / "summary.json", dict(moc3=report["moc3"], mode="exposure", plan=plan, poses=count,
+         points=len(points), samples=count*len(points), issues=warnings, minimum=worst,
+         reference=ref, threshold=opt.threshold, planSha256=sha(opt.pairs),
+         csvSha256=sha(opt.csv) if opt.csv else None, measuredPass=not warnings,
+         textures={k: sha(confined(cov.root, k)) for k in cov.refs["Textures"]},
+         note="画布坐标单位为文档像素。只检查列入计划的点和遮挡层，不覆盖网格自遮挡、其他图层或真实视口。"))
+    print("指定点检查", count, "组姿势", len(points), "个点", len(warnings), "项待复核")
+    if warnings:
+        raise SystemExit("可见性异常，详见 exposure.csv 和 summary.json")
+
+
 def run(opt):
     need(
         0 < opt.threshold <= 1 and 1 <= opt.samples <= 8 and math.isfinite(opt.scale) and opt.scale > 0,
@@ -124,6 +249,8 @@ def run(opt):
     ref = load(model)["FileReferences"]
     m = Model(confined(model.parent, ref["Moc"]))
     cov = Coverage(m, model.parent, ref, opt)
+    if getattr(opt, "exposure", False):
+        return exposure(opt, cov, report)
     with Path(opt.pairs).open(encoding="utf-8-sig", newline="") as f:
         r = csv.DictReader(f)
         need(r.fieldnames == ["pair", "a", "b"], "配对表头应为 pair,a,b")
@@ -189,7 +316,8 @@ def run(opt):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model")
-    p.add_argument("pairs")
+    p.add_argument("pairs", help="默认读取配对 CSV。使用 --exposure 时提供标记 JSON")
+    p.add_argument("--exposure", action="store_true", help="用图集坐标跟踪标记，核验前景遮挡，详见第 30 章")
     p.add_argument("out")
     p.add_argument("--csv")
     p.add_argument("--threshold", type=float, default=0.2)

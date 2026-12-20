@@ -64,7 +64,7 @@
 | `island_check.py` | 同一原始布局中离散块和跨层重合，见第 21 章 | 本层与两层共同 UV 覆盖报告 |
 | `stress.py` | 默认快速抽样，`--full` 扩大，`--csv` 按实测重放 | stress.json、samples.csv，可加锚点 |
 | `arm_check.py` | 从每对图层实际重叠区抽三个固定标记，按参数表比对位移 | anchors.csv、drift.csv、summary.json |
-| `contact.py` | 用两层实际 Alpha 和网格测重叠量 | summary.json、area.csv |
+| `contact.py` | 测两层实际 Alpha 重叠量，或用 --exposure 检查指定点的前景遮挡，详见第 30 章 | summary.json、area.csv 或 exposure.csv |
 | `tracks.py` | 从时间关键点生成测试动作和逐帧表 | Test.motion3.json、preview.csv、track-info.json |
 | `preview.py` | 单轴静帧或逐帧输入，可选原生物理及视频 | 报告、实际参数、取样帧、可选 MP4 |
 | `preview_events.py` | 第 26 章按入口引用和帧号核对计划 | 事件与重叠区间 |

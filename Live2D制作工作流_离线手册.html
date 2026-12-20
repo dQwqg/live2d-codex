@@ -2503,8 +2503,8 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 </tr>
 <tr>
 <td><code>contact.py</code></td>
-<td>用两层实际 Alpha 和网格测重叠量</td>
-<td>summary.json、area.csv</td>
+<td>测两层实际 Alpha 重叠量，或用 --exposure 检查指定点的前景遮挡，详见第 30 章</td>
+<td>summary.json、area.csv 或 exposure.csv</td>
 </tr>
 <tr>
 <td><code>tracks.py</code></td>
@@ -3485,7 +3485,7 @@ python scripts/stance_check.py after.csv --before before.csv --drift 0.1 --gap 0
 <p>检查每个轴端点、两轴叠加、随机组合、实际动作的开始和结束，以及中途切换、连续触发、反向和回中。扫描控制点越界、网格翻折、遮罩交集、袜鞋交界和挂链端点。回看最差帧前后至少一个回摆周期，深浅底、近景和直播尺寸各查一遍。保留失败案例和修正后的复测。输出前核对模型、物理、动作、纹理、可编辑工程和报告的版本。重新打开工程检查资源及物理，注明是否经编辑器另存重导。交接时把验证工具和匿名练习与角色素材分开。</p>
 <p>各套共用手臂时，将袖口独立于腕轴测量。先选实际服装状态，复核手背、握持和翻掌的交接，再逐套重放同一输入和实际换装轨迹。命令与合成练习见第 30 章。</p>
 <p>换装腰身失真时，用第 30 章的 <code>fit_check.py</code> 对齐同一躯干轴，比较肋下、自然腰、腰封和上胯。再核对重叠区切线、底布与金属件比例。</p><div class="steps"><a href="#ch-28"><small>← 上一章</small>单图限制与交付复查</a><a style="text-align:right" href="#ch-30"><small>下一章 →</small>换装与手势检查</a></div></section>
-<section id="ch-30" data-name="换装比例、手臂、翻腕与抓取" data-group="全身动作与换装" class=""><div class="sub"><span class="n">CH. 30</span><span class="divider"></span>全身动作与换装</div><h1>换装比例、手臂、翻腕与抓取</h1><div class="localtoc"><i>本章</i><a href="#ch-30-1">一　先做能复现的对照</a><a href="#ch-30-2">二　先选服装，再建立接缝标记</a><a href="#ch-30-3">三　检查漏层、旧衣残留和动作中换装</a><a href="#ch-30-4">四　跟踪肘、腕和手型交接</a><a href="#ch-30-5">五　从症状追到应该改的部位</a><a href="#ch-30-6">六　换装后腰线不自然时，先分开比较比例与接缝</a></div>
+<section id="ch-30" data-name="换装比例、手臂、翻腕与抓取" data-group="全身动作与换装" class=""><div class="sub"><span class="n">CH. 30</span><span class="divider"></span>全身动作与换装</div><h1>换装比例、手臂、翻腕与抓取</h1><div class="localtoc"><i>本章</i><a href="#ch-30-1">一　先做能复现的对照</a><a href="#ch-30-2">二　先选服装，再建立接缝标记</a><a href="#ch-30-3">三　检查漏层、旧衣残留和动作中换装</a><a href="#ch-30-4">四　跟踪肘、腕和手型交接</a><a href="#ch-30-5">五　从症状追到应该改的部位</a><a href="#ch-30-6">六　换装后腰线不自然时，先分开比较比例与接缝</a><a href="#ch-30-9">七　袖口接上了，为什么小指还会消失</a></div>
 <p>换装后觉得整个身形不对，先读本章第六节。同一套外套遮住了肩根和腕口，换成短袖时原先的留白就可能露出来。先在相同镜头确认哪一套、哪只手、哪一帧出错。把肩到肘、肘到腕、腕到掌的变化分开看。只检查静止图和最大抬手，会漏掉手掌朝向镜头的短暂阶段。</p>
 <h2 id="ch-30-1">一　先做能复现的对照<a aria-label="定位至一　先做能复现的对照" href="#ch-30-1">#</a></h2>
 <ol>
@@ -3694,7 +3694,53 @@ python scripts/fit_check.py MODEL fit-private.json fit-pose --csv poses.csv --sc
 </tr>
 </tbody>
 </table></div>
-<p>截面、隐显、缝合与接触是四种测量。形状通过后仍须查花纹对位、材料高光、层次、曲线动感和画面中的接缝。仅有单张立绘时，隐藏区域或织物纹理不足应先用原图作参考补绘，再在同一姿势复核。避免拉长一块现成纹理去覆盖所有缺口。</p><div class="steps"><a href="#ch-29"><small>← 上一章</small>全身重心与衣料接缝</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
+<p>截面、隐显、缝合与接触是四种测量。形状通过后仍须查花纹对位、材料高光、层次、曲线动感和画面中的接缝。仅有单张立绘时，隐藏区域或织物纹理不足应先用原图作参考补绘，再在同一姿势复核。避免拉长一块现成纹理去覆盖所有缺口。</p>
+<h2 id="ch-30-9">七　袖口接上了，为什么小指还会消失<a aria-label="定位至七　袖口接上了，为什么小指还会消失" href="#ch-30-9">#</a></h2>
+<p>接缝和遮挡要分两次查。手腕跟袖口要有足够搭接，转掌后露在外面的四根手指也要看得见。只看重叠面积时，袖口盖住指尖会让数据变好。</p>
+<h3 id="ch-30-10">从真实画面选点<a aria-label="定位至从真实画面选点" href="#ch-30-10">#</a></h3>
+<ol>
+<li>先在正常播放和慢放中找出手背转向掌心的区间。分别截取抬手与收手，左右手各有一段。把已经换成同一张手型、指尖应当露出的部分另存为参数表。</li>
+<li>打开当前运行包使用的那张 RGBA 图集。在食指、中指、无名指和小指的指腹内各选一点，避开高光边缘、指缝、三角形共边和透明像素。原点为图集左上角第一个像素的中心，横向向右、纵向向下。图集重排后重新选点。</li>
+<li>为每个点列出可能挡住它的前臂、袖口、腕带和蝴蝶结。遮挡物和目标可以位于不同图集。给左右两侧不同的标记名，按各自实际网格填写。同一张图集被镜像复用时，先看网格上的实际投影。</li>
+<li>下面的数字和图层名仅演示格式。保存为 <code>points.json</code>，用自己的坐标和图层替换。每个点的 <code>minVisible</code> 表示扣除指定前景遮挡后，至少应保留的比例。</li>
+</ol>
+<div class="codebox"><div class="codehead">JSON<button>复制代码</button></div><pre><code class="language-json">[
+  {"name":"little_L","layer":"BentHand_L","atlas":[230,416],"blockers":["Cuff_L","Band_L"],"minVisible":0.7},
+  {"name":"ring_L","layer":"BentHand_L","atlas":[214,432],"blockers":["Cuff_L","Band_L"],"minVisible":0.7}
+]
+</code></pre></div>
+<div class="codebox"><div class="codehead">TEXT<button>复制内容</button></div><pre><code class="language-text">python scripts/contact.py MODEL points.json CHECK_VIS --exposure --csv turn.csv --base ParamWardrobe=1 --threshold 0.5
+</code></pre></div>
+<p>这个模式读取实际 UV，用重心坐标跟踪每个点。每帧只把排在目标前面的候选层计入遮挡，透明度按普通混合依次相乘。传入 CSV 时仅测所给片段，行号从 1 计。没有 CSV 时测一次基准，编号为 0。此模式直接在投影点取样，面积检查中的网格倍率不影响结果。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>先检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source-faint</code></td>
+<td>源点自身的图集透明度、图层透明度和剪贴结果合计低于 <code>--threshold</code>。先核对坐标、服装与手型时间段。</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td>看 <code>exposure.csv</code> 里的 <code>front</code> 列，定位遮住手指的图层。在同一帧核对真实画面。</td>
+</tr>
+<tr>
+<td><code>measuredPass</code> 为真</td>
+<td>所列点在测量段满足约定。继续查指间空隙、未列入的前景、切换中间帧和实际直播大小。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ch-30-11">怎样改才不引入新断口<a aria-label="定位至怎样改才不引入新断口" href="#ch-30-11">#</a></h3>
+<ul>
+<li>腕饰应该随着前臂走。先确定手掌翻到哪一帧才需要给小指让位。在掌根仍被手背遮住时保持袖口接合，掌根进入视野后再逐渐错开。拇指根部保留稳定支撑，小指一侧单独调整。回程也要查，注意动作速度差异。</li>
+<li>在抬起、翻转、张手三个区间的边界加密取样。每次改完同时跑几何、接触面积与露出检查。记录最小接触帧，并查看它前后各三帧。两个手型上的标记须落在同一解剖位置。比对指甲与指腹会产生虚假的角度突变。</li>
+<li>先用有已知缺陷的版本做反例，再用同一套点和参数表验证修订版。保留两个报告及同输入对照。用真实动作检查可见手型的交接，留意半透明重影。</li>
+<li>暂只处理普通混合及受支持的单个正向遮罩。未列的前景层、网格自身遮挡、边线、视口裁切和实际纹理缩小效果仍要看渲染。在抓取动作中，压在布后面的指腹应当被遮住，别把它当成必须露出的点。</li>
+</ul><div class="steps"><a href="#ch-29"><small>← 上一章</small>全身重心与衣料接缝</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
 <dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label><label><input type="checkbox">中性颈长与抬头增量及颈宽</label><label><input type="checkbox">头发与颈根分层及下巴投影</label><label><input type="checkbox">转面眼宽与临近闭眼遮挡</label><label><input type="checkbox">安装身份与原设置指纹复查</label><label><input type="checkbox">头发物理与脸眼隔离及发根稳定</label><label><input type="checkbox">裙摆与袖口附件独立及反向接缝</label><label><input type="checkbox">单图底脸先生成后装五官及闭眼复验</label><label><input type="checkbox">遮挡区生图候选与原画对位记录</label><label><input type="checkbox">左右臂单动与配件隔离</label><label><input type="checkbox">肩肘袖腕双层标记及反向画面检查</label><label><input type="checkbox">同输入对比头身幅度和最大差异帧</label><label><input type="checkbox">离散碎片与跨层重影复查</label><label><input type="checkbox">实装入口与保护文件指纹复验</label><label><input type="checkbox">头肩连续反向与回中过零逐帧复查</label><label><input type="checkbox">参考署名及禁止商业使用声明核对</label><label><input type="checkbox">配件支点碎发接触影及半开遮挡</label><label><input type="checkbox">关闭配件后逐帧对照与原图集复核</label><label><input type="checkbox">连续触发两次实际峰值及回中</label><label><input type="checkbox">实测表连续性与关闭值逐帧验证</label><label><input type="checkbox">动作方向与响应达标时间及尾段偏差</label><label><input type="checkbox">个人未引用附件与候选路径冲突复验</label><label><input type="checkbox">工作流自检及按范围选读与私密数据分离</label><label><input type="checkbox">原始中性倾角与转头可用范围</label><label><input type="checkbox">握持接触与松手关键姿态</label><label><input type="checkbox">原生脸宽和深浅底的半闭眼及袖口</label><label><input type="checkbox">失败补图和未覆盖的姿态</label><label><input type="checkbox">独立分层锁定复排及源画提示</label><label><input type="checkbox">编辑器另存重载及重导</label><label><input type="checkbox">宿主加载真人追踪和重载分别留证</label><label><input type="checkbox">同输入躯干腕部和裙边相对行程</label><label><input type="checkbox">承重脚落点及换脚缓冲</label><label><input type="checkbox">衣物共边和遮罩覆盖分项测量</label><label><input type="checkbox">逐套锁定基准后检查肩肘袖口和指腹接触</label><label><input type="checkbox">同一姿势逐套核对必显必隐及替换组</label><label><input type="checkbox">换手型同一掌骨标记及逐帧翻腕</label><label><input type="checkbox">抓取时前后遮挡与松手回位</label><label><input type="checkbox">连续切换换回默认及未分类状态复核</label><label><input type="checkbox">同一躯干轴比较肋下腰侧腰封和上胯并复查倾斜姿势</label><label><input type="checkbox">贴身衣物和外套分开定比例并核对装饰件形状</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
 <div id="toast" hidden role="status"></div>
 <script>

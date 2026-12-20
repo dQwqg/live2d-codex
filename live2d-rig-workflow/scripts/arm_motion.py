@@ -27,6 +27,29 @@ def delta(a, b):
     return (a[0] - b[0], a[1] - b[1])
 
 
+def choose_anchor(found, visible, prior, orders):
+    """相近透明度优先沿用上一帧。提供逐帧顺序时，按重叠处的可见贡献估计。"""
+    epsilon = 1.e-6
+    ranked = [(min(1., max(0., a)), key, xy) for a, key, xy in found]
+    if orders is not None:
+        ranked.sort(key=lambda row: orders[row[1]], reverse=True)
+        layers = [orders[k] for a, k, _ in ranked if a > 0]
+        require(len(layers) == len(set(layers)), "同组多个可见标记使用相同渲染顺序，请确认每个替换层只设一个标记")
+    scored = []
+    through = 1.
+    for a, key, xy in ranked:
+        if a > 0 and a + epsilon >= visible:
+            scored.append((a * through, key, xy))
+        if orders is not None:
+            through *= 1. - a
+    if not scored:
+        return None
+    peak = max(q[0] for q in scored)
+    tied = [q for q in scored if peak - q[0] <= epsilon]
+    _, key, xy = min(tied, key=lambda q: (q[1] != prior, q[1]))
+    return key, xy, len(scored) > 1
+
+
 def inspect(rows, fps, visible, prefix="", *, max_step=None, max_turn=None, max_return=None,
             min_travel=None, min_forearm=None, max_upper_error=None, min_palm=None, max_switch=None):
     require(math.isfinite(fps) and fps > 0 and 0 < visible <= 1, "帧率须为正，可见阈值须在 (0,1] 内")
@@ -37,6 +60,7 @@ def inspect(rows, fps, visible, prefix="", *, max_step=None, max_turn=None, max_
     require(max_turn is None or max_turn <= 180, "角度门限不能超过 180°")
     peaks, failures, trace, switches = {}, [], [], []
     prev = first = None
+    initial = []
 
     def check(j, key, value, minimum=False):
         require(math.isfinite(value), "计算结果不是有限数 " + key)
@@ -59,6 +83,9 @@ def inspect(rows, fps, visible, prefix="", *, max_step=None, max_turn=None, max_
                 require(ids and all({k+".x", k+".y", k+".opacity"} <= fields for k in ids),
                         "缺少完整锚点 " + stem)
                 groups[role] = ids
+            order_cols = {k+".order" for ids in groups.values() for k in ids}
+            ordered = bool(order_cols & fields)
+            require(not ordered or order_cols <= fields, "渲染顺序列缺失，请重新采样")
         require(set(row) == fields and int(row["sample"]) == i, "样本必须从 0 起连续")
         require(row["test"] in (("default", "reference") if i == 0 else ("csv",)),
                 "第 0 项应为基准，之后只接受同一次连续动作的 CSV 数据")
@@ -72,10 +99,18 @@ def inspect(rows, fps, visible, prefix="", *, max_step=None, max_turn=None, max_
                 require(math.isfinite(x) and math.isfinite(y) and -1.e-6 <= a <= 1.000001,
                         "坐标或透明度异常 " + str(i) + " " + key)
                 found.append((a, key, (x, y)))
-            found.sort(key=lambda f: -f[0])
-            a, name, xy = found[0]
-            require(a + 1.e-6 >= visible, "没有可见锚点，样本 %d %s" % (i, role))
-            if len(found) > 1 and found[1][0] + 1.e-6 >= visible:
+            orders = None
+            if ordered:
+                orders = {}
+                for key in groups[role]:
+                    value = str(row[key+".order"])
+                    require(value.isascii() and value.isdigit(), "渲染顺序须为非负整数 " + key)
+                    orders[key] = int(value)
+            prior = (prev[3] if prev else initial)[len(active)] if i else None
+            picked = choose_anchor(found, visible, prior, orders)
+            require(picked is not None, "没有可见锚点，样本 %d %s" % (i, role))
+            name, xy, multiple = picked
+            if multiple:
                 overlap.append(role)
             points.append(xy)
             active.append(name)
@@ -128,7 +163,7 @@ def inspect(rows, fps, visible, prefix="", *, max_step=None, max_turn=None, max_
         failures.append([i, "handoffNotObserved", 0])
     check(i, "returnError", max(math.dist(a, b) for a, b in zip(local, rest)) / upper)
     check(peaks["travelPeak"]["sample"], "travel", peaks.pop("travelPeak")["value"], True)
-    return dict(frames=len(trace), fps=fps, prefix=prefix, visible=visible, limits=limits,
+    return dict(frames=len(trace), selection="layer-contribution" if ordered else "opacity", fps=fps, prefix=prefix, visible=visible, limits=limits,
                 initial=initial, final=active, switches=switches, peaks=peaks, failures=failures,
                 simultaneous=[r[0] for r in trace if r[6]], tested=[k for k,v in limits.items() if v is not None],
                 status="review" if failures else ("measured" if all(v is None for v in limits.values()) else "within-selected-limits"),
@@ -152,6 +187,8 @@ def run(args):
         if "sampleSha256" in meta:
             require(meta["sampleSha256"] == report["sourceSha256"], "samples.csv 与 stress.json 不匹配")
             require(meta.get("total") == report["frames"] + 1, "与几何采样帧数不符")
+            if "renderOrder" in meta:
+                require(meta["renderOrder"] == (report["selection"] == "layer-contribution"), "渲染顺序与采样记录不符")
             report["capture"] = {k:meta[k] for k in ("moc3", "reference", "csvSha256", "pointsSha256")}
     from workspace import folder, save
     out = folder(args.out)

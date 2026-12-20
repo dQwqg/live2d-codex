@@ -117,6 +117,9 @@ def run(opt):
     src = confined(model.parent, load(model)["FileReferences"]["Moc"])
     m = Model(src)
     pts = load_points(m, opt.anchors)
+    ordered = getattr(opt, "render_order", False)
+    need(not ordered or (pts and "RenderOrders" in m.orders), "--render-order 需要锚点表和支持渲染顺序的 Core")
+    columns = ("x", "y", "opacity", "order") if ordered else ("x", "y", "opacity")
     target = folder(opt.out)
     count = Counter()
     bad = Counter()
@@ -132,7 +135,7 @@ def run(opt):
                 "minRatio",
                 "drawable",
                 "invalidTriangles",
-                *[k + "." + s for k, *_ in pts for s in ("x", "y", "opacity")],
+                *[k + "." + s for k, *_ in pts for s in columns],
             ]
         )
         for j, (label, d) in enumerate(sequence(m, opt)):
@@ -163,11 +166,14 @@ def run(opt):
                 flat = np.vstack(m.coords)
                 for name, tri, w, owner in pts:
                     samples.extend([*(w @ flat[tri]), m.alphas[owner]])
+                    if ordered:
+                        samples.append(int(m.orders["RenderOrders"][owner]))
             writer.writerow([j, label, v, part, int(invalid.sum()), *samples])
     report = dict(
         moc3=summary["moc3"],
         reference=baseline(m, opt),
         continuous=getattr(opt,"continuous",False),
+        renderOrder=ordered,
         sampleSha256=sha(target / "samples.csv"),
         anchorUnits="Core model units, y up",
         coreConsistency=m.consistent,
@@ -211,6 +217,7 @@ if __name__ == "__main__":
     g.add_argument("--csv")
     a.add_argument("--continuous", action="store_true", help="用连续动作 CSV 时检查 frame 列，不允许跳帧或重复")
     a.add_argument("--seed", type=int, default=1307)
+    a.add_argument("--render-order", action="store_true", help="一并记录锚点所属网格每帧的实际渲染顺序")
     a.add_argument("--anchors", help="可选重心跟踪点表")
     add_base(a)
     run(a.parse_args())

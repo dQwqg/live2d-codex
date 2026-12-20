@@ -2616,7 +2616,7 @@ python "$S/scripts/arm_motion.py" "$S/assets/arm-samples.csv" ./trial --fps 60 -
 实际项目复制 `assets/anchors.csv`，按第 11 章用网格内的三角形序号和三个重心权重建立标记。用前缀区分两侧，例如 `l_shoulder`、`l_elbow`、`l_wrist`，以及 `l_palm_rest`、`l_palm_roll`、`l_palm_open`。也可以不用前缀。只在同一部位真正更换网格时增加后缀，避免选到不相关的关节。每个锚点须落在对应解剖位置，而非包围盒中心。
 
 ```powershell
-python "$S/scripts/stress.py" ./model ./track --base ParamLook=1 --csv ./wave.csv --continuous --anchors ./anchors.csv
+python "$S/scripts/stress.py" ./model ./track --base ParamLook=1 --csv ./wave.csv --continuous --anchors ./anchors.csv --render-order
 python "$S/scripts/arm_motion.py" ./track/samples.csv ./left --prefix l_ --visible 0.65 --fps 60
 python "$S/scripts/arm_motion.py" ./track/samples.csv ./right --prefix r_ --visible 0.65 --fps 60
 ```
@@ -2632,7 +2632,11 @@ python "$S/scripts/arm_motion.py" ./track/samples.csv ./right --prefix r_ --visi
 | travel | --min-travel | 腕相对肩的首帧到最远点距离，除以基准上臂长。用来发现动作未触发或未传到这一侧 |
 | returnError | --max-return | 末帧相对基准姿势的最大归一化位置偏差。只在明确要求回位且已经留出收尾时长时使用 |
 
-工具逐组选择透明度最高的标记，平手时按名称排序，多层达到阈值的帧会单列。关节重合或标记全隐藏时不输出虚假的角度。看 `joints.csv`，先对准换层前后和最低投影比的帧。若掌心朝向镜头，腕掌投影很短，或旧点标在指根而新点标在掌心，角度可能跳变。先验证同一位置、退场层是否停放到画外，再看轮廓、腕带方向和视频。不要仅凭数字直接旋转手腕。
+**换手型时先确定哪一层在前。** 给 `stress.py` 加上 `--render-order`，每个锚点会多记一列 `.order`。手臂工具读取该列后，按帧从前往后计算同组候选的可见贡献。先用图层透明度乘以穿过前面各层后的剩余比例，再从满足原始透明度门限的标记中挑贡献最大的一项。报告中 `selection` 为 `layer-contribution`。同组每个替换网格只设一个对应点。若同一时刻两个活跃标记的顺序相同，或表头缺少部分顺序列，先核对标记并重新采样。
+
+没有顺序列的旧表仍可使用，报告中 `selection` 为 `opacity`，逐组按透明度选择。两种方式都会把透明度约束到 0 至 1，得分相差不超过百万分之一时优先沿用上一帧，仍然平手时按名称选择。这样可以避免两张都接近完全不透明的图层因浮点误差来回切换。多层达到门限的帧会单列。
+
+顺序模式假设同组标记处于同一片重叠区域。透明边缘、不同位置的替代层、局部镂空和其他前景仍要用本章第七节的指定点检查和实际渲染核对。关节重合或标记全隐藏时不输出虚假的角度。看 `joints.csv`，先对准换层前后和最低投影比的帧。若掌心朝向镜头，腕掌投影很短，或旧点标在指根而新点标在掌心，角度可能跳变。先验证同一位置、退场层是否停放到画外，再看轮廓、腕带方向和视频。不要仅凭数字直接旋转手腕。
 
 未给动作门限时只出测量结果。给了门限时，退出状态只覆盖所选指标。由目标动作决定容差，保存旧值、修订值及误差。某项失败时先留证据，修正后用原输入、原尺度和原门限重跑，不以改宽门限代替修复。
 

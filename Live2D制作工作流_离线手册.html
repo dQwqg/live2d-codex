@@ -3555,7 +3555,7 @@ python "$S/scripts/wardrobe_check.py" ./model ./wardrobe.json ./switch --timelin
 <div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/arm_motion.py" "$S/assets/arm-samples.csv" ./trial --fps 60 --visible 0.7 --max-step 0.25 --max-turn 30 --max-return 0.03 --min-travel 0.2 --max-switch 0.05
 </code></pre></div>
 <p>实际项目复制 <code>assets/anchors.csv</code>，按第 11 章用网格内的三角形序号和三个重心权重建立标记。用前缀区分两侧，例如 <code>l_shoulder</code>、<code>l_elbow</code>、<code>l_wrist</code>，以及 <code>l_palm_rest</code>、<code>l_palm_roll</code>、<code>l_palm_open</code>。也可以不用前缀。只在同一部位真正更换网格时增加后缀，避免选到不相关的关节。每个锚点须落在对应解剖位置，而非包围盒中心。</p>
-<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/stress.py" ./model ./track --base ParamLook=1 --csv ./wave.csv --continuous --anchors ./anchors.csv
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/stress.py" ./model ./track --base ParamLook=1 --csv ./wave.csv --continuous --anchors ./anchors.csv --render-order
 python "$S/scripts/arm_motion.py" ./track/samples.csv ./left --prefix l_ --visible 0.65 --fps 60
 python "$S/scripts/arm_motion.py" ./track/samples.csv ./right --prefix r_ --visible 0.65 --fps 60
 </code></pre></div>
@@ -3601,7 +3601,9 @@ python "$S/scripts/arm_motion.py" ./track/samples.csv ./right --prefix r_ --visi
 </tr>
 </tbody>
 </table></div>
-<p>工具逐组选择透明度最高的标记，平手时按名称排序，多层达到阈值的帧会单列。关节重合或标记全隐藏时不输出虚假的角度。看 <code>joints.csv</code>，先对准换层前后和最低投影比的帧。若掌心朝向镜头，腕掌投影很短，或旧点标在指根而新点标在掌心，角度可能跳变。先验证同一位置、退场层是否停放到画外，再看轮廓、腕带方向和视频。不要仅凭数字直接旋转手腕。</p>
+<p><strong>换手型时先确定哪一层在前。</strong> 给 <code>stress.py</code> 加上 <code>--render-order</code>，每个锚点会多记一列 <code>.order</code>。手臂工具读取该列后，按帧从前往后计算同组候选的可见贡献。先用图层透明度乘以穿过前面各层后的剩余比例，再从满足原始透明度门限的标记中挑贡献最大的一项。报告中 <code>selection</code> 为 <code>layer-contribution</code>。同组每个替换网格只设一个对应点。若同一时刻两个活跃标记的顺序相同，或表头缺少部分顺序列，先核对标记并重新采样。</p>
+<p>没有顺序列的旧表仍可使用，报告中 <code>selection</code> 为 <code>opacity</code>，逐组按透明度选择。两种方式都会把透明度约束到 0 至 1，得分相差不超过百万分之一时优先沿用上一帧，仍然平手时按名称选择。这样可以避免两张都接近完全不透明的图层因浮点误差来回切换。多层达到门限的帧会单列。</p>
+<p>顺序模式假设同组标记处于同一片重叠区域。透明边缘、不同位置的替代层、局部镂空和其他前景仍要用本章第七节的指定点检查和实际渲染核对。关节重合或标记全隐藏时不输出虚假的角度。看 <code>joints.csv</code>，先对准换层前后和最低投影比的帧。若掌心朝向镜头，腕掌投影很短，或旧点标在指根而新点标在掌心，角度可能跳变。先验证同一位置、退场层是否停放到画外，再看轮廓、腕带方向和视频。不要仅凭数字直接旋转手腕。</p>
 <p>未给动作门限时只出测量结果。给了门限时，退出状态只覆盖所选指标。由目标动作决定容差，保存旧值、修订值及误差。某项失败时先留证据，修正后用原输入、原尺度和原门限重跑，不以改宽门限代替修复。</p>
 <h2 id="ch-30-5">五　从症状追到应该改的部位<a aria-label="定位至五　从症状追到应该改的部位" href="#ch-30-5">#</a></h2>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>

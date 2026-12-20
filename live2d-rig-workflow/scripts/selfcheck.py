@@ -63,6 +63,30 @@ class QuickCheck(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     run(raw)
 
+    def test_anchor_order(self):
+        from arm_motion import choose_anchor, inspect
+        with (ROOT/"assets/arm-samples.csv").open(encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+        rows[2]["palm_open.opacity"] = "1.00000035"
+        rows[2]["palm_rest.opacity"] = "1.00000023"
+        report, trace = inspect(rows,60,.55)
+        self.assertEqual(trace[1][5], "palm_rest")
+        self.assertEqual(report["selection"],"opacity")
+        for row in rows:
+            for i, name in enumerate(["shoulder","elbow","wrist","palm_rest","palm_open"]):
+                row[name+".order"] = str(i)
+        rows[2]["palm_open.opacity"] = ".72"
+        report, trace = inspect(rows,60,.55)
+        self.assertEqual(trace[1][5], "palm_open")
+        self.assertEqual(report["selection"],"layer-contribution")
+        rows[2]["palm_open.order"] = "3"
+        with self.assertRaises(ValueError):
+            inspect(rows,60,.55)
+        del rows[0]["elbow.order"]
+        with self.assertRaises(ValueError):
+            inspect(rows,60,.55)
+        self.assertIsNone(choose_anchor([(0., "off", (0,0))],1.e-7,None,None))
+
     def test_arm_sequence(self):
         from arm_motion import inspect, wrap
         with (ROOT/"assets/arm-samples.csv").open(encoding="utf-8-sig") as f:

@@ -71,3 +71,5 @@ python "$S/scripts/readiness.py" ./project/limits.json ./project ./delivery-revi
 Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。
 
 全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。
+
+涉及多套衣服或替换手型时，单一首帧不足以验收。按第 30 章逐套核对接触基准、层显隐和连续动作。

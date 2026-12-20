@@ -1,0 +1,54 @@
+{
+  "parameter": "ParamOutfit",
+  "axis": [
+    {
+      "layer": "InnerTop",
+      "xy": [
+        500,
+        400
+      ]
+    },
+    {
+      "layer": "InnerBelt",
+      "xy": [
+        500,
+        600
+      ]
+    }
+  ],
+  "halfWidth": 205,
+  "levels": {
+    "ribs": 0.1,
+    "waist": 0.6,
+    "belt": 0.9
+  },
+  "looks": [
+    {
+      "name": "reference",
+      "value": 0,
+      "layers": [
+        "InnerTop",
+        "InnerBelt"
+      ]
+    },
+    {
+      "name": "dress",
+      "value": 1,
+      "layers": [
+        "Bodice",
+        "Sash",
+        "DressTop"
+      ],
+      "limits": {
+        "waist": [
+          0.87,
+          1.08
+        ],
+        "belt": [
+          0.9,
+          1.12
+        ]
+      }
+    }
+  ]
+}

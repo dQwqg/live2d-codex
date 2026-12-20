@@ -1,6 +1,6 @@
 ---
 name: live2d-rig-workflow
-description: 从用户提供的原画、PSD、拆层 PNG、Live2D Cubism 工程或模型运行包制作、接手和修复 Live2D 角色。适用于网格与变形器、头部透视、五官与表情、头发阴影、衣料和袖口物理、腿部重心、裙摆与接缝、VTube Studio 面捕与保留配置更新、几何检查及正常幅度演示。提供实测信号检查、数值练习、跨会话交接和 Live2D 制作用量估算。
+description: 从用户提供的原画、PSD、拆层 PNG、Live2D Cubism 工程或模型运行包制作、接手和修复 Live2D 角色。适用于网格与变形器、头部透视、五官与表情、头发阴影、多套换装、弯肘翻掌与抓取、衣料和袖口物理、腿部重心、裙摆与接缝、VTube Studio 面捕与保留配置更新、几何检查及正常幅度演示。提供实测信号检查、数值练习、跨会话交接和 Live2D 制作用量估算。
 ---
 
 # Live2D 原画拆分与绑定工作流
@@ -44,6 +44,8 @@ description: 从用户提供的原画、PSD、拆层 PNG、Live2D Cubism 工程�
 | 连续抖耳、动作打断和回弹 | [26 独立播放实例与事件表](references/26-replay.md) |
 | 头顶、刘海、投影、项圈、脖子 | [08 发根与颈部](references/08-hair.md) |
 | 头发飘动带偏五官、转头引起裙摆和袖口误动 | [09 分离输入与网格影响](references/09-physics.md)，检查独立驱动、交叉影响、回正和轮廓重复 |
+| 换装显得腰细、上身宽或胯线别扭 | [30 服装比例](references/30-wardrobe.md)，用[截面计划](assets/fit.json)指定躯干标记。对照腰带、侧片与胯部，再看动作中的遮挡 |
+| 换装后手臂比例失真、袖口消失、翻腕跳帧、指尖与布料分离 | [30 换装与手势](references/30-wardrobe.md)，用本套基准测接触，逐侧跟踪并复查整段换装。另有[换装清单](assets/wardrobe.json)与[连续轨迹样例](assets/arm-samples.csv) |
 | 全身、腿部、衣料和服装拆分 | [29 重心和摆幅](references/29-stance.md)，使用 `stance_check.py` 与 [逐帧示例](assets/stance.csv) 核对支撑脚、相对行程和共边 |
 | 起动、回弹、接缝、手臂和饰品 | [09 物理](references/09-physics.md)、[10 轻摆与动作](references/10-limbs.md) |
 | 头身幅度、侧倾反向、新旧版动作对照 | [20 同帧量测与联动视频](references/20-motion.md)，先固定输入、镜头与中性参照 |

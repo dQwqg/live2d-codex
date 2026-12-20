@@ -1,0 +1,9 @@
+sample,test,shoulder.x,shoulder.y,shoulder.opacity,elbow.x,elbow.y,elbow.opacity,wrist.x,wrist.y,wrist.opacity,palm_rest.x,palm_rest.y,palm_rest.opacity,palm_open.x,palm_open.y,palm_open.opacity
+0,reference,0,0,1,0,10,1,0,20,1,0,24,1,0,24,0
+1,csv,0,0,1,0,10,1,0,20,1,0,24,1,0,24,0
+2,csv,1,0,1,1,10,1,2,20,1,2,24,1,2,24,0
+3,csv,2,0,1,2,10,1,4,20,1,4,24,0,4,24,1
+4,csv,3,0,1,3,10,1,6,19.5,1,6,23.5,0,6,23.5,1
+5,csv,2,0,1,2,10,1,4,20,1,4,24,0,4,24,1
+6,csv,1,0,1,1,10,1,2,20,1,2,24,1,2,24,0
+7,csv,0,0,1,0,10,1,0,20,1,0,24,1,0,24,0

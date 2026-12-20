@@ -14,6 +14,110 @@ from usage_estimate import estimate
 
 
 class QuickCheck(unittest.TestCase):
+    def test_fit(self):
+        from copy import deepcopy
+        from fit_check import compare, section, validate
+        from workspace import load
+        plan = load(ROOT/"assets/fit.json")
+        ids = {n for look in plan["looks"] for n in look["layers"]}
+        validate(plan, ids)
+        for k, v in (("levels", {"a": .3, "b": .3}), ("halfWidth", float("nan")),
+                     ("axis", plan["axis"][::-1]), ("parameter", " bad ")):
+            with self.assertRaises(ValueError):
+                validate({**plan, k:v}, ids)
+        for k, v in (("limits", {"waist":[1., .4]}), ("value", 0), ("layers", ["not-a-layer"])):
+            bad = deepcopy(plan)
+            bad["looks"][1][k] = v
+            with self.assertRaises(ValueError):
+                validate(bad, ids)
+        # Outer islands are excluded. A hole on the centreline or a crop fails closed.
+        self.assertEqual(section([1,0,1,1,1,0,1]), ((-1.5, 1.5), ""))
+        self.assertEqual(section([0,1,0,1,0])[1], "open-centre")
+        self.assertEqual(section([0,1,1,1,1])[1], "clipped")
+        self.assertEqual(compare((-2.5, 2.5), (-5., 5.), None), (.5, ""))
+        self.assertEqual(compare((-2.5, 2.5), (-5., 5.), [.8, 1.1]), (.5, "width-ratio"))
+        self.assertEqual(compare(None, (-5., 5.), [.8, 1.1]), (None, "unmeasured"))
+
+    def test_outfit_reference(self):
+        from pose_input import baseline, pose_rows
+        from types import SimpleNamespace
+        model = SimpleNamespace(index={"ParamMode":0, "ParamBend":1}, names=["ParamMode","ParamBend"],
+                                min=[0,-1], max=[3,1])
+        def base(*pairs):
+            return baseline(model, SimpleNamespace(base=pairs))
+        locked = base("ParamMode=2")
+        self.assertEqual(locked, {"ParamMode":2.})
+        for args in [("Bad=1",), ("ParamMode=4",), ("ParamMode=nan",), ("ParamMode",),
+                     ("ParamBend=inf",), ("ParamMode=1","ParamMode=1")]:
+            with self.assertRaises(ValueError):
+                base(*args)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/"test.csv"
+            def run(text):
+                p.write_text(text, encoding="utf8")
+                return list(pose_rows(model,p,locked,continuous=text.startswith('frame,')))
+            self.assertEqual(run("ParamBend\n.9\n")[0][0], {"ParamBend":.9,"ParamMode":2.})
+            self.assertEqual(run("frame,ParamMode,ParamBend\n7,2,.2\n8,2,.6\n")[-1][0]["ParamBend"],.6)
+            for raw in ["ParamMode,ParamBend\n1,.4", "ParamBend,ParamBend\n0,0", "ParamBend\n",
+                        "ParamBend\nnan", "ParamBend\n0,1", "frame,ParamBend\n0,0\n2,1"]:
+                with self.assertRaises(ValueError):
+                    run(raw)
+
+    def test_arm_sequence(self):
+        from arm_motion import inspect, wrap
+        with (ROOT/"assets/arm-samples.csv").open(encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+        def run(r):
+            return inspect(r,60,.7,max_step=.25,max_turn=30,max_return=.03,min_travel=.2)[0]
+        good = run(rows)
+        self.assertEqual(good["failures"],[])
+        self.assertEqual(good["frames"],7)
+        self.assertEqual(len(good["switches"]),2)
+        self.assertEqual(good["peaks"]["handoff"]["value"],0.)
+        self.assertEqual(good["peaks"]["palmRatio"]["value"],1.)
+        self.assertEqual(inspect(rows,30,.65,max_switch=.05)[0]["failures"],[])
+        self.assertEqual(wrap(-358),2.)
+        self.assertEqual(wrap(358),-2.)
+        def changed(i, **fields):
+            return [dict(row, **fields) if j==i else row for j,row in enumerate(rows)]
+        diff = changed(3,**{"palm_open.x":"9"})
+        self.assertEqual(inspect(diff,60,.7,max_switch=.1)[0]["failures"][0][1],"handoff")
+        for i, change, kind in [(4,{"wrist.x":"17"},"step"),(4,{"palm_open.x":"22"},"turn"),
+                                (7,{"wrist.y":"18"},"returnError")]:
+            self.assertIn(kind,[r[1] for r in run(changed(i, **change))["failures"]])
+        for case in [rows[:3],rows[:4]+rows[5:],changed(2,**{"palm_rest.opacity":"0"}),
+                     changed(3,**{"shoulder.x":"nan"}),changed(4,test="boundary")]:
+            with self.assertRaises(ValueError):
+                run(case)
+        still = [dict(rows[1], sample=str(i)) if i else rows[0] for i in range(len(rows))]
+        self.assertIn("travel",[r[1] for r in run(still)["failures"]])
+
+    def test_wardrobe(self):
+        from wardrobe_check import parse, select, evaluate
+        from workspace import load
+        data = load(ROOT/"assets/wardrobe.json")
+        alpha = dict(Coat=1.,Cuff=1.,Skirt=1.,Blouse=0.,Bracelet=0.,RestHand=1.,OpenHand=0.,OldPatch=0.)
+        _, hi, lo, looks, pool = parse(data,set(alpha))
+        self.assertEqual(set(pool),set(alpha))
+        def run(value, **updates):
+            return [x[0] for x in evaluate(select(looks,value),dict(alpha,**updates),hi,lo)]
+        self.assertEqual(run(0), [])
+        self.assertEqual(run(1,Coat=0., Cuff=0., Blouse=1., Bracelet=1.), [])
+        self.assertIsNone(select(looks,.5))
+        self.assertEqual(run(0,RestHand=.3,OpenHand=.2),["handoff"])
+        self.assertEqual(run(0,Skirt=.1),["missing"])
+        self.assertEqual(run(1,Blouse=1., Bracelet=1.),["leak","leak"])
+        self.assertEqual(run(0,OldPatch=.3),["leak"])
+        with self.assertRaises(ValueError):
+            parse(data,set(alpha)-{"Coat"})
+        with self.assertRaises(ValueError):
+            parse(dict(data,on=.01),set(alpha))
+        with self.assertRaises(ValueError):
+            run(0,Coat=float("nan"))
+        data["looks"][1]["value"]=0.
+        with self.assertRaises(ValueError):
+            parse(data,set(alpha))
+
     def test_stance(self):
         from stance_check import inspect
         with (ROOT/'assets/stance.csv').open(encoding='utf-8-sig') as f:

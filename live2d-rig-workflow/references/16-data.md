@@ -114,3 +114,14 @@
 Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。
 
 全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。
+
+## 换装状态与手势工具
+
+| 工具 | 输入 | 输出 |
+| --- | --- | --- |
+| `pose_input.py` | 公用模块，解析可重复的 `--base`、参数表和连续帧号 | 各工具一致的基准与帧数据，拒绝越界和冲突 |
+| `fit_check.py` | 模型、`assets/fit.json` 副本、可选姿势 CSV | widths.csv、summary.json，同一躯干轴上的分段宽度、偏心与相对比例 |
+| `wardrobe_check.py` | 模型、`assets/wardrobe.json` 副本、可选动作表或切换时间线 | opacity.csv、issues.csv、summary.json，另列计划外的网格 |
+| `arm_motion.py` | 连续 samples.csv，或 `assets/arm-samples.csv` 合成数据 | joints.csv、summary.json，逐侧投影、位移、换层时刻、回位和所选门限 |
+
+第 30 章提供完整命令。接缝面积与固定点漂移的单位不同，保持基准、角度和采样时刻一致。

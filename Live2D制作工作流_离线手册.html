@@ -79,7 +79,7 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 
 </style></head>
 <body><aside id="panel">
-<div class="brand"><div class="symbol" aria-hidden="true"></div><div>Live2D 制作工作流<small>V10.2 · 禁止商业使用</small></div><button id="closemenu" aria-label="关闭目录">关闭</button></div>
+<div class="brand"><div class="symbol" aria-hidden="true"></div><div>Live2D 制作工作流<small>V10.3 · 禁止商业使用</small></div><button id="closemenu" aria-label="关闭目录">关闭</button></div>
 <div class="searchbox"><input type="search" id="search" autocomplete="off" aria-label="全文检索" placeholder="搜索五官、接缝、物理…"><small>/</small></div>
 <nav aria-label="章节导航"><div class="navlabel">接手与制作</div>
 <a href="#ch-00"><span>00</span>开工指令与接手流程</a>
@@ -118,8 +118,10 @@ pre code.language-powershell,pre code.language-text{white-space:pre-wrap;overflo
 <div class="navlabel">用量与自检</div>
 <a href="#ch-27"><span>27</span>token 与订阅额度估算</a>
 <a href="#ch-28"><span>28</span>单图限制与交付复查</a>
-<a href="#ch-29"><span>29</span>全身重心与衣料接缝</a></nav><div id="results" class="results" hidden></div>
-<footer><span>30 章 · 禁止商业使用</span><button id="print">打印全册</button></footer>
+<div class="navlabel">全身动作与换装</div>
+<a href="#ch-29"><span>29</span>全身重心与衣料接缝</a>
+<a href="#ch-30"><span>30</span>换装与手势检查</a></nav><div id="results" class="results" hidden></div>
+<footer><span>31 章 · 禁止商业使用</span><button id="print">打印全册</button></footer>
 </aside>
 <div id="shade"></div>
 <div class="wrap">
@@ -547,7 +549,8 @@ node "$S/scripts/atlas.cjs" "./02_ready" "./03_pack"
 </code></pre></div>
 <p>更换 PNG 不会自动更新图集。重新排页也不会自动更新旧 MOC 内的 UV。显示某图块错位时，依次核对原图、透明边、布局、模型纹理页索引、打包后的相对路径。</p>
 <p>曾出现小开口时画面右嘴角只有一列暗像素。保持口型、模型位置和背景不变，分别改变预览采样方式与缩放，再固定其他块，只把口腔连同外边距搬到远离其他高反差图块的空位。若要保持常用 mip 层的像素相位，可尝试以 2 的整数次幂为单位移动，原案例采用 512 的整数倍。验证目标矩形没有覆盖任何已有块、原块与新块包含外缘的像素哈希一致、UV 已重建、其他层没有变动。最后在实际直播窗口复测。保留八像素是这个流程的起点，不是任意缩小倍率下的防串色保证。</p>
-<p>本工作流、脚本和文档禁止商业使用。</p><div class="steps"><a href="#ch-01"><small>← 上一章</small>生图补绘、拆层与还原</a><a style="text-align:right" href="#ch-03"><small>下一章 →</small>构建环境与依赖</a></div></section>
+<p>本工作流、脚本和文档禁止商业使用。</p>
+<p>图集回读时核对页序、摘要、透明边、实心区覆盖和实际像素。源图的最大 Alpha 可能为 254，不能仅凭没有 255 判定整页缺失。保留源图并检查内嵌图集与导出图集的字节，确认轮廓以外区域和运动边界没有半透明残色。</p><div class="steps"><a href="#ch-01"><small>← 上一章</small>生图补绘、拆层与还原</a><a style="text-align:right" href="#ch-03"><small>下一章 →</small>构建环境与依赖</a></div></section>
 <section id="ch-03" data-name="构建环境和工程副本" data-group="接手与制作" class=""><div class="sub"><span class="n">CH. 03</span><span class="divider"></span>接手与制作</div><h1>构建环境和工程副本</h1><div class="localtoc"><i>本章</i><a href="#ch-03-1">先选路径，避免重装能用的环境</a><a href="#ch-03-2">不依赖专用客户端的启动方法</a><a href="#ch-03-4">PowerShell 开工</a><a href="#ch-03-5">缺模块时的独立安装示例</a><a href="#ch-03-6">已有工程先做基准</a><a href="#ch-03-7">失败先定位哪一环</a></div>
 <h2 id="ch-03-1">先选路径，避免重装能用的环境<a aria-label="定位至先选路径，避免重装能用的环境" href="#ch-03-1">#</a></h2>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
@@ -1384,7 +1387,7 @@ python "$S/scripts/contact.py" ./model ./pairs.csv ./area-run --csv ./arm-poses.
 python "$S/scripts/physics_probe.py" ./model ./axes --actual ./preview/actual.csv
 </code></pre></div>
 <ul>
-<li><code>arm_check.py</code> 在中性时将两层实际 Alpha 投到画布，默认从两层都达到 0.72 的相交像素中沿长轴抽三个点。每点分别绑定两层的三角形重心坐标，测量两层相对中性的位移之差。输出 <code>anchors.csv</code>、<code>drift.csv</code> 和每处最差姿势的 <code>summary.json</code>。单位为模型画布像素。第 0 项是额外的中性基准，后面的第 1 项对应输入首行。</li>
+<li><code>arm_check.py</code> 在选定基准上将两层实际 Alpha 投到画布，默认从两层都达到 0.72 的相交像素中沿长轴抽三个点。每点分别绑定两层的三角形重心坐标，测量两层相对该基准的位移之差。输出 <code>anchors.csv</code>、<code>drift.csv</code> 和每处最差姿势的 <code>summary.json</code>。单位为模型画布像素。第 0 项是额外的中性基准，后面的第 1 项对应输入首行。</li>
 <li>若中性重叠不足三个像素，先查层名、透明度和实际接合关系。半透明织物可在检查画面后指定 <code>--threshold</code>。该脚本沿用接触工具的普通混合与单源正向剪贴限制。大幅滑动的独立布层不应当作固定连接。零偏移仅说明采样点一起运动。</li>
 <li><code>contact.py</code> 测重叠面积和相对中性比值。弯腰或转身的整体缩短也会减少投影面积。两项测量必须与渲染联读。前景后方有没有硬直角、重复线、背景色或锯齿，只看接触面积和标记无法判断。</li>
 <li>最后把峰值帧、前后各两帧、回中帧放在相同机位检查，再缩回正常直播尺寸。运行包、编译记录和 QA 要来自相同图集与 MOC。只改了纹理也要重测，MOC 指纹相同不能证明画面相同。</li>
@@ -1417,8 +1420,9 @@ python "$S/scripts/physics_probe.py" ./model ./axes --actual ./preview/actual.cs
 <p>已有工程如同时有呼吸动作文件和 VTS 内置呼吸映射，要确认实际启用了哪一条。入口列出 Idle 并不等于直播软件已将它设为默认待机。重复驱动会让动作强弱异常。最后试动作进行中切表情、开口、回正及中断切换。</p>
 <h2 id="ch-10-10">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-10-10">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p>
-<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p><div class="steps"><a href="#ch-09"><small>← 上一章</small>衣料物理与回弹</a><a style="text-align:right" href="#ch-11"><small>下一章 →</small>验收矩阵与极限测试</a></div></section>
-<section id="ch-11" data-name="验收矩阵、极限组合和缺陷定位" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 11</span><span class="divider"></span>验证与修复</div><h1>验收矩阵、极限组合和缺陷定位</h1><div class="localtoc"><i>本章</i><a href="#ch-11-1">先锁定你真正看到的那一份</a><a href="#ch-11-2">第一轮　文件与基准</a><a href="#ch-11-3">第二轮　几何和应力姿态</a><a href="#ch-11-5">第三轮　同尺度视觉检查</a><a href="#ch-11-6">第四轮　部件覆盖与时间检查</a><a href="#ch-11-8">出具结论</a><a href="#ch-11-9">联合复查</a><a href="#ch-11-10">参考模型与署名</a></div>
+<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p>
+<p>换装件默认隐藏时，在拾取标记前用 <code>--base</code> 选服装。接缝工具把不可见的测试帧留空。若手背换掌心、拇指夹布或手臂随装束变化，按第 30 章再测交接、实际遮挡和变形。</p><div class="steps"><a href="#ch-09"><small>← 上一章</small>衣料物理与回弹</a><a style="text-align:right" href="#ch-11"><small>下一章 →</small>验收矩阵与极限测试</a></div></section>
+<section id="ch-11" data-name="验收矩阵、极限组合和缺陷定位" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 11</span><span class="divider"></span>验证与修复</div><h1>验收矩阵、极限组合和缺陷定位</h1><div class="localtoc"><i>本章</i><a href="#ch-11-1">先锁定你真正看到的那一份</a><a href="#ch-11-2">第一轮　文件与基准</a><a href="#ch-11-3">第二轮　几何和应力姿态</a><a href="#ch-11-5">第三轮　同尺度视觉检查</a><a href="#ch-11-6">第四轮　部件覆盖与时间检查</a><a href="#ch-11-8">出具结论</a><a href="#ch-11-9">联合复查</a><a href="#ch-11-10">参考模型与署名</a><a href="#ch-11-11">多套服装与连续采样</a></div>
 <p>按第 28 章用 readiness.py 分别列出预览、可编辑与实机的证据缺口，独立记录视觉判断。</p>
 <h2 id="ch-11-1">先锁定你真正看到的那一份<a aria-label="定位至先锁定你真正看到的那一份" href="#ch-11-1">#</a></h2>
 <p>记录运行入口的全名、MOC 的 SHA-256、图集页和物理文件指纹、当前物理强度、是否镜像、模型缩放、镜头位移、追踪开关、灯光、表情和动作。只比较文件夹名称很容易看错版本。发现实际画面跟导出结果不同，先核对软件选中的入口与重新加载时间。</p>
@@ -1584,7 +1588,10 @@ python "$S/scripts/contact.py" ./05_build_002/Character ./my-pairs.csv ./06_over
 <p>单张原画的补绘、眼下差异、微张嘴、197 个头部姿态与 64 组反向随动组合见第 18 章。将表情稳定值、淡入淡出、实际按键与真人跟踪分开记录。</p>
 <h2 id="ch-11-10">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-11-10">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p>
-<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p><div class="steps"><a href="#ch-10"><small>← 上一章</small>手臂拆分与接缝检查</a><a style="text-align:right" href="#ch-12"><small>下一章 →</small>VTube Studio 设置</a></div></section>
+<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p>
+<h2 id="ch-11-11">多套服装与连续采样<a aria-label="定位至多套服装与连续采样" href="#ch-11-11">#</a></h2>
+<p>第 30 章分别检查服装可见性、接缝、关节轨迹和实际画面。使用逐帧输入时可加 <code>--continuous</code> 校验 <code>frame</code>。单姿势、各轴端点和随机压力样本只能用于几何测试。选择 <code>--base</code> 后基准和后续姿势都会固定这些值。仅测某一套时须保留其他套未测的记录。</p>
+<p>换装腰身失真时，用第 30 章的 <code>fit_check.py</code> 对齐同一躯干轴，比较肋下、自然腰、腰封和上胯。再核对重叠区切线、底布与金属件比例。</p><div class="steps"><a href="#ch-10"><small>← 上一章</small>手臂拆分与接缝检查</a><a style="text-align:right" href="#ch-12"><small>下一章 →</small>VTube Studio 设置</a></div></section>
 <section id="ch-12" data-name="VTube Studio 面捕、热键和保留设置更新" data-group="验证与修复" class=""><div class="sub"><span class="n">CH. 12</span><span class="divider"></span>验证与修复</div><h1>VTube Studio 面捕、热键和保留设置更新</h1><div class="localtoc"><i>本章</i><a href="#ch-12-1">分开处理新角色和现有用户模型</a><a href="#ch-12-3">先记录，再标定</a><a href="#ch-12-5">眨眼后只睁一半，如何分清模型和面捕问题</a><a href="#ch-12-9">表情、动作和热键</a><a href="#ch-12-10">单独试装与更新顺序</a><a href="#ch-12-11">实机观察表</a></div>
 <p>第 28 章把宿主加载、真人跟踪与重载复测分为三项。只测 SDK 时三项均保留未测。</p>
 <h2 id="ch-12-1">分开处理新角色和现有用户模型<a aria-label="定位至分开处理新角色和现有用户模型" href="#ch-12-1">#</a></h2>
@@ -2264,7 +2271,7 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 </ul>
 <h2 id="ch-15-12">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-15-12">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p><div class="steps"><a href="#ch-14"><small>← 上一章</small>常见故障定位</a><a style="text-align:right" href="#ch-16"><small>下一章 →</small>数值、工具与表格</a></div></section>
-<section id="ch-16" data-name="实测规模、工具索引和表格用法" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 16</span><span class="divider"></span>交接与实操</div><h1>实测规模、工具索引和表格用法</h1><div class="localtoc"><i>本章</i><a href="#ch-16-1">怎样看原工程的数值</a><a href="#ch-16-3">本套通用工具单独做过哪些验证</a><a href="#ch-16-4">工具调用索引</a><a href="#ch-16-5">空白模板和独立练习</a><a href="#ch-16-6">参考模型与署名</a></div>
+<section id="ch-16" data-name="实测规模、工具索引和表格用法" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 16</span><span class="divider"></span>交接与实操</div><h1>实测规模、工具索引和表格用法</h1><div class="localtoc"><i>本章</i><a href="#ch-16-1">怎样看原工程的数值</a><a href="#ch-16-3">本套通用工具单独做过哪些验证</a><a href="#ch-16-4">工具调用索引</a><a href="#ch-16-5">空白模板和独立练习</a><a href="#ch-16-6">参考模型与署名</a><a href="#ch-16-7">换装状态与手势工具</a></div>
 <h2 id="ch-16-1">怎样看原工程的数值<a aria-label="定位至怎样看原工程的数值" href="#ch-16-1">#</a></h2>
 <p>下面仅记录统计口径和制作方法。数字来自一次完成工程的本机复建与检查，用来说明规模和验证深度。交付的通用工具独立编写，未附任何原工程内容。新会话要用当前角色实际测得的参数与工作量，不能把下面的行数当成必须达到的指标。</p>
 <div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
@@ -2662,7 +2669,40 @@ python "$S/scripts/preview.py" $Model ./06_movie --csv ./06_curve/preview.csv --
 <p>带脚本的 CSV 用 UTF-8，允许 BOM。数值列使用小数点，字段含逗号或换行时按 CSV 规范加双引号。人工记录表可在常用表格工具打开，保留 ID 的大小写和文件扩展名。直接用于程序的输入表再次导出后，先检查列序、引号、数字精度和文件编码。</p>
 <h2 id="ch-16-6">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-16-6">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p>
-<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p><div class="steps"><a href="#ch-15"><small>← 上一章</small>发布和会话交接</a><a style="text-align:right" href="#ch-17"><small>下一章 →</small>单部件端到端练习</a></div></section>
+<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p>
+<h2 id="ch-16-7">换装状态与手势工具<a aria-label="定位至换装状态与手势工具" href="#ch-16-7">#</a></h2>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pose_input.py</code></td>
+<td>公用模块，解析可重复的 <code>--base</code>、参数表和连续帧号</td>
+<td>各工具一致的基准与帧数据，拒绝越界和冲突</td>
+</tr>
+<tr>
+<td><code>fit_check.py</code></td>
+<td>模型、<code>assets/fit.json</code> 副本、可选姿势 CSV</td>
+<td>widths.csv、summary.json，同一躯干轴上的分段宽度、偏心与相对比例</td>
+</tr>
+<tr>
+<td><code>wardrobe_check.py</code></td>
+<td>模型、<code>assets/wardrobe.json</code> 副本、可选动作表或切换时间线</td>
+<td>opacity.csv、issues.csv、summary.json，另列计划外的网格</td>
+</tr>
+<tr>
+<td><code>arm_motion.py</code></td>
+<td>连续 samples.csv，或 <code>assets/arm-samples.csv</code> 合成数据</td>
+<td>joints.csv、summary.json，逐侧投影、位移、换层时刻、回位和所选门限</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 30 章提供完整命令。接缝面积与固定点漂移的单位不同，保持基准、角度和采样时刻一致。</p><div class="steps"><a href="#ch-15"><small>← 上一章</small>发布和会话交接</a><a style="text-align:right" href="#ch-17"><small>下一章 →</small>单部件端到端练习</a></div></section>
 <section id="ch-17" data-name="从一个自备部件跑通全流程" data-group="交接与实操" class=""><div class="sub"><span class="n">CH. 17</span><span class="divider"></span>交接与实操</div><h1>从一个自备部件跑通全流程</h1><div class="localtoc"><i>本章</i><a href="#ch-17-1">准备一个隔离工作区</a><a href="#ch-17-3">第二版加入物理和一项表情</a><a href="#ch-17-5">将练习方法迁移到正式工程</a></div>
 <p>这是一节可重复的小实验。目标是在开始复杂角色前，用读者自己的一件透明小挂件，验证 PNG、图集、绑定、MOC、CMO、原生物理、表情、时间曲线、逐帧渲染和 Core 回读能够衔接。练习不含任何图片，也不需要此前某个角色的文件。不要把练习产物放入直播模型目录。</p>
 <h2 id="ch-17-1">准备一个隔离工作区<a aria-label="定位至准备一个隔离工作区" href="#ch-17-1">#</a></h2>
@@ -2992,7 +3032,8 @@ python "$S/scripts/motion_compare.py" "$A" "$B" "./points.csv" "./track/preview.
 <p>frames.csv 保存逐帧相对中性变化，spans.csv 记录每段最大值减最小值、倍率和最大差异帧，summary.json 记录中性坐标、输入指纹和测量边界。默认基准不超过 0.5 像素或 0.1 度时不算倍率，可调 <code>--floor-px</code> 和 <code>--floor-deg</code>。负相关只提示复看。网格透明、遮挡或透视变化时必须看实际画面。</p>
 <h2 id="ch-20-5">参考模型与署名<a aria-label="定位至参考模型与署名" href="#ch-20-5">#</a></h2>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。 参阅第 22、23 章。用当前角色的标记和同帧报告执行 reference_review.py。判断反向前回看连续区间，区分颈部自身和可见间距。只交接获准的汇总。</p>
-<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p><div class="steps"><a href="#ch-19"><small>← 上一章</small>转头、颈长与闭眼</a><a style="text-align:right" href="#ch-21"><small>下一章 →</small>接缝、重影与换版复验</a></div></section>
+<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p>
+<p>动作节奏变过时保留两份对照。先以同一输入核对几何，再播放各自的实际片段。腕点随肩平移和手型交接的区别见第 30 章。</p><div class="steps"><a href="#ch-19"><small>← 上一章</small>转头、颈长与闭眼</a><a style="text-align:right" href="#ch-21"><small>下一章 →</small>接缝、重影与换版复验</a></div></section>
 <section id="ch-21" data-name="定位接缝重影，换版后复验" data-group="版本对照" class=""><div class="sub"><span class="n">CH. 21</span><span class="divider"></span>版本对照</div><h1>定位接缝重影，换版后复验</h1><div class="localtoc"><i>本章</i><a href="#ch-21-1">头发旁边跟着走的一小段肩线</a><a href="#ch-21-2">换版前后各做一次只读检查</a><a href="#ch-21-3">参考模型与署名</a></div>
 <h2 id="ch-21-1">头发旁边跟着走的一小段肩线<a aria-label="定位至头发旁边跟着走的一小段肩线" href="#ch-21-1">#</a></h2>
 <p>静止时两份相同轮廓可能恰好重合。固定镜头，依次单动头、肩与发尾，暂停在方向反转前后。分别隐藏发片和衣料，检查每个图层完整矩形里的小块。先查重复取图，再看根部绑定、遮罩、绘制顺序、图集边距和物理。缺失的皮肤、衣料或投影优先用获准的参考图生图工具单独补齐，回看原图再装回。不要用模糊或拉伸补缝。</p>
@@ -3379,8 +3420,9 @@ python "$S/scripts/readiness.py" ./project/limits.json ./project ./delivery-revi
 </code></pre></div>
 <p>可选 preview、editable、live、full。后面三种分别增加编辑器、实机或两者的证据要求。涉及编辑工程时提供本次同一模型的源层复排报告。返回码 0 表示所选范围记录齐备，1 表示存在差异或缺项，2 表示输入错误或所需工具无法执行。单张图的可见范围、未补齐的部分及未测环境必须随交付说明，不以降低目标来隐藏未完成的工作。</p>
 <p>Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。</p>
-<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p><div class="steps"><a href="#ch-27"><small>← 上一章</small>token 与订阅额度估算</a><a style="text-align:right" href="#ch-29"><small>下一章 →</small>全身重心与衣料接缝</a></div></section>
-<section id="ch-29" data-name="全身重心、衣料拆分与摆幅验收" data-group="用量与自检" class=""><div class="sub"><span class="n">CH. 29</span><span class="divider"></span>用量与自检</div><h1>全身重心、衣料拆分与摆幅验收</h1><div class="localtoc"><i>本章</i><a href="#ch-29-1">一　先分清驱动和变形</a><a href="#ch-29-2">二　先拆运动边界，再定布料幅度</a><a href="#ch-29-3">三　逐帧量化</a><a href="#ch-29-4">四　最后一轮</a></div>
+<p>全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。</p>
+<p>涉及多套衣服或替换手型时，单一首帧不足以验收。按第 30 章逐套核对接触基准、层显隐和连续动作。</p><div class="steps"><a href="#ch-27"><small>← 上一章</small>token 与订阅额度估算</a><a style="text-align:right" href="#ch-29"><small>下一章 →</small>全身重心与衣料接缝</a></div></section>
+<section id="ch-29" data-name="全身重心、衣料拆分与摆幅验收" data-group="全身动作与换装" class=""><div class="sub"><span class="n">CH. 29</span><span class="divider"></span>全身动作与换装</div><h1>全身重心、衣料拆分与摆幅验收</h1><div class="localtoc"><i>本章</i><a href="#ch-29-1">一　先分清驱动和变形</a><a href="#ch-29-2">二　先拆运动边界，再定布料幅度</a><a href="#ch-29-3">三　逐帧量化</a><a href="#ch-29-4">四　最后一轮</a></div>
 <p>用户说身体僵、袖子和裙子摆得小、衣服穿帮时，先复现日常动作。用同一版原画、同一机位和同一输入保存旧版。确认实际在用的模型和参数映射，记录文件摘要。不要根据模型名猜版本。</p>
 <h2 id="ch-29-1">一　先分清驱动和变形<a aria-label="定位至一　先分清驱动和变形" href="#ch-29-1">#</a></h2>
 <p>先取中性、缓慢左右、正常点头、急停反向、左右挥手、行礼和收步。记录宿主输入、映射后参数、物理输出和模型上落点。重放时固定帧率、物理预热和随机种子。用原始输入驱动两版，物理输出各自计算。直接重放最终参数只检验形变。模拟信号、实机加载、真人跟踪分列。</p>
@@ -3440,8 +3482,220 @@ python scripts/stance_check.py after.csv --before before.csv --drift 0.1 --gap 0
 </code></pre></div>
 <p>这些容差只用于合成示例。实际从中性覆盖、采样误差和目标显示尺寸定门槛，开测前记录。脚本返回 0 表示候选给定量测在容差内，1 表示候选越界，2 表示输入错误。extremes 给出最差值和帧号。rangeX 取峰峰值，armL、armR 已减胸口，hem 已减腰部。changeX 用候选减基准，未测脚见 untested。比较前后会核对帧号和支撑标注，仍需人工确认输入源、单位、视角、相位和标记身份一致。摆幅增加不代表视觉合格。</p>
 <h2 id="ch-29-4">四　最后一轮<a aria-label="定位至四　最后一轮" href="#ch-29-4">#</a></h2>
-<p>检查每个轴端点、两轴叠加、随机组合、实际动作的开始和结束，以及中途切换、连续触发、反向和回中。扫描控制点越界、网格翻折、遮罩交集、袜鞋交界和挂链端点。回看最差帧前后至少一个回摆周期，深浅底、近景和直播尺寸各查一遍。保留失败案例和修正后的复测。输出前核对模型、物理、动作、纹理、可编辑工程和报告的版本。重新打开工程检查资源及物理，注明是否经编辑器另存重导。交接时把验证工具和匿名练习与角色素材分开。</p><div class="steps"><a href="#ch-28"><small>← 上一章</small>单图限制与交付复查</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
-<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label><label><input type="checkbox">中性颈长与抬头增量及颈宽</label><label><input type="checkbox">头发与颈根分层及下巴投影</label><label><input type="checkbox">转面眼宽与临近闭眼遮挡</label><label><input type="checkbox">安装身份与原设置指纹复查</label><label><input type="checkbox">头发物理与脸眼隔离及发根稳定</label><label><input type="checkbox">裙摆与袖口附件独立及反向接缝</label><label><input type="checkbox">单图底脸先生成后装五官及闭眼复验</label><label><input type="checkbox">遮挡区生图候选与原画对位记录</label><label><input type="checkbox">左右臂单动与配件隔离</label><label><input type="checkbox">肩肘袖腕双层标记及反向画面检查</label><label><input type="checkbox">同输入对比头身幅度和最大差异帧</label><label><input type="checkbox">离散碎片与跨层重影复查</label><label><input type="checkbox">实装入口与保护文件指纹复验</label><label><input type="checkbox">头肩连续反向与回中过零逐帧复查</label><label><input type="checkbox">参考署名及禁止商业使用声明核对</label><label><input type="checkbox">配件支点碎发接触影及半开遮挡</label><label><input type="checkbox">关闭配件后逐帧对照与原图集复核</label><label><input type="checkbox">连续触发两次实际峰值及回中</label><label><input type="checkbox">实测表连续性与关闭值逐帧验证</label><label><input type="checkbox">动作方向与响应达标时间及尾段偏差</label><label><input type="checkbox">个人未引用附件与候选路径冲突复验</label><label><input type="checkbox">工作流自检及按范围选读与私密数据分离</label><label><input type="checkbox">原始中性倾角与转头可用范围</label><label><input type="checkbox">握持接触与松手关键姿态</label><label><input type="checkbox">原生脸宽和深浅底的半闭眼及袖口</label><label><input type="checkbox">失败补图和未覆盖的姿态</label><label><input type="checkbox">独立分层锁定复排及源画提示</label><label><input type="checkbox">编辑器另存重载及重导</label><label><input type="checkbox">宿主加载真人追踪和重载分别留证</label><label><input type="checkbox">同输入躯干腕部和裙边相对行程</label><label><input type="checkbox">承重脚落点及换脚缓冲</label><label><input type="checkbox">衣物共边和遮罩覆盖分项测量</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
+<p>检查每个轴端点、两轴叠加、随机组合、实际动作的开始和结束，以及中途切换、连续触发、反向和回中。扫描控制点越界、网格翻折、遮罩交集、袜鞋交界和挂链端点。回看最差帧前后至少一个回摆周期，深浅底、近景和直播尺寸各查一遍。保留失败案例和修正后的复测。输出前核对模型、物理、动作、纹理、可编辑工程和报告的版本。重新打开工程检查资源及物理，注明是否经编辑器另存重导。交接时把验证工具和匿名练习与角色素材分开。</p>
+<p>各套共用手臂时，将袖口独立于腕轴测量。先选实际服装状态，复核手背、握持和翻掌的交接，再逐套重放同一输入和实际换装轨迹。命令与合成练习见第 30 章。</p>
+<p>换装腰身失真时，用第 30 章的 <code>fit_check.py</code> 对齐同一躯干轴，比较肋下、自然腰、腰封和上胯。再核对重叠区切线、底布与金属件比例。</p><div class="steps"><a href="#ch-28"><small>← 上一章</small>单图限制与交付复查</a><a style="text-align:right" href="#ch-30"><small>下一章 →</small>换装与手势检查</a></div></section>
+<section id="ch-30" data-name="换装比例、手臂、翻腕与抓取" data-group="全身动作与换装" class=""><div class="sub"><span class="n">CH. 30</span><span class="divider"></span>全身动作与换装</div><h1>换装比例、手臂、翻腕与抓取</h1><div class="localtoc"><i>本章</i><a href="#ch-30-1">一　先做能复现的对照</a><a href="#ch-30-2">二　先选服装，再建立接缝标记</a><a href="#ch-30-3">三　检查漏层、旧衣残留和动作中换装</a><a href="#ch-30-4">四　跟踪肘、腕和手型交接</a><a href="#ch-30-5">五　从症状追到应该改的部位</a><a href="#ch-30-6">六　换装后腰线不自然时，先分开比较比例与接缝</a></div>
+<p>换装后觉得整个身形不对，先读本章第六节。同一套外套遮住了肩根和腕口，换成短袖时原先的留白就可能露出来。先在相同镜头确认哪一套、哪只手、哪一帧出错。把肩到肘、肘到腕、腕到掌的变化分开看。只检查静止图和最大抬手，会漏掉手掌朝向镜头的短暂阶段。</p>
+<h2 id="ch-30-1">一　先做能复现的对照<a aria-label="定位至一　先做能复现的对照" href="#ch-30-1">#</a></h2>
+<ol>
+<li>在副本记录本轮获准的基准模型、贴图和动作文件摘要。保留旧版。在画面里标清角色左右和观众左右，以文件内 ID 为准。</li>
+<li>逐套列出共用身体、专用袖片、饰物、袖口、腕底、每种手型、衣摆前片与后片。逐层关闭，在明暗两底看旧手、旧袖、指缝、残色。肩膀、腕饰下方、衣料背面以及握住后才出现的手指，应有完整的遮挡底图。</li>
+<li>缺口先看现有原画。缺失的放松手、半握手、掌心或袖底用获准的参考图生图工具补绘。输入同一只手的线色、指节、袖口和斜向光照，固定腕部中心与可见宽度。检查五指、拇指侧、指蹼、甲面、边缘透明度及真实遮挡。不要靠拉长掌背或涂一块肤色替代翻掌。没有生成工具时记录可用姿态和缺件，继续测试已有范围。</li>
+<li>在同一坐标系标出肩峰、肘中心、腕中心和掌骨处的同一点。袖口饰物与真正的腕中心分别标。换手型时先在两张图上指认同一个点，必要时把退场和进场的两层同时摆在同一姿势复核。镜像后复核拇指侧、纹理方向、蒙版和三角形绕序。</li>
+<li>先锁定服装，分开播放单侧、对侧、双侧、摆身、收褶、松手、反向和打断。再做动作中换装与连续两次同一动作。保留实际帧率、起始帧、正反方向。单个动作的连续采样表不能拼入另一段。</li>
+<li>同输入比较用于定位绑定变化。动作曲线也改了时，另跑各版本自己的真实播放。两次结果都要保留，避免把修改节奏造成的变化算到网格上。</li>
+</ol>
+<h2 id="ch-30-2">二　先选服装，再建立接缝标记<a aria-label="定位至二　先选服装，再建立接缝标记" href="#ch-30-2">#</a></h2>
+<p><code>arm_check.py</code> 会在相交的两个网格上确定标记。若只把服装号写进动作表，选择动作前的默认图层可能仍是隐藏的。用 <code>--base</code> 固定服装，让工具在挑点之前就显示该套服装。对于握住后才应接触的衣料，也可另建保持接触的姿势表。</p>
+<p>下例在外部工程目录运行。按第 03 章准备 Core、Python 依赖与路径，变量 <code>$S</code> 指向技能目录。输出目录须为新路径。图层及参数名均为示例，先替换成本轮实际 ID。</p>
+<div class="codebox"><div class="codehead">CSV<button>复制内容</button></div><pre><code class="language-csv">pair,a,b
+elbow,UpperSleeve,ForeSleeve
+cuff,ForeSleeve,Cuff
+</code></pre></div>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/arm_check.py" ./model ./pairs.csv ./joint-a --csv ./wave.csv --base ParamLook=1
+python "$S/scripts/contact.py" ./model ./pairs.csv ./contact-a --csv ./wave.csv --base ParamLook=1 --scale 1 --samples 2
+</code></pre></div>
+<ul>
+<li>第 0 项为指定基准，第 1 项起对应 CSV 数据行。允许多次给出不同的 <code>--base</code>。若输入已有同名列，整列必须和基准一致。不要用这种方法重放会改变服装的时间线。</li>
+<li>两个工具的阈值用途不同。接缝标记寻找两层足够实的交集，面积工具统计达到其阈值的采样点。写清阈值、图纸倍率和采样倍率。标记位移按原文档像素计。面积除以 <code>scale</code> 的平方后才是所选设计单位的平方。</li>
+<li>基准面积为零时，报告中的比值为空、<code>comparable</code> 为假。先排查隐藏层、透明孔、配对和选择值。原本分离的指尖与布料可比较进入接触后的绝对面积、退出时刻和实画，不能把未定义的比值算成成功。</li>
+<li><code>arm_check.py</code> 将任一图层透明度低于阈值的采样列为空值，另列 <code>inactive</code>。所有测试帧都不可测会报错。它只跟踪三处重心标记，无法单独证明蒙版外无缝隙。用 <code>contact.py</code> 复核当帧的纹理覆盖，再看实际渲染。</li>
+</ul>
+<h2 id="ch-30-3">三　检查漏层、旧衣残留和动作中换装<a aria-label="定位至三　检查漏层、旧衣残留和动作中换装" href="#ch-30-3">#</a></h2>
+<p>复制 <code>assets/wardrobe.json</code> 到项目目录，列出选择参数、展示阈值 <code>on</code>、隐藏阈值 <code>off</code> 和各套造型。阈值根据材料和预期透明度选取。样例不包含角色，可用于理解字段。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填法与判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name、value</td>
+<td>可读名称和单一选择参数的实际数值。名称和值各自唯一</td>
+</tr>
+<tr>
+<td>show</td>
+<td>始终可见的网格，每个都应达到 on。共用件需在每套使用它的造型中填入</td>
+</tr>
+<tr>
+<td>hide</td>
+<td>应关闭的残片，也可以列出在任何造型都不应出现的旧件</td>
+</tr>
+<tr>
+<td>any</td>
+<td>一组可互换的手型或袖口中，至少一层达到 on。单一造型内每层只归一组</td>
+</tr>
+<tr>
+<td>监测范围</td>
+<td>上述各套清单的并集。某套未列为 show 或 any 的已知件应低于或等于 off。并集之外的 ID 单列在 outsidePlan</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/wardrobe_check.py" ./model ./wardrobe.json ./rest
+python "$S/scripts/wardrobe_check.py" ./model ./wardrobe.json ./matrix --csv ./poses-without-look.csv
+python "$S/scripts/wardrobe_check.py" ./model ./wardrobe.json ./switch --timeline ./measured.csv
+</code></pre></div>
+<p>第一条只查各套基准。第二条把去掉选择列的同一组姿势分别施加到每一套，并加上各自基准。第三条按原顺序重放连续的 <code>frame</code> 列和实际选择列，包含切换前后、恢复默认、重复触发和中断。用第 26 章的方法核实动作是否真正起动。手动写入控制值只能说明该姿态可复现。</p>
+<p>查看 <code>opacity.csv</code> 和 <code>issues.csv</code>。缺层记作 <code>missing</code>，旧件残留记作 <code>leak</code>，替换组短暂全淡记作 <code>handoff</code>。没有测到的服装与无法归类的选择值均会报出。故意渐变的换装需要另定过渡区间并检查混合画面。两个状态共存、组合参数选衣、部件染色及深度顺序不能用这个单参数工具证明。主动校对 <code>outsidePlan</code>，不能用两三个 ID 代替整套换装。</p>
+<h2 id="ch-30-4">四　跟踪肘、腕和手型交接<a aria-label="定位至四　跟踪肘、腕和手型交接" href="#ch-30-4">#</a></h2>
+<p>可先做无需模型的标准库练习。外部目录执行下面的命令。合成样本有一行基准、七帧动作和两次换层。只把这组数值用作自检。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/arm_motion.py" "$S/assets/arm-samples.csv" ./trial --fps 60 --visible 0.7 --max-step 0.25 --max-turn 30 --max-return 0.03 --min-travel 0.2 --max-switch 0.05
+</code></pre></div>
+<p>实际项目复制 <code>assets/anchors.csv</code>，按第 11 章用网格内的三角形序号和三个重心权重建立标记。用前缀区分两侧，例如 <code>l_shoulder</code>、<code>l_elbow</code>、<code>l_wrist</code>，以及 <code>l_palm_rest</code>、<code>l_palm_roll</code>、<code>l_palm_open</code>。也可以不用前缀。只在同一部位真正更换网格时增加后缀，避免选到不相关的关节。每个锚点须落在对应解剖位置，而非包围盒中心。</p>
+<div class="codebox"><div class="codehead">POWERSHELL<button>复制代码</button></div><pre><code class="language-powershell">python "$S/scripts/stress.py" ./model ./track --base ParamLook=1 --csv ./wave.csv --continuous --anchors ./anchors.csv
+python "$S/scripts/arm_motion.py" ./track/samples.csv ./left --prefix l_ --visible 0.65 --fps 60
+python "$S/scripts/arm_motion.py" ./track/samples.csv ./right --prefix r_ --visible 0.65 --fps 60
+</code></pre></div>
+<p><code>--continuous</code> 检查源表中非负整数 <code>frame</code> 列是否连续。任意姿势扫描不加这个选项。帧率取实际输入的定帧频率，变帧率素材应先在可靠的时间轴上取样。保留几何报告和原表。相邻的 <code>stress.json</code> 有采样摘要时会核对哈希和行数。</p>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报告项</th>
+<th>可选门限</th>
+<th>如何看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>step</td>
+<td>--max-step</td>
+<td>减去肩点平移后，肘、腕、掌三点中最大的相邻帧移动量，除以基准上臂长。先统一帧率与采样时刻</td>
+</tr>
+<tr>
+<td>turn</td>
+<td>--max-turn</td>
+<td>腕到掌相对前臂的二维角度，取相邻帧最短角差的绝对值，单位为度</td>
+</tr>
+<tr>
+<td>handoff</td>
+<td>--max-switch</td>
+<td>切换帧新旧标记在同输入的距离除以基准上臂长。若指定门限却无切换，会报未观察到。隐藏网格可能刻意收起</td>
+</tr>
+<tr>
+<td>upperError、forearmRatio、palmRatio</td>
+<td>--max-upper-error、--min-forearm、--min-palm</td>
+<td>上臂投影相对基准的绝对变化，以及前臂、腕至掌投影相对各自基准的最小比例</td>
+</tr>
+<tr>
+<td>travel</td>
+<td>--min-travel</td>
+<td>腕相对肩的首帧到最远点距离，除以基准上臂长。用来发现动作未触发或未传到这一侧</td>
+</tr>
+<tr>
+<td>returnError</td>
+<td>--max-return</td>
+<td>末帧相对基准姿势的最大归一化位置偏差。只在明确要求回位且已经留出收尾时长时使用</td>
+</tr>
+</tbody>
+</table></div>
+<p>工具逐组选择透明度最高的标记，平手时按名称排序，多层达到阈值的帧会单列。关节重合或标记全隐藏时不输出虚假的角度。看 <code>joints.csv</code>，先对准换层前后和最低投影比的帧。若掌心朝向镜头，腕掌投影很短，或旧点标在指根而新点标在掌心，角度可能跳变。先验证同一位置、退场层是否停放到画外，再看轮廓、腕带方向和视频。不要仅凭数字直接旋转手腕。</p>
+<p>未给动作门限时只出测量结果。给了门限时，退出状态只覆盖所选指标。由目标动作决定容差，保存旧值、修订值及误差。某项失败时先留证据，修正后用原输入、原尺度和原门限重跑，不以改宽门限代替修复。</p>
+<h2 id="ch-30-5">五　从症状追到应该改的部位<a aria-label="定位至五　从症状追到应该改的部位" href="#ch-30-5">#</a></h2>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>先查</th>
+<th>对应修法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静止时手腕粗细或位置不同</td>
+<td>肩峰、腕中心、袖口内径和共用手掌的缩放</td>
+<td>对齐本套袖口轴心，腕底只在遮住的部分收窄，避免把指尖同时缩短</td>
+</tr>
+<tr>
+<td>手肘有角、凸包或横缝</td>
+<td>内弯压缩、外弧切线与关节两层的纹理</td>
+<td>小角度共用弧线，大角度允许前臂遮住上臂，单独检查内外侧</td>
+</tr>
+<tr>
+<td>翻掌时透明、指头突然增多</td>
+<td>换层顺序和透明度曲线，再看指根到指尖轨迹</td>
+<td>对齐两张手型的轮廓，先弯曲再翻掌，逐指松开。延长淡化可能产生双影</td>
+</tr>
+<tr>
+<td>指尖掐断、像手掌整个藏到衣料里</td>
+<td>拇指、食指接触面、其余三指与前后衣片</td>
+<td>只让实际被遮住的指腹进入后层。切线沿指缝或指节皱褶，前后边共用顶点轨迹</td>
+</tr>
+<tr>
+<td>袖子随身体摆动时拖长或穿裙</td>
+<td>身体位移是否被重复施加，腕、袖边、衣料是否用了不同的父级</td>
+<td>先关物理检查绑定。再恢复惯性，比较同侧、对侧、停下后的摆动与回位</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后看正常直播尺寸、逐帧放大、快速反向和极限叠加。封装前检查全部图集引用、动作与表情、可编辑工程回读、压缩包解压后加载。抗锯齿和生成素材可能没有通道值 255。先比较原文件与内嵌文件、透明背景、实心覆盖及边缘画面，保留原始透明度。发现半透明污染时回到补图或图集环节。写明已测的姿势、发现过的失败、仍待真人面捕复核的项目。只把通用说明与匿名样本放入工作流。</p>
+<h2 id="ch-30-6">六　换装后腰线不自然时，先分开比较比例与接缝<a aria-label="定位至六　换装后腰线不自然时，先分开比较比例与接缝" href="#ch-30-6">#</a></h2>
+<p>先把原装与各套衣服排在一张同输入、同取景的图上。看正面、左右重心、侧倾加抬手、弯腰和衣料收放。量肋弓下缘、自然腰、腰带上下沿和上胯。把手、袖子、后发、蝴蝶结与宽松外套的外轮廓排除在躯干测量之外。外套遮住腰时，用同位置的打底衣和腰带作基准。衣料厚度不同，允许合乎设计的松量。</p>
+<h3 id="ch-30-7">建立可复测的截面<a aria-label="定位至建立可复测的截面" href="#ch-30-7">#</a></h3>
+<p>复制 <code>assets/fit.json</code> 到私有工程，修改里面的示例数值与名称。需要与 <code>contact.py</code> 相同的运行条件。在安装目录运行以下命令，结果目录应为新目录。</p>
+<div class="codebox"><div class="codehead">TEXT<button>复制内容</button></div><pre><code class="language-text">python scripts/fit_check.py MODEL fit-private.json fit-rest --scale 2
+python scripts/fit_check.py MODEL fit-private.json fit-pose --csv poses.csv --scale 2
+</code></pre></div>
+<ol>
+<li><code>parameter</code> 选择一条数值型服装参数。第一套为参考。每套的 <code>layers</code> 写需要连成躯干的网格 ID。分开的衣身、腰封和裙片分别填入。服装隐显是否正确先用 <code>wardrobe_check.py</code> 检查。</li>
+<li><code>axis</code> 取第一套衣身上两个稳定的点，按上、下顺序填图层 ID 和文档坐标。原点为画布左上，沿右、下为正。坐标源于选定基准姿势。先确认点都落在实际衣料之内，避开摆动装饰、透明区、遮罩边界和腰带扣。定位只查网格三角形和网格透明度，不能判断标记是否具有解剖意义。</li>
+<li><code>levels</code> 使用两点间的相对位置，0 为上端，1 为下端。先在腰封两侧各取一排，需要追查缺口时再加密。 <code>halfWidth</code> 按文档像素给出每侧搜索半宽，左右都要留有可见的空白。</li>
+<li><code>--csv</code> 提供各套共用的原始参数，去掉换装列。可用 <code>--base 参数名=值</code> 固定姿势。第 0 组是基准，每个姿势都重新从参考衣的网格上跟踪两个标记。所有衣服共用该姿势的纵轴，沿垂线量宽。避免把侧倾引起的屏幕截线变化算成腰围变化。大幅透视或躯干弯曲时应分段另测。</li>
+<li><code>--threshold</code> 默认 0.5。每次横向采样间距为 <code>scale / samples</code> 文档像素。先粗查，再将间距减半重测异常点，保留同一套门限。纹理边缘、单个像素和斜率都可能影响结果。只支持 RGBA 图集、普通混合和脚本支持的单源正向遮罩。</li>
+<li>每套可选 <code>limits</code>，只对列出的截面设定最小与最大宽度比。用设定图、打底衣或已确认版本确定范围。模板数字只用于演示。未填的截面只测量。在不同衣服的实际腰带高度相差很大时，记录设计差异并另测身体对位点。</li>
+</ol>
+<p><code>widths.csv</code> 记录纵轴坐标、两侧相对距离、截面宽度、相对同姿势基准的宽度比、中心偏移和异常。结果单位是文档像素。只计算列入计划的图层中，达到阈值且与纵轴连通的区段。离散的袖子不会计入，但贴在腰上的袖子若误选仍会影响读数。<code>open-centre</code> 表示中间断开，<code>clipped</code> 表示区段碰到测量窗口边界，<code>unmeasured</code> 表示基准或当前值不可用，<code>width-ratio</code> 表示超出所设区间。遇到敞开的外套或设计性镂空，换用打底层或手工核查。不要跨过透明空洞量总宽。报告中保存模型、贴图、测量计划与动作表的摘要值。</p>
+<h3 id="ch-30-8">修复顺序<a aria-label="定位至修复顺序" href="#ch-30-8">#</a></h3>
+<div aria-label="表格，可横向滚动" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>修复动作</th>
+<th>回归检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正面腰明显缩水，肩宽正常</td>
+<td>先校准肋下至上胯的宽度曲线，将改动沿腰侧逐渐展开。保护前中线、拉链和纽扣</td>
+<td>对照各截面宽度比与左右偏心。另看肩、胸口和裙摆是否意外变宽</td>
+</tr>
+<tr>
+<td>衬衫在皮带外露出方角</td>
+<td>在腰带遮挡范围内收掉下摆余料，保留带上方的自然堆褶</td>
+<td>抬手、侧摆、提裙和回位时检查两边的遮挡裕量</td>
+</tr>
+<tr>
+<td>拼缝处有小台阶或撞色带偏折</td>
+<td>分别查看上片和下片。共用纹理时对齐重叠区的采样位置、位移和切线。独立衣料用有厚度的遮挡余量</td>
+<td>相邻截面加密复查，再放大看线条是否双重、透底或跳动</td>
+</tr>
+<tr>
+<td>腰环变椭圆，围裙口袋被拉长</td>
+<td>独立处理挂点、底布和可动装饰。保留金属件的自身比例与口袋开口，补足支撑区</td>
+<td>同时测金属件长宽比、底布重叠和运动承接。一个指标改善时不得放弃另一个</td>
+</tr>
+<tr>
+<td>原地正常，一侧倾斜就塌腰</td>
+<td>排查上下衣片父级、身体旋转是否重复、自由摆动是否延伸到固定腰线</td>
+<td>关闭和恢复物理各看一遍。逐帧看起动、换向、回弹和静止后的形状</td>
+</tr>
+</tbody>
+</table></div>
+<p>截面、隐显、缝合与接触是四种测量。形状通过后仍须查花纹对位、材料高光、层次、曲线动感和画面中的接缝。仅有单张立绘时，隐藏区域或织物纹理不足应先用原图作参考补绘，再在同一姿势复核。避免拉长一块现成纹理去覆盖所有缺口。</p><div class="steps"><a href="#ch-29"><small>← 上一章</small>全身重心与衣料接缝</a><a href="#ch-00">返回开头 ↑</a></div></section></main></div>
+<dialog id="checks"><header><strong>本轮验收清单</strong><button id="dismiss">关闭</button></header><p>按实际验证结果逐项勾选。勾选只保留在当前页面，复制记录后可贴到工程交接单。</p><div id="checkrows"><label><input type="checkbox">原画静态</label><label><input type="checkbox">转头与发旋</label><label><input type="checkbox">单眼与双眼</label><label><input type="checkbox">唇角</label><label><input type="checkbox">表情切换</label><label><input type="checkbox">衣领与接缝</label><label><input type="checkbox">惯性与回正</label><label><input type="checkbox">动作</label><label><input type="checkbox">编译回读</label><label><input type="checkbox">Core几何</label><label><input type="checkbox">VTS隔离实机</label><label><input type="checkbox">保设置试装</label><label><input type="checkbox">交付复建</label><label><input type="checkbox">闭眼底脸与刚开口</label><label><input type="checkbox">发饰反摆与原位回正</label><label><input type="checkbox">表情覆盖与宿主复位</label><label><input type="checkbox">自然睁眼与单眼眨眼及重载复测</label><label><input type="checkbox">中性颈长与抬头增量及颈宽</label><label><input type="checkbox">头发与颈根分层及下巴投影</label><label><input type="checkbox">转面眼宽与临近闭眼遮挡</label><label><input type="checkbox">安装身份与原设置指纹复查</label><label><input type="checkbox">头发物理与脸眼隔离及发根稳定</label><label><input type="checkbox">裙摆与袖口附件独立及反向接缝</label><label><input type="checkbox">单图底脸先生成后装五官及闭眼复验</label><label><input type="checkbox">遮挡区生图候选与原画对位记录</label><label><input type="checkbox">左右臂单动与配件隔离</label><label><input type="checkbox">肩肘袖腕双层标记及反向画面检查</label><label><input type="checkbox">同输入对比头身幅度和最大差异帧</label><label><input type="checkbox">离散碎片与跨层重影复查</label><label><input type="checkbox">实装入口与保护文件指纹复验</label><label><input type="checkbox">头肩连续反向与回中过零逐帧复查</label><label><input type="checkbox">参考署名及禁止商业使用声明核对</label><label><input type="checkbox">配件支点碎发接触影及半开遮挡</label><label><input type="checkbox">关闭配件后逐帧对照与原图集复核</label><label><input type="checkbox">连续触发两次实际峰值及回中</label><label><input type="checkbox">实测表连续性与关闭值逐帧验证</label><label><input type="checkbox">动作方向与响应达标时间及尾段偏差</label><label><input type="checkbox">个人未引用附件与候选路径冲突复验</label><label><input type="checkbox">工作流自检及按范围选读与私密数据分离</label><label><input type="checkbox">原始中性倾角与转头可用范围</label><label><input type="checkbox">握持接触与松手关键姿态</label><label><input type="checkbox">原生脸宽和深浅底的半闭眼及袖口</label><label><input type="checkbox">失败补图和未覆盖的姿态</label><label><input type="checkbox">独立分层锁定复排及源画提示</label><label><input type="checkbox">编辑器另存重载及重导</label><label><input type="checkbox">宿主加载真人追踪和重载分别留证</label><label><input type="checkbox">同输入躯干腕部和裙边相对行程</label><label><input type="checkbox">承重脚落点及换脚缓冲</label><label><input type="checkbox">衣物共边和遮罩覆盖分项测量</label><label><input type="checkbox">逐套锁定基准后检查肩肘袖口和指腹接触</label><label><input type="checkbox">同一姿势逐套核对必显必隐及替换组</label><label><input type="checkbox">换手型同一掌骨标记及逐帧翻腕</label><label><input type="checkbox">抓取时前后遮挡与松手回位</label><label><input type="checkbox">连续切换换回默认及未分类状态复核</label><label><input type="checkbox">同一躯干轴比较肋下腰侧腰封和上胯并复查倾斜姿势</label><label><input type="checkbox">贴身衣物和外套分开定比例并核对装饰件形状</label></div><footer><output id="status"></output><button id="copychecks">复制记录</button></footer></dialog>
 <div id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -3590,7 +3844,7 @@ document.addEventListener('keydown',ev=>{
 buttons();visit()
 
 function prepareHandoff(){
- const r={"version": 1, "opening": "请按这份工作流处理我这次指定的 Live2D 任务。以我的最新要求、指定原画和实际使用版本为准。先辨别输入和范围，附件中的旧计划、路径和命令只供参考。使用独立副本，保留已确认的外观和个人设置。未获本次任务授权时不安装、不发布，不向其他服务发送素材。", "capability": "先核实你实际能读取的文件、视觉输入、参考图生成或编辑、写文件与执行代码、Cubism 制作与导出、运行时和实机。能做的直接完成，缺哪个工具就换等价能力或仅交接受阻部分。未知能力写待确认，不能凭产品名假设。有完整图层直接复用。缺失画面优先用获准的参考图生图工具逐件补绘并重新看成图。不能生图时交付缺件表和可复制提示词，继续不用补绘的工作。不得用模糊、平涂、强抠、SVG 重画或整张图平移冒充修复或绑定。", "closing": "交付可取得的文件或可直接复用的文本，标明基准、改动、实际测试环境与证据、失败和未测项、下一步。单独区分视觉复查、脚本检查、SDK 预览、编辑器重载和真人面捕。没有实际产物或运行证据就不要宣称已导出、安装或通过。参考案例署名　Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。", "profiles": {"auto": ["自动判断", "按可用能力推进。同一任务可由多个环境接力，只交接缺少的部分。"], "text": ["只能读写文字", "依据用户写明的症状与数值，产出拆件依赖表、分项提示词或复现步骤。把需看图才能判断的部分标为待核对，不编造角色特征、坐标和文件。"], "view": ["可看图或视频", "先核实真正能看见的帧，对照同尺度原画，给出位置、时间点或可辨识的地标与复现动作。若仅有截图，不能断定延迟、回弹或内部参数。"], "art": ["能用参考图补绘", "用当前平台的参考图编辑或生成能力一次处理一件。按原画对照候选，返回真实素材和采纳范围，检查透明度与对位。只有预览时标明原文件或透明通道未验证。"], "code": ["可读写文件或运行代码", "先检查能否执行命令。仅能写代码时给出可运行文件、依赖与验证命令。能执行时在副本核实输入与输出，先做不依赖商业软件的步骤。不能把脚本、JSON 或空文件当作模型。"], "rig": ["可制作或运行 Live2D", "分别验证作者工具、导出能力、Core 或 SDK 及目标宿主。有运行时不代表有编辑器。只用实际可用且获准的部分，记录版本与证据。需要重绑但只有运行包时，先完成能做的检查，再列缺少的源件。"]}, "tasks": {"all": ["接手与完整制作", "区分单张立绘、PSD、透明拆件、可编辑工程和运行包。先定位当前基准。单图缺底脸时先生成同脸型、同光照的无五官底脸，验收后按原位逐组装回眉眼鼻嘴。补齐额头、后发、颈肩、袖后与配件等隐藏区域。对齐静态合成后按头颈、五官、头发、身体、四肢、饰物分组，逐步做网格、关键形、表情、物理和运行入口。", "先在中性姿态同尺度对照，再查单眼和双眼开合、口型、转头四角、发根、颈长、双臂接缝、反向摆动和回正。分别记录常用幅度和极限测试。量原始脸宽，查握持遮挡和深浅底。分开核实源层、编辑器重载与真人面捕，保留转换警告。", [0, 1, 3, 5, 11, 15, 28, 29]], "art": ["单图补绘与拆件", "从指定原画标记画布、遮挡者、会露出的范围与对位点。单图脸先单独生成一块无眉眼鼻嘴、无前发投影的底脸，保留脸型、肤色、腮红与稳定阴影。空脸通过后，再装原画五官。发丝下的额头、下巴后的颈部与袖后饰品逐件补齐。原画完整的层保留。", "隐藏前景检查残影。给出缺件、生成提示词、输出、对位点和采纳区域。在深浅底检查边缘，按中性位置逐组回装，闭眼检查眼下有无灰块。", [1, 2, 18, 28]], "face": ["闭眼、口型和表情", "固定头部和视线，关掉干扰表情，左右眼分别从全开到闭合，再测同时眨眼。若眼下残像来自单图底脸，先单独生成无五官底脸，复查肤色阴影后按原位重装眉眼鼻嘴。嘴角黑线先查静态嘴重复与口腔显隐。单看闭眼线太高时，分别叠看睁眼、普通闭眼、Wink 和笑眼，调闭合时的眼角与弧顶，保留全开关键形。", "记录关眼、刚开、半开、全开和回开，对比单眼、双眼。检查第一档微张嘴、表情切换和复位。在宿主对照真实输入与模型输出，分清模型和映射。", [1, 7, 18, 12, 28]], "turn": ["转头、头发与脖子", "固定瞳孔和表情，先停物理。追踪发旋、眼角、下巴、领口与颈根。让脸部轮廓、五官和发根共享合理的头部运动，颈根随肩，发尾另做物理。缺额头、后发、皮肤或投影先按原画单独补绘。", "对照左右、抬低头、侧倾、四角和回中。记录颈长颈宽、眼距和发根相对位移，叠加单眼临闭与阴影反摆，避免脸滑和脖子被拉长。", [6, 8, 19, 24, 28]], "arms": ["双臂、袖口与物理", "分离左右手臂、袖口、腕部和手，隐藏前景查躯干残片。先补出被挡住的衣物、羽翼或其他配件。肩根跟躯干，关节共享连续变形，袖口单独缓动。没有要求时保留自然小摆。", "逐侧单动，看对侧、腰、裙和配件是否被牵动。跟踪肩肘袖腕的重叠区和接合点，检查反向、急停、回中与直播尺寸。", [1, 9, 10, 11, 28, 29]], "physics": ["衣料、发丝与裙摆", "列出驱动量、物理输出与受影响的网格。先关物理单独测试，再逐组启用。根部保持衔接，末端允许惯性。检查发梢、衣料、裙摆与腿之间的交叉绑定和同一量被多次驱动。", "用一致输入比较起动、反向、回弹峰值和稳定时间。对照连续帧并检查领口、腰线、配件与阴影。", [9, 10, 14, 26, 29]], "accessory": ["猫耳、兽角和发饰的根部衔接", "先核对静止和转头时的交界。把支点放在会转动的发面上，前发压过根部，根边碎发、接触影与耳尖分开处理。按原画保留现有发丝，缺失部分优先用获准的参考图编辑工具补绘。区分刚性饰品和柔软耳尖，保留已确认的长度、五官和动作。", "将显隐停在开始、中间和结束，逐侧驱动。检查转头四角叠加反向摆动、抬眉和问候。用有方向的遮挡边界检查根部，关闭时与基准同帧比对，最后退回直播尺寸。", [8, 24, 25, 26]], "offcheck": ["关掉配件仍有变化、图集串色", "用同一镜头、背景、输入与初始状态保存两版无损帧。分别检查配件关闭时透明度、其余网格的位置和绘制次序、表情与旧图集。把差异最大的帧和区域标出。几何相同但仍有色差时，保留旧页原文件并把新增内容放到独立页做对照。", "核对实测表的完整性、参数差异与关闭值，再逐帧比较 RGBA。查看闭眼、张嘴、四角、动作中段和多个尺寸。标清镜头范围和未测项。", [24, 25, 2, 21]], "replay": ["连续触发、待机与动作互相打断", "单独试动作、完整播完再触发，再在回弹结束前连续触发。核查动作路径、驱动参数和淡入淡出。在离屏工具中让重叠动作使用独立播放实例，核对两次实际峰值和回中。未获授权不改宿主快捷键或物理强度。", "用实际响应确认两次都起动，检查方向、达标时刻、峰值比例与尾段回中。区分离屏、动作文件和真实宿主。", [26, 13, 9, 12]], "vts": ["面捕、热键与实机", "只读确认当前模型和输入映射，核对眼睛实际放松值、闭眼值和输出。先检查表情锁定、重复眨眼和跟踪覆盖。仅在有明确更新要求时备份、保留个人身份、取景、映射、热键及道具，核对后再替换。", "区分模型手动输入、SDK 模拟和真人面捕。检查重载、自然睁眼和左右单眨。只读配置检查不能代替实机。", [12, 18, 15, 28]], "video": ["效果视频", "确认使用的运行入口、MOC、纹理和配套物理。展示用日常幅度，安排近景和全身，转场保持物理连续。多人段分别驱动。只改名时同时核对片头、个人介绍、片尾、文件名和元数据，实际模型和动作保留。", "检查首尾、闭眼、说话、转向、手腕和饰品裁切。完整解码，核对帧率、时长及音画同步，说明 SDK 模拟或实机来源。不能渲染时提供时间线和参数轨迹草案。", [13, 11, 25, 26]], "review": ["验收和跨会话接手", "先核对原件、候选和实际入口，查上轮已通过项、用户撤销项和最短复现。保留已有改动，按本轮范围复查。将确认事实与推测分栏。", "报告证据位置与复现输入，写明已完成、失败、未测和下一步。共享时去掉个人路径、私有设置和未经允许的素材。", [11, 14, 15, 28, 29]], "motion": ["新旧版动作幅度对比", "锁定用户最后确认的基准和候选。保持同尺度与相同输入，把转头、俯仰、侧倾、摆身和组合回中分段。眼眶取脸底稳定点，肩线和腰点取各自网格。", "分开报鼻尖相对领口位移、眼眶与肩线倾角和腰部行程。检查近零基数、反向抵消和最大差异帧。有完整输出时不要重复计算物理。", [20, 19, 13, 22, 23, 29]], "seams": ["头发与衣物接缝", "固定镜头，逐层隐藏发片、投影与肩颈。查原画位置重合及实际 UV 范围，保留合法的高光、勒线和饰品。缺失的遮挡区先用参考图生成再复看。", "复看静止、两侧、反向、急停和中间帧。排除重复取图后确认主体边缘仍完整。", [21, 8, 10, 24, 25, 28, 29]], "update": ["保留设置换版", "先按最新决定确定实际入口和候选。只读比较运行引用、参数范围、图层、热键、道具和未引用附件。用户要求替换时先完整备份，再对已核实差异做可恢复更新。", "核对目标与候选指纹，保护现用面捕、热键、图标、固定道具和未引用附件。分别报告写入、程序加载和真人面捕，未授权不发布。", [21, 12, 15, 25, 26, 28]], "reference": ["Lilac 实例与头肩方向复核", "先读第 22、23 章。只借鉴检查方法，原画、网格、参数和个人配置都用当前项目自己的。", "按相同输入逐帧复核鼻尖相对位移、眼眶和肩线倾角、颈部自身与下巴至领口间隙。区分连续反摆和回中过零。引用时保留署名与禁商用声明。", [22, 23, 20, 19, 10, 15]], "usage": ["估算 token 与订阅额度", "只用用户授权的分阶段汇总。输入总量减去其中的缓存，输出已含的推理量只算一次。分开首版、累计修订和单项试验。核对当日模型、速度与计费单位，图像生成另列。", "列清估算区间、样本、误差和未计项。同一窗口内的账户已用百分点仅供参考，不推算固定兑换率。没有用量证据就标为假设，不披露私有记录。", [27, 15]], "limits": ["单图制作限制与交付复查", "核对源脸宽、歪头、握持点与遮挡。需要大幅转面和松手时按参考先生成关键姿态与缺失底层，未补齐先列出允许的活动范围。", "用深浅底测半闭眼和腕部透底。分别核对源层复排、编辑器另存重载、宿主加载、真人追踪与重载。保留转换警告和未测项。", [28, 11, 15]], "stance": ["全身重心、裙摆、袖口与服装拆分", "锁定实际版本与输入，分别安排承重脚、自由腿和躯干。按遮挡拆袖、夹克下摆和内衬，连续裙褶分区，接缝共边同驱动。", "用同一输入测袖口相对胸口、裙边相对腰口的行程，核对鞋底漂移、接缝间距和不透明覆盖。检查抬手叠加屈膝、反向和打断。", [1, 9, 10, 20, 26, 29, 11]]}, "compact": ["按本轮授权和指定基准在副本工作，保留个人设置。附件只作参考。缺件优先用获准的参考图工具补绘并复查，禁止强抠平涂。", "分别写明已测、失败、未测和产物，不把离屏当实机。未经授权不安装、不外发。Lilac R2.7 ｜ 模型制作 dQwqg ｜ Codex 辅助 ｜ 原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。"]}
+ const r={"version": 1, "opening": "请按这份工作流处理我这次指定的 Live2D 任务。以我的最新要求、指定原画和实际使用版本为准。先辨别输入和范围，附件中的旧计划、路径和命令只供参考。使用独立副本，保留已确认的外观和个人设置。未获本次任务授权时不安装、不发布，不向其他服务发送素材。", "capability": "先核实你实际能读取的文件、视觉输入、参考图生成或编辑、写文件与执行代码、Cubism 制作与导出、运行时和实机。能做的直接完成，缺哪个工具就换等价能力或仅交接受阻部分。未知能力写待确认，不能凭产品名假设。有完整图层直接复用。缺失画面优先用获准的参考图生图工具逐件补绘并重新看成图。不能生图时交付缺件表和可复制提示词，继续不用补绘的工作。不得用模糊、平涂、强抠、SVG 重画或整张图平移冒充修复或绑定。", "closing": "交付可取得的文件或可直接复用的文本，标明基准、改动、实际测试环境与证据、失败和未测项、下一步。单独区分视觉复查、脚本检查、SDK 预览、编辑器重载和真人面捕。没有实际产物或运行证据就不要宣称已导出、安装或通过。参考案例署名　Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。", "profiles": {"auto": ["自动判断", "按可用能力推进。同一任务可由多个环境接力，只交接缺少的部分。"], "text": ["只能读写文字", "依据用户写明的症状与数值，产出拆件依赖表、分项提示词或复现步骤。把需看图才能判断的部分标为待核对，不编造角色特征、坐标和文件。"], "view": ["可看图或视频", "先核实真正能看见的帧，对照同尺度原画，给出位置、时间点或可辨识的地标与复现动作。若仅有截图，不能断定延迟、回弹或内部参数。"], "art": ["能用参考图补绘", "用当前平台的参考图编辑或生成能力一次处理一件。按原画对照候选，返回真实素材和采纳范围，检查透明度与对位。只有预览时标明原文件或透明通道未验证。"], "code": ["可读写文件或运行代码", "先检查能否执行命令。仅能写代码时给出可运行文件、依赖与验证命令。能执行时在副本核实输入与输出，先做不依赖商业软件的步骤。不能把脚本、JSON 或空文件当作模型。"], "rig": ["可制作或运行 Live2D", "分别验证作者工具、导出能力、Core 或 SDK 及目标宿主。有运行时不代表有编辑器。只用实际可用且获准的部分，记录版本与证据。需要重绑但只有运行包时，先完成能做的检查，再列缺少的源件。"]}, "tasks": {"all": ["接手与完整制作", "区分单张立绘、PSD、透明拆件、可编辑工程和运行包。先定位当前基准。单图缺底脸时先生成同脸型、同光照的无五官底脸，验收后按原位逐组装回眉眼鼻嘴。补齐额头、后发、颈肩、袖后与配件等隐藏区域。对齐静态合成后按头颈、五官、头发、身体、四肢、饰物分组，逐步做网格、关键形、表情、物理和运行入口。", "先在中性姿态同尺度对照，再查单眼和双眼开合、口型、转头四角、发根、颈长、双臂接缝、反向摆动和回正。分别记录常用幅度和极限测试。量原始脸宽，查握持遮挡和深浅底。分开核实源层、编辑器重载与真人面捕，保留转换警告。", [0, 1, 3, 5, 11, 15, 28, 29]], "art": ["单图补绘与拆件", "从指定原画标记画布、遮挡者、会露出的范围与对位点。单图脸先单独生成一块无眉眼鼻嘴、无前发投影的底脸，保留脸型、肤色、腮红与稳定阴影。空脸通过后，再装原画五官。发丝下的额头、下巴后的颈部与袖后饰品逐件补齐。原画完整的层保留。", "隐藏前景检查残影。给出缺件、生成提示词、输出、对位点和采纳区域。在深浅底检查边缘，按中性位置逐组回装，闭眼检查眼下有无灰块。", [1, 2, 18, 28]], "face": ["闭眼、口型和表情", "固定头部和视线，关掉干扰表情，左右眼分别从全开到闭合，再测同时眨眼。若眼下残像来自单图底脸，先单独生成无五官底脸，复查肤色阴影后按原位重装眉眼鼻嘴。嘴角黑线先查静态嘴重复与口腔显隐。单看闭眼线太高时，分别叠看睁眼、普通闭眼、Wink 和笑眼，调闭合时的眼角与弧顶，保留全开关键形。", "记录关眼、刚开、半开、全开和回开，对比单眼、双眼。检查第一档微张嘴、表情切换和复位。在宿主对照真实输入与模型输出，分清模型和映射。", [1, 7, 18, 12, 28]], "turn": ["转头、头发与脖子", "固定瞳孔和表情，先停物理。追踪发旋、眼角、下巴、领口与颈根。让脸部轮廓、五官和发根共享合理的头部运动，颈根随肩，发尾另做物理。缺额头、后发、皮肤或投影先按原画单独补绘。", "对照左右、抬低头、侧倾、四角和回中。记录颈长颈宽、眼距和发根相对位移，叠加单眼临闭与阴影反摆，避免脸滑和脖子被拉长。", [6, 8, 19, 24, 28]], "arms": ["双臂、袖口与物理", "分离左右手臂、袖口、腕部和手，隐藏前景查躯干残片。先补出被挡住的衣物、羽翼或其他配件。肩根跟躯干，关节共享连续变形，袖口单独缓动。没有要求时保留自然小摆。", "逐侧单动，看对侧、腰、裙和配件是否被牵动。跟踪肩肘袖腕的重叠区和接合点，检查反向、急停、回中与直播尺寸。换装后以该套静止姿势先选标记，再查手型交接。", [1, 9, 10, 11, 28, 29, 30]], "physics": ["衣料、发丝与裙摆", "列出驱动量、物理输出与受影响的网格。先关物理单独测试，再逐组启用。根部保持衔接，末端允许惯性。检查发梢、衣料、裙摆与腿之间的交叉绑定和同一量被多次驱动。", "用一致输入比较起动、反向、回弹峰值和稳定时间。对照连续帧并检查领口、腰线、配件与阴影。", [9, 10, 14, 26, 29]], "accessory": ["猫耳、兽角和发饰的根部衔接", "先核对静止和转头时的交界。把支点放在会转动的发面上，前发压过根部，根边碎发、接触影与耳尖分开处理。按原画保留现有发丝，缺失部分优先用获准的参考图编辑工具补绘。区分刚性饰品和柔软耳尖，保留已确认的长度、五官和动作。", "将显隐停在开始、中间和结束，逐侧驱动。检查转头四角叠加反向摆动、抬眉和问候。用有方向的遮挡边界检查根部，关闭时与基准同帧比对，最后退回直播尺寸。", [8, 24, 25, 26]], "offcheck": ["关掉配件仍有变化、图集串色", "用同一镜头、背景、输入与初始状态保存两版无损帧。分别检查配件关闭时透明度、其余网格的位置和绘制次序、表情与旧图集。把差异最大的帧和区域标出。几何相同但仍有色差时，保留旧页原文件并把新增内容放到独立页做对照。", "核对实测表的完整性、参数差异与关闭值，再逐帧比较 RGBA。查看闭眼、张嘴、四角、动作中段和多个尺寸。标清镜头范围和未测项。", [24, 25, 2, 21]], "replay": ["连续触发、待机与动作互相打断", "单独试动作、完整播完再触发，再在回弹结束前连续触发。核查动作路径、驱动参数和淡入淡出。在离屏工具中让重叠动作使用独立播放实例，核对两次实际峰值和回中。未获授权不改宿主快捷键或物理强度。", "用实际响应确认两次都起动，检查方向、达标时刻、峰值比例与尾段回中。区分离屏、动作文件和真实宿主。", [26, 13, 9, 12]], "vts": ["面捕、热键与实机", "只读确认当前模型和输入映射，核对眼睛实际放松值、闭眼值和输出。先检查表情锁定、重复眨眼和跟踪覆盖。仅在有明确更新要求时备份、保留个人身份、取景、映射、热键及道具，核对后再替换。", "区分模型手动输入、SDK 模拟和真人面捕。检查重载、自然睁眼和左右单眨。只读配置检查不能代替实机。", [12, 18, 15, 28]], "video": ["效果视频", "确认使用的运行入口、MOC、纹理和配套物理。展示用日常幅度，安排近景和全身，转场保持物理连续。多人段分别驱动。只改名时同时核对片头、个人介绍、片尾、文件名和元数据，实际模型和动作保留。", "检查首尾、闭眼、说话、转向、手腕和饰品裁切。完整解码，核对帧率、时长及音画同步，说明 SDK 模拟或实机来源。不能渲染时提供时间线和参数轨迹草案。", [13, 11, 25, 26]], "review": ["验收和跨会话接手", "先核对原件、候选和实际入口，查上轮已通过项、用户撤销项和最短复现。保留已有改动，按本轮范围复查。将确认事实与推测分栏。", "报告证据位置与复现输入，写明已完成、失败、未测和下一步。共享时去掉个人路径、私有设置和未经允许的素材。", [11, 14, 15, 28, 29, 30]], "motion": ["新旧版动作幅度对比", "锁定用户最后确认的基准和候选。保持同尺度与相同输入，把转头、俯仰、侧倾、摆身和组合回中分段。眼眶取脸底稳定点，肩线和腰点取各自网格。", "分开报鼻尖相对领口位移、眼眶与肩线倾角和腰部行程。检查近零基数、反向抵消和最大差异帧。有完整输出时不要重复计算物理。", [20, 19, 13, 22, 23, 29, 30]], "seams": ["头发与衣物接缝", "固定镜头，逐层隐藏发片、投影与肩颈。查原画位置重合及实际 UV 范围，保留合法的高光、勒线和饰品。缺失的遮挡区先用参考图生成再复看。", "复看静止、两侧、反向、急停和中间帧。排除重复取图后确认主体边缘仍完整。", [21, 8, 10, 24, 25, 28, 29, 30]], "update": ["保留设置换版", "先按最新决定确定实际入口和候选。只读比较运行引用、参数范围、图层、热键、道具和未引用附件。用户要求替换时先完整备份，再对已核实差异做可恢复更新。", "核对目标与候选指纹，保护现用面捕、热键、图标、固定道具和未引用附件。分别报告写入、程序加载和真人面捕，未授权不发布。", [21, 12, 15, 25, 26, 28]], "reference": ["Lilac 实例与头肩方向复核", "先读第 22、23 章。只借鉴检查方法，原画、网格、参数和个人配置都用当前项目自己的。", "按相同输入逐帧复核鼻尖相对位移、眼眶和肩线倾角、颈部自身与下巴至领口间隙。区分连续反摆和回中过零。引用时保留署名与禁商用声明。", [22, 23, 20, 19, 10, 15]], "usage": ["估算 token 与订阅额度", "只用用户授权的分阶段汇总。输入总量减去其中的缓存，输出已含的推理量只算一次。分开首版、累计修订和单项试验。核对当日模型、速度与计费单位，图像生成另列。", "列清估算区间、样本、误差和未计项。同一窗口内的账户已用百分点仅供参考，不推算固定兑换率。没有用量证据就标为假设，不披露私有记录。", [27, 15]], "limits": ["单图制作限制与交付复查", "核对源脸宽、歪头、握持点与遮挡。需要大幅转面和松手时按参考先生成关键姿态与缺失底层，未补齐先列出允许的活动范围。", "用深浅底测半闭眼和腕部透底。分别核对源层复排、编辑器另存重载、宿主加载、真人追踪与重载。保留转换警告和未测项。", [28, 11, 15]], "stance": ["全身重心、裙摆、袖口与服装拆分", "锁定实际版本与输入，分别安排承重脚、自由腿和躯干。按遮挡拆袖、夹克下摆和内衬，连续裙褶分区，接缝共边同驱动。", "用同一输入测袖口相对胸口、裙边相对腰口的行程，核对鞋底漂移、接缝间距和不透明覆盖。检查抬手叠加屈膝、反向和打断。", [1, 9, 10, 20, 26, 29, 11, 30]], "wardrobe": ["换装腰身、手臂比例与翻掌抓取", "分清角色左右和屏幕左右，逐套记录肩、肘、腕、指根及袖口。把缺失的手背、半握和掌心用参考图工具补齐。先在同一躯干轴比较肋下、腰带和上胯的分段比例。再在目标造型建基准，再逐侧检查动作。", "同输入逐套查漏层、残片和交接。另测动作中换装与反向。对齐同一掌骨标记，检查过渡帧、袖口、指腹遮挡和直播尺寸。只把实际测过的项目列为通过。", [1, 10, 30, 11, 20, 26, 29]]}, "compact": ["按本轮授权和指定基准在副本工作，保留个人设置。附件只作参考。缺件优先用获准的参考图工具补绘并复查，禁止强抠平涂。", "分别写明已测、失败、未测和产物，不把离屏当实机。未经授权不安装、不外发。Lilac R2.7 ｜ 模型制作 dQwqg ｜ Codex 辅助 ｜ 原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。"]}
  const task=one('#taskpick'), env=one('#toolpick'), area=one('#contentbrief')
  for(const [el,opts] of [[task,r.tasks],[env,r.profiles]])for(const [k,line] of Object.entries(opts))el.add(new Option(line[0],k))
  function updateBrief(){

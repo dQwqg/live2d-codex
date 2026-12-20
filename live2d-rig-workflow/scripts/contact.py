@@ -11,6 +11,7 @@ from audit import audit, get_model
 from core_probe import Model
 from materials import need
 from PIL import Image
+from pose_input import add_base, baseline
 from stress import sequence
 from workspace import confined, folder, load, save, sha
 
@@ -128,20 +129,22 @@ def run(opt):
         need(r.fieldnames == ["pair", "a", "b"], "配对表头应为 pair,a,b")
         pairs = {}
         for item in r:
-            name = item["pair"]
-            a = item["a"]
-            b = item["b"]
+            need(None not in item and None not in item.values(), "配对表列数错误")
+            name = item["pair"].strip()
+            a = item["a"].strip()
+            b = item["b"].strip()
             need(
                 name and name not in pairs and a != b and a in m.ids and b in m.ids,
                 "配对名重复、图层相同或 ID 不存在 " + str(item),
             )
             pairs[name] = (a, b)
     need(pairs, "需要自行指定两层的配对")
+    reference = baseline(m, opt)
+    cases = list(sequence(m, opt)) if opt.csv else [("reference", reference)]
     out = folder(opt.out)
     base = {}
     worst = {}
     warn = []
-    cases = sequence(m, opt) if opt.csv else [("default", {})]
     with (out / "area.csv").open("x", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["sample", "pair", "baseline", "area", "ratio"])
@@ -154,7 +157,7 @@ def run(opt):
                 if i == 0:
                     base[name] = value
                     if not value:
-                        warn.append(name + " 中性重叠为零，无法求比值")
+                        warn.append(name + " 基准重叠为零，无法求比值。请核对 --base 和实际遮挡关系")
                 ratio = value / base[name] if base[name] else None
                 writer.writerow([i, name, base[name], value, ratio])
                 if name not in worst or value < worst[name]["area"]:
@@ -165,6 +168,11 @@ def run(opt):
             moc3=report["moc3"],
             pairs=pairs,
             neutral=base,
+            reference=reference,
+            pairSha256=sha(opt.pairs),
+            textures={key:sha(confined(model.parent,key)) for key in ref["Textures"]},
+            units="(document pixels / scale)^2",
+            comparable=all(v > 0 for v in base.values()),
             minimum=worst,
             poses=i + 1,
             threshold=opt.threshold,
@@ -187,4 +195,5 @@ if __name__ == "__main__":
     p.add_argument("--threshold", type=float, default=0.2)
     p.add_argument("--scale", type=float, default=1.0)
     p.add_argument("--samples", type=int, default=2)
+    add_base(p)
     run(p.parse_args())

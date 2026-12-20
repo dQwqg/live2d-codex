@@ -1,8 +1,14 @@
-# Live2D 制作工作流 V10.2 · 全身重心、衣料拆分与相对摆幅
+# Live2D 制作工作流 V10.3 · 换装比例、弯肘翻掌与抓取检查
 
 **整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。** [查看使用声明](./LICENSE)
 
 **Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认**
+
+**[第 30 章 · 换装与手势](./live2d-rig-workflow/references/30-wardrobe.md)**　·　[服装清单](./live2d-rig-workflow/assets/wardrobe.json)　·　[手臂轨迹样本](./live2d-rig-workflow/assets/arm-samples.csv)
+
+用 [截面计划](./live2d-rig-workflow/assets/fit.json) 和 `fit_check.py` 追踪躯干轴，比较同一姿势下的腰身、腰封与胯线。
+
+换装前先用 `--base` 选定受测造型。用 `wardrobe_check.py` 检查多套造型的应显与应隐藏图层，用 `arm_motion.py` 逐侧检查弯肘、翻腕、换手型与回位。第 30 章给出无需角色文件的练习和真实工程的操作顺序。工具只报告列入计划的测量，画面与真人面捕分开验收。
 
 **[第 29 章 · 全身与衣料](./live2d-rig-workflow/references/29-stance.md)**　·　[逐帧工具](./live2d-rig-workflow/scripts/stance_check.py)　·　[合成数据](./live2d-rig-workflow/assets/stance.csv)
 
@@ -26,7 +32,7 @@
 
 **[下载完整工作流 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)**　·　[阅读完整手册](./Live2D制作工作流_单文件.md)　·　[复制开工指令](./先读我_发给新会话.txt)　·　[下载离线手册](./Live2D制作工作流_离线手册.html?raw=1)
 
-离线手册首页提供 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。18 类任务、6 种能力，共 108 种组合。每组都可选常规或精简指令。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
+离线手册首页提供 **交给其他 AI**。下载到本地并在浏览器打开，选择任务和对方能做的事，即可复制短指令或下载 TXT。20 类任务、6 种能力，共 120 种组合。每组都可选常规或精简指令。不确定时选“自动判断”。页面无需联网，也不会读取角色文件。
 
 | 可以给对方的内容 | 推荐入口 |
 | --- | --- |
@@ -36,7 +42,7 @@
 | 能读目录、运行脚本或调用本地工具 | [完整 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)，先验证实际环境 |
 | 切换模型、换电脑或接手已完成的部分 | [交接说明](./live2d-rig-workflow/references/15-handoff.md) 与 [JSON 模板](./live2d-rig-workflow/assets/handoff.json) 或 [文本模板](./live2d-rig-workflow/assets/handoff.md) |
 
-包含 30 章中文操作指南、33 个工具模块和 25 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
+包含 31 章中文操作指南、37 个工具模块和 28 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
 
 **[新旧版动作对照](./live2d-rig-workflow/references/20-motion.md)**　用同一条轨迹比较头、肩、腰和发梢，浏览器离线查看曲线，可选加载同帧对比片、逐帧核对、慢放并跳到最大差异帧。
 
@@ -101,6 +107,7 @@ $live2d-rig-workflow 请用我提供的原画和拆件制作模型，单图先�
 | 接手新角色或已有模型 | [00 接手与基准](./live2d-rig-workflow/references/00-start.md) · [03 环境与依赖](./live2d-rig-workflow/references/03-build.md) |
 | 处理原图、PSD 和透明拆件 | [01 拆层与还原](./live2d-rig-workflow/references/01-art.md) · [02 坐标、透明边与图集](./live2d-rig-workflow/references/02-atlas.md) |
 | 绑定网格、变形器和关键形 | [05 新角色绑定](./live2d-rig-workflow/references/05-new.md) · [04 编译与回读](./live2d-rig-workflow/references/04-engine.md) |
+| 换装腰身或胳膊比例失真、翻掌重影、抓取不贴合 | [30 换装比例、手臂、翻腕与抓取](./live2d-rig-workflow/references/30-wardrobe.md) |
 | 转头时脖子拉长、远眼变形、闭眼露白 | [19 头颈与眨眼的联合复查](./live2d-rig-workflow/references/19-turn.md) |
 | 调整转头透视、眨眼和口型 | [06 头部转面](./live2d-rig-workflow/references/06-head.md) · [07 五官、表情与单眼练习](./live2d-rig-workflow/references/07-face.md) |
 | 修复发旋、投影与颈部错位 | [08 发丝、阴影与项圈](./live2d-rig-workflow/references/08-hair.md) |

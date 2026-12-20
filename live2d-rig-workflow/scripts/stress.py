@@ -13,6 +13,7 @@ import numpy as np
 from audit import audit, get_model
 from core_probe import Model
 from materials import need
+from pose_input import add_base, baseline, pose_rows
 from workspace import confined, folder, load, save, sha
 
 
@@ -25,28 +26,19 @@ def normalized(m, key, t):
 
 
 def sequence(m, opt):
-    yield "default", {}
+    base = baseline(m, opt)
+    yield ("reference" if base else "default"), base
     if opt.csv:
-        with Path(opt.csv).open(encoding="utf-8-sig", newline="") as src:
-            r = csv.DictReader(src)
-            keys = [k for k in (r.fieldnames or []) if k.startswith("Param") or k in m.index]
-            need(
-                bool(keys) and len(keys) == len(set(keys)) and set(keys) <= set(m.names),
-                "检查 CSV 参数名是否存在且唯一",
-            )
-            total = 0
-            for i, row in enumerate(r, 2):
-                d = {k: float(row[k]) for k in keys}
-                for k, v in d.items():
-                    j = m.index[k]
-                    need(
-                        math.isfinite(v) and m.min[j] - 1.0e-5 <= v <= m.max[j] + 1.0e-5,
-                        "CSV 数值超界 %d %s" % (i, k),
-                    )
-                total += 1
-                yield "csv", d
-            need(total, "CSV 无逐帧数据")
+        for pose, _ in pose_rows(m, opt.csv, base, continuous=getattr(opt, "continuous", False)):
+            yield "csv", pose
         return
+    for tag, values in synthetic(m, opt):
+        if tag == "axis" and set(values) & base.keys():
+            continue
+        yield tag, {**values, **base}
+
+
+def synthetic(m, opt):
     for k, i in m.index.items():
         for r in (m.min, m.max):
             yield "axis", {k: float(r[i])}
@@ -99,6 +91,7 @@ def load_points(m, file):
             rd.fieldnames == ["point", "drawable", "triangle", "w0", "w1", "w2"], "锚点表头需与模板完全一致"
         )
         for row in rd:
+            need(None not in row and None not in row.values(), "锚点表列数错误")
             name = row["point"].strip()
             need(name and name not in out, "锚点名为空或重名 " + name)
             owner = m.ids.index(row["drawable"])
@@ -118,6 +111,7 @@ def load_points(m, file):
 
 
 def run(opt):
+    need(not getattr(opt,"continuous",False) or opt.csv, "--continuous 需要 --csv")
     model = get_model(opt.model)
     summary = audit(model)
     src = confined(model.parent, load(model)["FileReferences"]["Moc"])
@@ -172,6 +166,10 @@ def run(opt):
             writer.writerow([j, label, v, part, int(invalid.sum()), *samples])
     report = dict(
         moc3=summary["moc3"],
+        reference=baseline(m, opt),
+        continuous=getattr(opt,"continuous",False),
+        sampleSha256=sha(target / "samples.csv"),
+        anchorUnits="Core model units, y up",
         coreConsistency=m.consistent,
         seed=None if opt.csv else opt.seed,
         csvSha256=sha(opt.csv) if opt.csv else None,
@@ -211,6 +209,8 @@ if __name__ == "__main__":
     g = a.add_mutually_exclusive_group()
     g.add_argument("--full", action="store_true")
     g.add_argument("--csv")
+    a.add_argument("--continuous", action="store_true", help="用连续动作 CSV 时检查 frame 列，不允许跳帧或重复")
     a.add_argument("--seed", type=int, default=1307)
     a.add_argument("--anchors", help="可选重心跟踪点表")
+    add_base(a)
     run(a.parse_args())

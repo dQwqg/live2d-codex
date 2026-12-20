@@ -1,0 +1,9 @@
+{
+  "parameter": "ParamLook",
+  "on": 0.90,
+  "off": 0.02,
+  "looks": [
+    {"name": "外套", "value": 0, "show": ["Coat", "Cuff", "Skirt"], "hide": ["OldPatch"], "any": [["RestHand", "OpenHand"]]},
+    {"name": "短袖", "value": 1, "show": ["Blouse", "Bracelet", "Skirt"], "hide": ["OldPatch"], "any": [["RestHand", "OpenHand"]]}
+  ]
+}

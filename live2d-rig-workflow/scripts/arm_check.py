@@ -8,6 +8,7 @@ from audit import get_model
 from contact import Coverage
 from core_probe import Model
 from materials import need
+from pose_input import add_base, baseline
 from stress import sequence
 from turn_check import positions
 from workspace import confined, folder, load, save, sha
@@ -35,7 +36,7 @@ def pick(cov, a, b, name):
     rect = (*lo, *hi)
     alpha = np.minimum(cov.raster(ia, rect, set()), cov.raster(ib, rect, set()))
     q = np.argwhere(alpha >= cov.options.threshold)[:, ::-1]
-    need(len(q) >= 3, name + " 可见重叠不足，请核对两层和遮挡底图")
+    need(len(q) >= 3, name + " 可见重叠不足，请核对两层和遮挡底图，换装后用 --base 指定服装或姿势")
     # 取沿重叠区域主轴分布的三个实心像素，避免把形心放进镂空处。
     centered = q - q.mean(axis=0)
     direction = np.linalg.eigh(centered.T @ centered)[1][:, -1]
@@ -53,6 +54,10 @@ def run(opt):
     ref = load(path)["FileReferences"]
     moc = confined(path.parent, ref["Moc"])
     m = Model(moc)
+    reference = baseline(m, opt)
+    poses = list(sequence(m, opt))
+    need(len(poses) > 1, "需要至少一行测试输入")
+    m.set(reference)
     opt.scale, opt.samples = 1, 1
     cov = Coverage(m, path.parent, ref, opt)
     points, samples, names = {}, [], set()
@@ -68,11 +73,9 @@ def run(opt):
                 points[f"{name}/{j}/0"], points[f"{name}/{j}/1"] = u, v
                 samples.append((name, j, a, b, *p))
     need(samples, "请填写配对")
-    poses = list(sequence(m, opt))
-    need(len(poses) > 1, "需要至少一行测试输入")
     out = folder(opt.out)
     neutral = positions(m, points)
-    peaks = {}
+    peaks, inactive = {}, {}
     with (out / "anchors.csv").open("x", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["pair", "point", "a", "b", "x", "y"])
@@ -83,7 +86,13 @@ def run(opt):
         for frame, (_, pose) in enumerate(poses):
             m.set(pose)
             now = positions(m, points)
-            for name, j, *_ in samples:
+            for name, j, layer_a, layer_b, *_ in samples:
+                alpha = min(float(m.alphas[cov.ids[k]]) for k in (layer_a, layer_b))
+                if alpha < opt.threshold:
+                    if not j:
+                        inactive.setdefault(name, []).append(frame)
+                    w.writerow([frame, name, j, "", "", ""])
+                    continue
                 a, b = f"{name}/{j}/0", f"{name}/{j}/1"
                 delta = (now[a] - neutral[a]) - (now[b] - neutral[b])
                 drift = float(np.linalg.norm(delta))
@@ -93,7 +102,11 @@ def run(opt):
     save(out / "summary.json", dict(moc3=sha(moc), csv=sha(opt.csv), pairs=sha(opt.pairs),
         textures={key: sha(confined(path.parent, key)) for key in ref["Textures"]},
         poses=len(poses), threshold=opt.threshold, maximum=peaks,
-        note="第 0 项为中性，其余从输入第 1 行开始。每处仅抽三点，结果包含有意滑动。另看轮廓、露底、遮挡和反向时的实际渲染。"))
+        reference=reference, inactive=inactive, units="document pixels",
+        measuredFrames={k:len(poses)-1-len(inactive.get(k, [])) for k in sorted(names)},
+        note="第 0 项为所选基准，其余从输入第 1 行开始。淡出或隐藏的配对记为空值。每处仅抽三点，结果包含有意滑动。另看轮廓、露底、遮挡和反向时的实际渲染。"))
+    empty = [k for k, v in inactive.items() if len(v) == len(poses) - 1]
+    need(not empty, "所有测试帧均不可测 " + ", ".join(empty))
     print(len(poses), "个姿势", len(peaks), "对图层", len(samples), "个标记")
 
 
@@ -104,4 +117,5 @@ if __name__ == "__main__":
     p.add_argument("out")
     p.add_argument("--csv", required=True)
     p.add_argument("--threshold", type=float, default=.72)
+    add_base(p)
     run(p.parse_args())

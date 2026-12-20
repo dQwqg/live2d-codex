@@ -1,8 +1,10 @@
-# Live2D 制作工作流 V10.1 · 单图限制、源层复排与分项验收
+# Live2D 制作工作流 V10.2 · 全身重心、衣料拆分与相对摆幅
 
 **整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。** [查看使用声明](./LICENSE)
 
 **Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认**
+
+**[第 29 章 · 全身与衣料](./live2d-rig-workflow/references/29-stance.md)**　·　[逐帧工具](./live2d-rig-workflow/scripts/stance_check.py)　·　[合成数据](./live2d-rig-workflow/assets/stance.csv)
 
 **[第 28 章 · 单图的六项限制和处理方法](./live2d-rig-workflow/references/28-limits.md)**　·　[交付检查表](./live2d-rig-workflow/assets/limits.json)
 
@@ -34,7 +36,7 @@
 | 能读目录、运行脚本或调用本地工具 | [完整 ZIP](./Live2D制作工作流_交给新会话.zip?raw=1)，先验证实际环境 |
 | 切换模型、换电脑或接手已完成的部分 | [交接说明](./live2d-rig-workflow/references/15-handoff.md) 与 [JSON 模板](./live2d-rig-workflow/assets/handoff.json) 或 [文本模板](./live2d-rig-workflow/assets/handoff.md) |
 
-包含 29 章中文操作指南、32 个工具模块和 24 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
+包含 30 章中文操作指南、33 个工具模块和 25 个配套数据与模板文件。可把同一份资料交给不同聊天模型、视觉模型和编程助手。具体成果受当前会话权限和可调用工具限制。能看图不等于能生图，能写代码也不等于有可用的 Live2D 导出工具。
 
 **[新旧版动作对照](./live2d-rig-workflow/references/20-motion.md)**　用同一条轨迹比较头、肩、腰和发梢，浏览器离线查看曲线，可选加载同帧对比片、逐帧核对、慢放并跳到最大差异帧。
 

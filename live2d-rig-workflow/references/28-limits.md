@@ -69,3 +69,5 @@ python "$S/scripts/readiness.py" ./project/limits.json ./project ./delivery-revi
 可选 preview、editable、live、full。后面三种分别增加编辑器、实机或两者的证据要求。涉及编辑工程时提供本次同一模型的源层复排报告。返回码 0 表示所选范围记录齐备，1 表示存在差异或缺项，2 表示输入错误或所需工具无法执行。单张图的可见范围、未补齐的部分及未测环境必须随交付说明，不以降低目标来隐藏未完成的工作。
 
 Lilac R2.7　｜　模型制作 dQwqg　｜　Codex 辅助　｜　原画作者待确认。整套工作流、脚本、文档及 Lilac 相关资料禁止商业使用。
+
+全身重心、袖口和裙边相对行程、衣料分区、脚底与共边检查见第 29 章。scripts/stance_check.py 使用标准库读取 assets/stance.csv 格式的数据。

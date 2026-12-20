@@ -14,6 +14,26 @@ from usage_estimate import estimate
 
 
 class QuickCheck(unittest.TestCase):
+    def test_stance(self):
+        from stance_check import inspect
+        with (ROOT/'assets/stance.csv').open(encoding='utf-8-sig') as f:
+            rows=list(csv.DictReader(f))
+        def run(r):
+            return inspect(r,.1,.05,5)[0]
+        ok=run(rows)
+        self.assertEqual(ok['failureCount'],0)
+        self.assertEqual(ok['rangeX']['hem'],3)
+        self.assertEqual(ok['rangeX']['armL'],1)
+        for key,v in [('left_x','55'),('seam_gap','.3'),('overlap','0')]:
+            bad=[dict(row) for row in rows]
+            bad[1][key]=v
+            self.assertGreater(run(bad)['failureCount'],0)
+        for key,v in [('frame','0'),('body_x','nan'),('support',''),('overlap','-1')]:
+            bad=[dict(row) for row in rows]
+            bad[1][key]=v
+            with self.assertRaises(ValueError):run(bad)
+        with self.assertRaises(ValueError):run(rows[:1])
+
     def test_scope(self):
         from readiness import assess
         from workspace import load

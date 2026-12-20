@@ -1,0 +1,5 @@
+frame,support,left_x,left_y,right_x,right_y,body_x,waist_x,wrist_l_x,wrist_r_x,hem_x,seam_gap,overlap
+0,LR,56,160,44,160,50,50,72,28,50,0,12
+1,L,56,160,45,158,52,51,75,29,53,0.02,9
+2,LR,56,160,46,160,53,52,76,30,55,0.01,10
+3,R,55,159,46,160,52,51,75,29,54,0,11
